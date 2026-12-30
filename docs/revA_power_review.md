@@ -15,12 +15,11 @@ Approved decisions:
 
 Page numbers are PDF page numbers of the files in `Datasheets/`. Short names:
 PD = tps25730a.pdf, BUCK = tpsm53603.pdf, FUSE = tps25947.pdf, LDO33 = tlv757p.pdf, AMP = tas2780.pdf,
-TVS = tvs2200.pdf, SMBJ = DS_smbj22a.pdf, MIC = infineon-im72d128-datasheet-en.pdf, RP = RP-008374-DS-1-rp2350-product-brief.pdf.
+TVS = tvs2200.pdf, LDO18 = lp5912.pdf, USBC = usb4105.pdf (GCT drawing), SMBJ = DS_smbj22a.pdf, MIC = infineon-im72d128-datasheet-en.pdf, RP = RP-008374-DS-1-rp2350-product-brief.pdf.
 
 Marks used below:
 - **[calc]** worked out from datasheet numbers
 - **[judgement]** engineering choice, not a datasheet requirement
-- **[no PDF]** not verified, because the datasheet is missing
 
 ---
 
@@ -40,8 +39,8 @@ Marks used below:
 
 | Missing | Needed for |
 |---|---|
-| **LP5912 datasheet** | Power sheet: pinout, input limit, capacitors |
-| **USB4105 datasheet/drawing** | Power sheet: pinout and footprint |
+| ~~LP5912~~ | Resolved: TI datasheet added as `Datasheets/lp5912.pdf` |
+| ~~USB4105~~ | Resolved: from https://gct.co/files/drawings/usb4105.pdf. Kept out of git because the drawing forbids copying |
 | ~~Schottky~~ | Resolved: SS34, Vishay datasheet added as `Datasheets/ss34.pdf` |
 | **Full RP2350 datasheet** (only the 10-page product brief is here) | MCU sheet: pin functions, GPIO behaviour with 3.3 V off, PLL limits, unused QSPI pins on RP2354A |
 | **SN74AHCT1G125 datasheet** | LED sheet: pinout, input thresholds |
@@ -177,8 +176,8 @@ Also at risk with 3.3 V off: the audio-USB VBUS divider can push current into an
 | IM72D128V01 | Match MIC p.11 | **Wrong hole and paste** | Fix, see F |
 | USBLC6-2SC6 | Match datasheet p.1 | Same pad size and pitch as p.13; rows 0.2 mm further apart | None |
 | SMBJ22A | Pad 1 = cathode (library symbol) | Slightly larger than SMBJ p.7 (6.6 mm overall against 5.84 mm) | None, usable |
-| USB4105-GF-A | **[no PDF]** | Same pad geometry as KiCad's own USB4105 footprint | Verify against the drawing |
-| LP5912-1.8 | **[no PDF]** | KiCad stock | Verify |
+| USB4105-GF-A | Match USBC p.1 | Matches USBC p.1 | The locating-peg holes sit about 0.18 mm from the outer pads. Check the board maker's limit at layout; the supplied `PegClearance` version rounds those pads |
+| LP5912-1.8 | Match LDO18 p.3 | Same DRV0006A package as U12 (LDO18 p.36), so the same pads are used | KiCad's stock footprint has shorter pads than TI shows, so it is not used |
 
 **ERC warning:** nearly all custom symbols mark every pin "passive", so ERC cannot catch a power pin that is undriven or shorted to another supply. I propose making project copies with correct pin types.
 
@@ -189,7 +188,7 @@ Also at risk with 3.3 V off: the audio-USB VBUS divider can push current into an
 Reference designators are provisional. "GND" is the main ground plane.
 `VBUS_PWR` is the power port. The old `VBUS` net (audio USB) will be renamed `VBUS_AUDIO` and removed from the old regulator U2.
 
-### J10: power USB-C, USB4105-GF-A **[no PDF: pin names from the symbol]**
+### J10: power USB-C, USB4105-GF-A (USBC p.1)
 
 | Pin | Name | Net |
 |---|---|---|
@@ -291,17 +290,19 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 | 6 | IN | +5V; 10 uF to GND | p.3, p.4 |
 | 7 (pad) | GND | GND, with thermal vias | p.3 |
 
-### U13: LP5912-1.8DRVR **[no PDF: every row from KiCad's symbol, not final]**
+### U13: LP5912-1.8DRVR
 
-| Pin | Name | Net / parts |
-|---|---|---|
-| 1 | OUT | +1V8; capacitor value to be confirmed |
-| 2 | NC | No connect |
-| 3 | PG | Test point; pull-up to be confirmed |
-| 4 | EN | +5V, if its rating allows |
-| 5 | GND | GND |
-| 6 | IN | +5V; capacitor value to be confirmed |
-| 7 (pad) | EP | GND |
+| Pin | Name | Net / parts | Source (LDO18) |
+|---|---|---|---|
+| 1 | OUT | +1V8; 1 uF to GND (C43) | p.3, p.7 |
+| 2 | NC | GND (open or ground allowed) | p.3 |
+| 3 | PG | PG_1V8: 100k to +3V3, test point | p.3, p.18 |
+| 4 | EN | +5V (allowed up to VIN) | p.3, p.4 |
+| 5 | GND | GND | p.3 |
+| 6 | IN | +5V; 10 uF to GND (C42). Recommended maximum 6.5 V, absolute maximum 7 V | p.3, p.4, p.21 |
+| 7 (pad) | EP | GND, with thermal vias | p.3 |
+
+**Limit to settle on the amp sheet:** total +1V8 capacitance must be 0.7 to 10 uF (LDO18 p.7). TI asks for 4.7 uF on each amp's AVDD (AMP p.82), so two amps plus C43 is 10.4 uF nominal, just over. The amps' IOVDD capacitors do not count here if IOVDD runs from +3V3, which the 3.3 V MCU signals need anyway (AMP p.4, p.5).
 
 ### U14: TPS259470ARPWR
 
@@ -342,21 +343,19 @@ File: `ioAmp60W/power.kicad_sch`, sheet "Power". Parts come from `CustomLibs/ioA
 
 | Item | State |
 |---|---|
-| Drawn | D10, D11 (DNP), D12, D13, U10, U11, U12, U14, J11, all their passives, 20 test points |
-| **Not drawn** | J10, U13: datasheets missing. Marked in red on the sheet |
+| Drawn | D10, D11 (DNP), D12, D13, J10, U10, U11, U12, U13, U14, J11, all their passives, 22 test points |
 | No footprint yet, left for layout | C29, C40, C41, D12, D13. Vishay's SS34 is in the SMC package (ss34.pdf p.1), but KiCad's SS34 symbol defaults to SMA. Match the part you buy |
 | Main sheet | U2 (NCP1117) removed, replaced by U12. `VBUS` renamed `VBUS_AUDIO`; it now reaches only J1 and C1. C5 stays as the +3V3 output capacitor |
 | PCB | Not updated. It still contains U2 |
 
-ERC, KiCad 10.0.6: 129 messages, 3 errors.
+ERC, KiCad 10.0.6: 128 messages, 2 errors. **The power sheet has none.**
 
 | Error | Cause |
 |---|---|
-| VBUS_PWR not driven | Real gap: J10 is not drawn |
 | U1 pin 46 and +1V1 (#PWR16) not driven | Already in the Raspberry Pi design |
 
 The 126 warnings are all on the main sheet: 124 unregistered Raspberry Pi libraries, 2 off-grid wire ends.
-Netlist compared with the tables in section 3: 189 pins checked, 0 mismatches.
+Netlist compared with the tables in section 3: 218 pins checked, 0 mismatches.
 
 Choices to confirm:
 - The 0 ohm links are 2512 size so a 3 A part fits (R43 now needs 4 A). Small passives are 0603.
