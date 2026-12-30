@@ -186,7 +186,6 @@ This replaces the 76.8 MHz idea in the power review, which does not divide evenl
 
 ## 10. Open items
 
-- **PCB not updated.** It still holds the old parts.
+- **PCB:** first layout done, see [revA_layout.md](revA_layout.md).
 - **Before ordering:** confirm stock, C40/C41 against Panasonic's datasheet, and J12/J13 against Phoenix's.
-- **LED positions:** the order along each line can be rearranged at layout.
 - **Bench checks:** +20V sense at power-up, +1V8 stability, PWR_MODE2 start-up, output ringing, heat at full power and with all LEDs on, USB unplug detection.

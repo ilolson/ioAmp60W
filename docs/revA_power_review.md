@@ -346,7 +346,7 @@ File: `ioAmp60W/power.kicad_sch`, sheet "Power". Parts come from `CustomLibs/ioA
 | Drawn | D10, D11 (DNP), D12, D13, J10, U10, U11, U12, U13, U14, J11 (DNP), all their passives, 22 test points |
 | Parts chosen later | C29, C40, C41, D12, D13: see section 6 of revA_signal_sheets.md. D12 and D13 are now B340A in SMA |
 | Main sheet | U2 (NCP1117) removed, replaced by U12. `VBUS` renamed `VBUS_AUDIO`; it now reaches only J1 and C1. C5 stays as the +3V3 output capacitor |
-| PCB | Not updated. It still contains U2 |
+| PCB | First layout done, see [revA_layout.md](revA_layout.md) |
 
 ERC, KiCad 10.0.6: 128 messages, 2 errors. **The power sheet has none.**
 
