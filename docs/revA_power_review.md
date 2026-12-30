@@ -7,10 +7,11 @@ Approved decisions:
 | # | Decision | Section |
 |---|---|---|
 | 1 | VBAT1S is not fed from +5V. Amps use PWR_MODE2; one DNP 0 ohm link per amp stays as the alternative | 2a, A |
-| 2 | eFuse ILM: first approved as 1.5 kohm. Changed the same day to a selectable limit so the full brick current is available: 1.5k with a removable 3.01k in parallel | 2a, B |
+| 2 | eFuse ILM: first approved as 1.5 kohm. Changed the same day to a selectable limit: 1.5k with a removable 3.01k in parallel. **Replaced on 2026-12-30 by decision 6** | 2a, B |
 | 3 | Buck EN = 100k / 23.7k divider instead of a tie to VIN | 2a, D |
 | 4 | External 5V header on the load side of the 0 ohm link | 2a, E |
 | 5 | 4-layer board, Raspberry Pi core area unchanged on the outer layers. Applied at layout, not in the schematic | 2f |
+| 6 | 2026-12-30: ask for up to 5 A (100 W), eFuse limit 4.9 A, amp current read by the RP2354A | 2h |
 
 
 Page numbers are PDF page numbers of the files in `Datasheets/`, which is no longer kept in this repository. Short names:
@@ -62,7 +63,7 @@ The datasheet is inconsistent: p.34 and p.87 allow any supply order while SDZ is
 FUSE p.32: 3334 / 825 = **4.04 A**, about 81 W, on a 3 A brick. The brick would trip first. FUSE p.60 says the supply must be rated above the current limit.
 It matters more here because recovery after an overvoltage or short skips the soft start and charges the output at the current limit (FUSE p.27, p.34).
 *Proposal:* **1.5 kohm = 2.22 A nominal**, roughly 2.0 to 2.45 A. With 0.57 A for the 5V rail, the worst case is about 3.0 A. **[calc]**
-*Updated decision:* R42 = 1.5k only. R45 = 3.01k in parallel is a DNP option. **[calc]**, using the -11% / +9% limits in the FUSE p.9 table plus 1% resistors:
+*Updated decision (replaced, see 2h):* R42 = 1.5k only. R45 = 3.01k in parallel is a DNP option. **[calc]**, using the -11% / +9% limits in the FUSE p.9 table plus 1% resistors:
 
 | Fitted | Resistance | Typical limit | Range |
 |---|---|---|---|
@@ -117,7 +118,7 @@ The library has one plated 1.16 mm hole and no solder paste on the ground ring. 
 | ADCIN1 = GND | OK. Minimum 5 V, I2C address 0x20 (PD p.31, p.35, p.36) |
 | ADCIN2 = LDO_3V3 | OK. 20 V maximum, no auto-disable (PD p.31, p.37). A weak source still powers the board, so firmware must confirm 20 V before enabling the amps |
 | ADCIN2 for 9 V | 200k to LDO_3V3, 10k to GND. Ratio 0.048, code 1 = 9 V (PD p.31, p.37) |
-| ADCIN3 43k/10k, ADCIN4 200k/10k | OK. Codes 3 and 1 = 3 A operating, 3 A maximum (PD p.31, p.38) |
+| ADCIN3 43k/10k, ADCIN4 200k/10k | OK. Codes 3 and 1 = 3 A operating, 3 A maximum (PD p.31, p.38). Now 10k/10k and 43k/10k, see 2h |
 | PD5VMAX = pin 27 = GND | OK (PD p.4, p.5, p.37) |
 | DRAIN floating | OK. Join pins 15, 30 and pad 40 to each other and to nothing else (PD p.45) |
 | 47 to 100 uF on +20V | OK, but these are **effective** values after derating (PD p.10) |
@@ -156,9 +157,9 @@ Also at risk with 3.3 V off: the audio-USB VBUS divider can push current into an
 
 | Part | Load | Result |
 |---|---|---|
-| PD switch | 3 A (7 A rated, PD p.9) | 0.26 W at 29 mohm. Fine |
+| PD switch | 5 A at most (7 A rated, PD p.9) | 0.73 W at 29 mohm, about 22 C rise at 30.5 C/W (PD p.11). Fine |
 | Buck | about 2.1 A (3 A rated, BUCK p.4) | About 1.2 W, about 25 C rise on 4 layers (BUCK p.24) |
-| eFuse | 2.45 A (5.5 A rated, FUSE p.8) | 0.27 W normally, far more while limiting current |
+| eFuse | 4.4 A in bursts, about 1.9 A nonstop (5.5 A rated, FUSE p.8) | 0.55 W in bursts, 0.1 W nonstop at 28 mohm. Far more while limiting current |
 | TLV75733 | about 150 mA estimated | 0.26 W, about 26 C rise at 100 C/W (LDO33 p.5). Keep below about 440 mA at 50 C ambient |
 
 **Layers:** the thermal figures above assume 4-layer boards, and this board has 2. I recommend 4 layers, keeping the Raspberry Pi core area identical on the outer layers.
@@ -180,6 +181,22 @@ Also at risk with 3.3 V off: the audio-USB VBUS divider can push current into an
 | LP5912-1.8 | Match LDO18 p.3 | Same DRV0006A package as U12 (LDO18 p.36), so the same pads are used | KiCad's stock footprint has shorter pads than TI shows, so it is not used |
 
 **ERC warning:** nearly all custom symbols mark every pin "passive", so ERC cannot catch a power pin that is undriven or shorted to another supply. I propose making project copies with correct pin types.
+
+### 2h. 100 W change, 2026-12-30
+
+| Item | Now | Source |
+|---|---|---|
+| Charger request | R22 10k, R23 10k, R24 43k, R25 10k: codes 5 and 3 = 5 A operating, 5 A maximum. Lowest accepted power is 25 W, so a 3 A charger still gives 20 V 3 A | PD p.31, p.38 |
+| eFuse limit | R42 680 ohm: 3334 / 680 = **4.9 A**, range about 4.3 to 5.4 A. J10 is rated 5 A, so do not go lower than 680 ohm | FUSE p.9, p.32 |
+| R45 | Removed. In parallel it would lift the limit over 5 A. Its place is now R87 | |
+| Current reading | V = I x 680 ohm x 182 uA/A = 0.124 V per amp, about +/-10 %. R87 10k and C89 100 nF filter it (1 ms). GPIO27 (ADC1) | FUSE p.34, p.35 |
+| What it measures | The two amps only. The LEDs, RP2354A and mic run from the 5 V buck, which taps +20V before the eFuse | |
+| Inrush | Unchanged: C37 10 nF gives 0.2 A, worst case 0.34 A or 273 ms. It does not depend on R42, so it suits a 3 A charger | FUSE p.30 |
+| 20 V copper | Fine at 5 A total **[calc]**: about 50 mV and 0.2 W lost from J10 to the amps. 5 vias added at J10 and U10, now 0.84 A in the busiest one | |
+
+With a 3 A charger the eFuse does not protect the charger: the firmware does, by reading the contract and limiting power. After a short circuit or overvoltage the eFuse restarts at its current limit instead of the slow ramp (FUSE p.34), so a 3 A charger may switch off and the board restart. Normal plug-in is not affected.
+
+None of this has been measured.
 
 ---
 
@@ -219,9 +236,9 @@ Reference designators are provisional. "GND" is the main ground plane.
 | 2 | ADCIN1 | GND | p.31, p.36 |
 | 3 | ADCIN2 | 0 ohm to PD_LDO_3V3; lower pad DNP. For 9 V: 200k upper, 10k lower | p.31, p.37 |
 | 4 | LDO_1V5 | 10 uF to GND, nothing else | p.6, p.10 |
-| 5 | ADCIN3 | 43k to PD_LDO_3V3, 10k to GND | p.31, p.38 |
+| 5 | ADCIN3 | R22 10k to PD_LDO_3V3, R23 10k to GND (code 5) | p.31, p.38 |
 | 6 | CAP_MIS | Test point, 10k to PD_LDO_3V3 | p.5 |
-| 7 | ADCIN4 | 200k to PD_LDO_3V3, 10k to GND | p.31, p.38 |
+| 7 | ADCIN4 | R24 43k to PD_LDO_3V3, R25 10k to GND (code 3) | p.31, p.38 |
 | 8 | I2Ct_SDA | PD_SDA, to MCU. 3.3k to +3V3 | p.5, p.45 |
 | 9 | I2Ct_SCL | PD_SCL, to MCU. 3.3k to +3V3 | p.5, p.45 |
 | 10 | DBG_ACC | No connect (open-drain output) | p.5 |
@@ -316,7 +333,7 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 | 6 | OUT | +20V_EFUSE; 1 uF 50 V + B340A D13 (K to OUT, A to GND) | p.5, p.61, p.63 |
 | 7, 13 | DVDT | 10 nF 50 V to GND | p.5, p.8, p.30 |
 | 8 | GND | GND | p.5, p.63 |
-| 9 | ILM | R42 1.5k 1% to GND. R45 3.01k 1% in parallel is not fitted. Optional MCU current reading through a 10k resistor at the pin, keeping stray capacitance under 50 pF | p.6, p.32, p.35 |
+| 9 | ILM | R42 680 ohm 1% to GND. R87 10k at the pin feeds AMP_ISNS (GPIO27), C89 100 nF on its far side. Stray capacitance at the pin must stay under 50 pF | p.6, p.32, p.34, p.35 |
 | 10, 14 | ITIMER | 2.2 nF to GND | p.6, p.32 |
 
 ### +20V_AMP

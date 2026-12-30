@@ -13,12 +13,14 @@ typedef struct {
     volatile bool     pd_answers, pd_valid;
     volatile uint32_t pd_mv, pd_ma;
     volatile float    budget_w, channel_w;
+    volatile float    amp_a, amp_a_max;  // eFuse current in A, and its peak since the last "status"
     volatile float    amp_temp[2], amp_pvdd[2];
     volatile uint32_t amp_faults[2];     // from the last problem
     // written by core 0
     volatile uint32_t beat0;
     volatile bool     reset_faults;      // core 1 clears it
     volatile bool     want_off;          // "off" command
+    volatile bool     clear_peak;        // core 1 clears it
     volatile bool     streaming;
     volatile float    level[2];          // 0..1 peak, for the LED meter
     volatile uint32_t led_percent;

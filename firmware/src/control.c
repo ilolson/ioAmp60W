@@ -36,10 +36,11 @@ void control_pins_safe(void) {
     }
 }
 
-static uint32_t read_v20_mv(void) {
+static float read_volts(uint pin) {
     uint32_t sum = 0;
+    adc_select_input(pin - 26);
     for (int i = 0; i < 16; i++) sum += adc_read();
-    return (uint32_t)((uint64_t)sum * 3300 * V20_DIVIDER / (16 * 4096));
+    return (float)sum * (3.3f / (16 * 4096));
 }
 
 // The PD controller sends a byte count first, then the data. It may hold the clock low.
@@ -101,20 +102,23 @@ static bool amps_check(void) {
     return true;
 }
 
+static float budget, allowed_a, trim = 1;
+
 static void update_limits(void) {
     uint32_t pdo = 0, rdo = 0;
     g.pd_answers = pd_read32(0x34, &pdo) && pd_read32(0x35, &rdo);
     pd_contract_t c = g.pd_answers ? pd_decode(pdo, rdo) : (pd_contract_t){0};
     g.pd_valid = c.valid; g.pd_mv = c.mv; g.pd_ma = c.ma;
     float k = fminf(temperature_derate(g.amp_temp[0]), temperature_derate(g.amp_temp[1]));
-    g.budget_w  = audio_budget_w(c, (float)g.v20_mv / 1000.0f);
+    budget = audio_budget_w(c, (float)g.v20_mv / 1000.0f);
+    allowed_a = amp_current_allowed(c);
     g.channel_w = AMP_CONTINUOUS_W * k;
 }
 
 void control_core1(void) {
     adc_init();
     adc_gpio_init(PIN_V20_SENSE);
-    adc_select_input(0);
+    adc_gpio_init(PIN_AMP_ISNS);
     i2c_init(AMP_I2C, 400000);
     i2c_init(PD_I2C, 100000);
     static const uint8_t i2c_pins[] = { PIN_AMP_SDA, PIN_AMP_SCL, PIN_PD_SDA, PIN_PD_SCL };
@@ -133,7 +137,12 @@ void control_core1(void) {
     for (;;) {
         uint32_t now = to_ms_since_boot(get_absolute_time());
         g.beat1++;
-        g.v20_mv = read_v20_mv();
+        g.v20_mv = (uint32_t)(read_volts(PIN_V20_SENSE) * 1000 * V20_DIVIDER);
+        g.amp_a = read_volts(PIN_AMP_ISNS) / AMP_ISNS_V_PER_A;
+        if (g.clear_peak) { g.amp_a_max = 0; g.clear_peak = false; }
+        g.amp_a_max = fmaxf(g.amp_a_max, g.amp_a);
+        trim = current_trim(trim, g.amp_a, allowed_a);
+        g.budget_w = budget * trim;
 
         if (g.reset_faults) {
             pwr_init(&fsm, now);

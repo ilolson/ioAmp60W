@@ -25,7 +25,8 @@ Pin numbers: RP p.1333 to 1336. Functions: RP p.18, p.19.
 | 22, 23, 24 | 34, 35, 36 | BMIC_SCK, BMIC_WS, BMIC_SD | Backup I2S mic header J14 |
 | 25 | 37 | AMP_IRQ_N | Both amps, open drain |
 | 26 (ADC0) | 40 | V20_SENSE | +20V divider |
-| 7, 27, 28, 29 | 10, 41, 42, 43 | Spare | J16 (2x04), with +3V3 and GND |
+| 27 (ADC1) | 41 | AMP_ISNS | Amp current from eFuse U14 through R87. Also on J16 pin 4, for measuring only |
+| 7, 28, 29 | 10, 42, 43 | Spare | J16 (2x04), with +3V3 and GND |
 
 ### Changes to the main sheet
 
@@ -168,7 +169,7 @@ This replaces the 76.8 MHz idea in the power review, which does not divide evenl
 1. Keep SDZ low until AMP_PWR_OK is high, then wait 1 ms before I2C (AMP p.87).
 2. Set PWR_MODE2 in both amps before playing, and PVDD_UVLO above 7.3 V (AMP p.87).
 3. Give each amp its own SDOUT slots and program SDOUT_HIZ (AMP p.20).
-4. Limit total power: the eFuse setting does not protect a 3 A brick.
+4. Read the charger contract and limit total power to it: the eFuse setting (4.9 A) does not protect a smaller charger or the 5 A connector. GPIO27 reads the amp current, 0.124 V per amp.
 5. Enter software shutdown before pulling SDZ low (AMP p.87).
 6. Turn off the USB pull-up when VBUS_DET is low.
 7. Limit LED brightness: +5V_LED has no current limit of its own.

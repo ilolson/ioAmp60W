@@ -8,7 +8,7 @@ A USB-C powered stereo speaker amplifier board built around the Raspberry Pi RP2
 
 > **Status: rev A, not built or tested yet.** The design has been checked on paper only. The [firmware](firmware/) builds, but has never run on a board.
 
-"60W" is the most the board can take from its USB-C charger (20 V, 3 A). It is not the audio output. The estimate for continuous audio is about 18 W per channel, limited by heat. This has not been measured.
+The board asks its USB-C charger for up to 100 W (20 V, 5 A) and also works with smaller 20 V chargers, which only lowers the peak loudness. Nonstop audio is limited by heat to an estimated 16 to 18 W per channel. A bigger charger helps short bursts. None of this has been measured.
 
 ## What's on it
 
@@ -16,8 +16,8 @@ A USB-C powered stereo speaker amplifier board built around the Raspberry Pi RP2
 |---|---|
 | RP2354A (U1) | Microcontroller with built-in flash |
 | 2 x TAS2780 (U15, U16) | Class-D speaker amps, one per channel |
-| TPS25730A (U10) | Asks the USB-C charger for 20 V |
-| TPS25947 (U14) | Switches the amp power on and off, and limits it to about 2.2 A |
+| TPS25730A (U10) | Asks the USB-C charger for 20 V, up to 5 A |
+| TPS25947 (U14) | Switches the amp power on and off, limits it to about 4.9 A, and lets the RP2354A measure it |
 | TPSM53603 (U11) | Makes 5 V from 20 V |
 | TLV75733P (U12), LP5912 (U13) | Make 3.3 V and 1.8 V |
 | IM72D128 (MK1) | Digital microphone |
@@ -29,13 +29,13 @@ The board is 93.3 x 44.4 mm with 4 layers. All parts are on the top.
 
 | Label | Use | Pins |
 |---|---|---|
-| 20V IN (J10) | Power. USB-C PD charger, 20 V 3 A | |
+| 20V IN (J10) | Power. USB-C PD charger with 20 V, 3 A or more. For full power: 100 W charger and a 5 A cable | |
 | AUDIO (J17) | USB to the computer. Does not power the board | |
 | AMP1, AMP2 (J12, J13) | Speakers, 4 or 8 ohm (never below 3.2 ohm) | Top -, bottom + |
 | SWD (J4) | Raspberry Pi Debug Probe, port D | SWCLK, GND, SWD |
 | UART (J15) | Raspberry Pi Debug Probe, port U | RX (into the board), GND, TX |
 | I2S MIC (J14)* | Backup microphone | 3V3, GND, SCK, WS, SD, GND |
-| GPIO (J16)* | Spare pins | 1 and 2: 3V3. 3 to 6: GPIO 7, 27, 28, 29. 7 and 8: GND |
+| GPIO (J16)* | Spare pins | 1 and 2: 3V3. 3 to 6: GPIO 7, 27, 28, 29. 7 and 8: GND. 27 carries the amp current reading, so only measure it |
 | 5V IN (J11)* | Bench testing only | 5V, GND |
 
 \* Holes only, no header fitted. Pin 1 has the square pad.

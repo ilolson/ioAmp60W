@@ -19,9 +19,21 @@ float audio_budget_w(pd_contract_t c, float v20) {
     float amps  = input * CHARGER_USE - RAIL_5V_RESERVE_W;
     float fuse  = EFUSE_MIN_A * v20;
     if (!(amps < fuse)) amps = fuse;
-    float out = amps * AMP_EFFICIENCY;
-    if (out > 2 * AMP_CONTINUOUS_W) out = 2 * AMP_CONTINUOUS_W;
+    float out = amps * AMP_EFFICIENCY;       // heat is limited per channel in limiter_step
     return out > 0 ? out : 0;
+}
+
+float amp_current_allowed(pd_contract_t c) {
+    float total = c.valid ? (float)c.ma * 1e-3f : NO_CONTRACT_W / 20;
+    float a = total - RAIL_5V_RESERVE_W / 20;
+    if (a > EFUSE_MIN_A) a = EFUSE_MIN_A;
+    return a > 0 ? a : 0;
+}
+
+float current_trim(float trim, float amps, float allowed) {
+    if (amps > allowed) trim *= fmaxf(0.8f, allowed / amps);   // down within a few ms
+    else trim += (1 - trim) * 0.001f;                          // back up over about a second
+    return fmaxf(trim, 0.1f);
 }
 
 float temperature_derate(float t) {
@@ -40,9 +52,10 @@ static float gain_for(float limit, float asked) {
 }
 
 float limiter_step(limiter_t *l, const float asked[2], power_limits_t lim, float dt) {
-    // The 940 uF on the amp supply covers a few milliseconds, so 5 ms is fast enough
-    // for the charger and eFuse. Heat is slow: the long average takes 3 s.
-    const float kf = dt / (0.005f + dt), ks = dt / (3.0f + dt);
+    // Deep bass draws its power in pulses of up to twice the average, too long for the
+    // 940 uF to cover. At 0.5 ms the limiter follows the pulses and keeps the
+    // charger and eFuse inside their limits (test_bass). Heat is slow: the long average takes 3 s.
+    const float kf = dt / (0.0005f + dt), ks = dt / (3.0f + dt);
     for (int i = 0; i < 2; i++) {
         l->fast[i] += kf * (asked[i] - l->fast[i]);
         l->slow[i] += ks * (asked[i] - l->slow[i]);

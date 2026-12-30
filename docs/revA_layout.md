@@ -1,6 +1,6 @@
 # Rev A: PCB layout
 
-93.3 x 44.4 mm, 4 layers, all parts on the top. 292 footprints, 215 fitted. Nothing here has been simulated or built.
+93.3 x 44.4 mm, 4 layers, all parts on the top. 293 footprints, 217 fitted. Nothing here has been simulated or built.
 
 ## Layers
 
@@ -24,6 +24,7 @@ A different stackup changes the USB impedance.
 | USB D+ and D-, U17 to R7 and R8 | 45.1 and 45.3 mm, top layer, no vias, 0.24 mm lines with a 0.16 mm gap, solid ground under the whole length. About 90 to 93 ohm differential **[calc]**, target 90 |
 | +5V to R48 and R55 (both not fitted by default, so this path is only used if they are added) | In2 strip and B.Cu copper, 0.78 mm at the narrowest, 3 vias at each resistor |
 | R48 and R55 to the amps' VBAT pins | Up to 0.5 mm, 0.25 mm in tight spots and at the pin |
+| AMP_ISNS, R87 to GPIO27 | 42 mm on B.Cu, 0.15 mm. UART_RX was moved over slightly to make room |
 | +20V_AMP at each amp | 0.75 mm at the narrowest between C44/C57 and C46/C59, with 5 vias near the pin. The PVDD pin itself is 0.2 mm wide |
 
 The USB impedance comes from a 2D field calculation, not a JLCPCB result or a measurement. JLCPCB's impedance calculator can confirm it.
@@ -60,7 +61,7 @@ The first pass had 10 errors, all inside supplied footprints. The pads were trim
 
 Copper on In1, In2 and B.Cu is cut away under L1 and the VREG_LX node (rp2350.pdf figure 27). AMP_IRQ_N, GPIO28 and GPIO29 were rerouted around it.
 
-50 warnings: 34 for the missing `RPI_COMPILED` library, 14 for USB-C outlines crossing the board edge, 2 for track ends in the original Raspberry Pi core.
+51 warnings: 35 for the missing `RPI_COMPILED` library, 14 for USB-C outlines crossing the board edge, 2 for track ends in the original Raspberry Pi core.
 
 Passing DRC does not prove the board works.
 

@@ -9,8 +9,8 @@
 #endif
 
 // --- Power (protects the board) ---------------------------------------------
-#define AMP_CONTINUOUS_W        16.0f  // per channel, heat limit at 40 C ambient [calculated]
-#define EFUSE_MIN_A             1.95f  // lowest the eFuse may trip at, R42 only
+#define AMP_CONTINUOUS_W        16.0f  // per channel over seconds, heat limit at 40 C ambient [calculated]
+#define EFUSE_MIN_A             4.3f   // lowest the eFuse may trip at with R42 = 680 ohm (4.9 A typical)
 #define AMP_EFFICIENCY          0.85f
 #define CHARGER_USE             0.90f  // use at most this share of what the charger offers
 #define RAIL_5V_RESERVE_W       4.5f   // LEDs, MCU and losses

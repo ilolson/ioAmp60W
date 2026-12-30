@@ -27,13 +27,14 @@ How it protects the board:
 | Risk | What the firmware does |
 |---|---|
 | Charger doesn't give 20 V | Amps stay off outside 18.5 to 21.8 V. Once running they stop below 17 V |
-| Charger too weak | Reads what the charger agreed to and keeps total speaker power inside it. If it can't tell, it assumes 20 W |
-| Too much heat | Long-term limit of 16 W per speaker, less as the amps pass 95 °C |
+| Charger too weak | Reads what the charger agreed to (up to 20 V 5 A) and keeps total power inside it, bass peaks included. If it can't tell, it assumes 20 W |
+| Amps draw more than planned | Measures the amp current through the eFuse and turns the power down within a few ms |
+| Too much heat | Limit of 16 W per speaker averaged over a few seconds, less as the amps pass 95 °C |
 | Amp or eFuse fault | Everything off, retry after 2 s. After 5 faults in a minute it stays off until you type `reset` |
 | LEDs | All together capped at 400 mA |
 | Firmware hangs | Watchdog restarts the chip after 0.5 s, which turns the amps off |
 
-It doesn't know your speakers' power rating. Use speakers that can take 16 W, or lower `AMP_CONTINUOUS_W`. That and the other limits are in [settings.h](src/settings.h). The power numbers are calculated, not measured.
+It doesn't know your speakers' power rating. Use speakers that can take 16 W nonstop and bursts of about 30 W. Lowering `AMP_CONTINUOUS_W` lowers the 16 W, not the bursts. That and the other limits are in [settings.h](src/settings.h). The power numbers are calculated, not measured.
 
 ## Console
 
@@ -41,7 +42,7 @@ Use the USB serial port, or J15 at 115200 baud.
 
 | Command | Does |
 |---|---|
-| `status` | Power, charger, temperatures, measured speaker power, faults |
+| `status` | Power, charger, amp current (not the LEDs), temperatures, measured speaker power, faults |
 | `vol -20` | Volume in dB, 0 is loudest |
 | `mute` | Mute on or off |
 | `tone 440` | 2 second test tone at the current volume |

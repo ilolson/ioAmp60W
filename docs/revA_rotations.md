@@ -82,7 +82,7 @@ C29 was a Panasonic EEHZK1V560P (C542445) until 30 Dec 2026. JLCPCB has no footp
 
 J14 and J16 are not fitted since 30 Dec 2026. Their holes stay on the board, but they are left out of the BOM and CPL. Their rules stay saved in case they are fitted later (rotation 0 in the CPL).
 
-The other 151 fitted parts are resistors, ceramic capacitors and 0R links. They have no direction, no rule matches them, and they export at their KiCad rotation.
+The other 153 fitted parts are resistors, ceramic capacitors and 0R links. They have no direction, no rule matches them, and they export at their KiCad rotation.
 
 ## Checked in JLCPCB's preview
 

@@ -15,11 +15,16 @@ pd_contract_t pd_decode(uint32_t pdo, uint32_t rdo);
 // Speaker power allowed for both channels together, in watts.
 float audio_budget_w(pd_contract_t contract, float v20);
 
+// Backstop using the measured amp current. Call every millisecond with the last
+// result. Below 1.0 the budget is turned down because the amps draw more than allowed.
+float amp_current_allowed(pd_contract_t contract);
+float current_trim(float trim, float amps, float allowed);
+
 // 1.0 when cool, falling to 0.25 when hot. Unknown (NaN) counts as hot.
 float temperature_derate(float celsius);
 
 typedef struct {
-    float total_w;       // both channels together
+    float total_w;       // both channels together, short term
     float channel_w;     // each channel, long term
 } power_limits_t;
 

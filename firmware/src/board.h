@@ -21,8 +21,10 @@
 #define PIN_MIC_DATA      21
 #define PIN_AMP_IRQ_N     25
 #define PIN_V20_SENSE     26  // ADC0, +20V / 16
+#define PIN_AMP_ISNS      27  // ADC1, current through the eFuse: both amps, not the LEDs
 
 #define V20_DIVIDER       16
+#define AMP_ISNS_V_PER_A  (680 * 182e-6f)   // R42 x monitor gain, about +/-10 % (tps25947 p.34)
 
 // 7-bit I2C addresses. TI prints the amps as 0x70 / 0x72 (already shifted).
 #define AMP1_ADDR         0x38

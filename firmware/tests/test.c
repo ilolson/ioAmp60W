@@ -20,21 +20,72 @@ static void test_contract(void) {
     CHECK(c.valid && c.mv == 20000 && c.ma == 3000);
     c = pd_decode(fixed(20000, 3250), rdo(3000));  CHECK(c.ma == 3000);   // what was agreed, not offered
     c = pd_decode(fixed(20000, 2250), rdo(3000));  CHECK(c.ma == 2250);
+    c = pd_decode(fixed(20000, 5000), rdo(5000));  CHECK(c.valid && c.ma == 5000);
+    c = pd_decode(fixed(20000, 3000), rdo(5000));  CHECK(c.ma == 3000);   // 3 A charger, board set to 5 A
     CHECK(!pd_decode(0, 0).valid);
     CHECK(!pd_decode(fixed(20000, 3000), 0).valid);
     CHECK(!pd_decode(0xFFFFFFFF, 0xFFFFFFFF).valid);
 }
 
 static void test_budget(void) {
-    pd_contract_t none = {0}, w45 = {true, 20000, 2250}, w60 = {true, 20000, 3000};
+    pd_contract_t none = {0}, w45 = {true, 20000, 2250}, w60 = {true, 20000, 3000}, w100 = {true, 20000, 5000};
     float n = audio_budget_w(none, 20), a = audio_budget_w(w45, 20), b = audio_budget_w(w60, 20);
     CHECK(n > 5 && n < a && a < b);
-    CHECK(b <= 2 * AMP_CONTINUOUS_W + 0.01f);
+    float d = audio_budget_w(w100, 20);
+    CHECK(b < d && d / AMP_EFFICIENCY + RAIL_5V_RESERVE_W <= 100 && d / AMP_EFFICIENCY / 20 <= EFUSE_MIN_A + 0.001f);
     CHECK(a / AMP_EFFICIENCY + RAIL_5V_RESERVE_W <= 45);
     CHECK(b / AMP_EFFICIENCY + RAIL_5V_RESERVE_W <= 60);
     CHECK(a / AMP_EFFICIENCY / 20 <= EFUSE_MIN_A && b / AMP_EFFICIENCY / 20 <= EFUSE_MIN_A);
     CHECK(audio_budget_w((pd_contract_t){true, 5000, 500}, 5) == 0);
     CHECK(temperature_derate(25) == 1 && temperature_derate(150) == 0.25f && temperature_derate(NAN) == 0.25f);
+}
+
+// Both channels at full scale into 4 ohm. Returns the highest current asked of the 20 V rail
+// over any 2 ms, about as long as the eFuse waits before it acts. Ignores the first 50 ms
+// and any help from the capacitors.
+static float bass_amps(pd_contract_t c, float hz) {
+    limiter_t l; limiter_reset(&l);
+    float worst = 0, was = 1, last[96] = {0}, sum = 0;
+    for (int ms = 0; ms < 1000; ms++) {
+        float asked[2] = {0}, p[48];
+        for (int i = 0; i < 48; i++) {
+            float v = TAS2780_FULL_SCALE_VPK * sinf(6.2831853f * hz * ((float)ms + (float)i / 48) / 1000);
+            p[i] = v * v / 4;
+            asked[0] += p[i] / 48; asked[1] += p[i] / 48;
+        }
+        float now = limiter_step(&l, asked, (power_limits_t){audio_budget_w(c, 20), 16}, 0.001f);
+        for (int i = 0; i < 48; i++) {
+            float g = was + (now - was) * (float)(i + 1) / 48, a = 2 * p[i] * g * g / AMP_EFFICIENCY / 20;
+            int k = (ms % 2) * 48 + i;
+            sum += a - last[k]; last[k] = a;
+            if (ms >= 50) worst = fmaxf(worst, sum / 96);
+        }
+        was = now;
+    }
+    return worst;
+}
+
+static void test_bass(void) {
+    pd_contract_t w60 = {true, 20000, 3000}, w100 = {true, 20000, 5000};
+    float a = 0, b = 0;
+    for (float hz = 20; hz <= 200; hz += 5) { a = fmaxf(a, bass_amps(w60, hz)); b = fmaxf(b, bass_amps(w100, hz)); }
+    printf("loudest bass: %.2f A with a 60 W charger, %.2f A with 100 W\n", (double)a, (double)b);
+    CHECK(a + RAIL_5V_RESERVE_W / 20 < 3.3f);     // charger: short overshoot under 10 %
+    CHECK(b < 4.9f && b + RAIL_5V_RESERVE_W / 20 < 5.2f);
+}
+
+static void test_current(void) {
+    pd_contract_t w60 = {true, 20000, 3000}, w100 = {true, 20000, 5000}, none = {0};
+    CHECK(amp_current_allowed(w60) < 3 && amp_current_allowed(w60) > 2.5f);
+    CHECK(amp_current_allowed(w100) == EFUSE_MIN_A && amp_current_allowed(none) < 1);
+    float t = 1;
+    for (int i = 0; i < 1000; i++) t = current_trim(t, 2.0f, 2.7f);
+    CHECK(t == 1);                                              // inside the limit: untouched
+    t = current_trim(1, 3.0f, 2.7f);            CHECK(fabsf(t - 0.9f) < 0.001f);
+    for (int i = 0; i < 100; i++) t = current_trim(t, 5, 2.7f);
+    CHECK(fabsf(t - 0.1f) < 0.001f);                            // never fully silent, never zero
+    for (int i = 0; i < 5000; i++) t = current_trim(t, 1, 2.7f);
+    CHECK(t > 0.98f);
 }
 
 static void test_limiter(void) {
@@ -172,7 +223,7 @@ static void test_mic(void) {
 }
 
 int main(void) {
-    test_contract(); test_budget(); test_limiter(); test_power(); test_leds(); test_amp(); test_mic();
+    test_contract(); test_budget(); test_bass(); test_current(); test_limiter(); test_power(); test_leds(); test_amp(); test_mic();
     printf("%d checks, %d failed\n", checks, failed);
     return failed != 0;
 }

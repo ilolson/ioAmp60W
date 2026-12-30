@@ -5357,7 +5357,7 @@
 		)
 		(uuid "4d7b8709-09a5-5e6f-a843-16ee6fe9da62")
 	)
-	(text "9 V test mode: R20 = 200k, R21 = 10k. Normal 20 V mode: R20 = 0R, R21 not fitted (tps25730a p.31, p.37).\nPD_LDO_3V3 is not the board +3V3. Never join them."
+	(text "9 V test mode: R20 = 200k, R21 = 10k. Normal 20 V mode: R20 = 0R, R21 not fitted (tps25730a p.31, p.37).\nPD_LDO_3V3 is not the board +3V3. Never join them.\nR22 to R25: codes 5 and 3 = asks for up to 5 A, 100 W (p.31, p.38). A 3 A charger still works and gives 3 A."
 		(exclude_from_sim no)
 		(at 167.64 124.46 0)
 		(effects
@@ -5379,7 +5379,7 @@
 		)
 		(uuid "649c8419-a004-5830-a799-56b6e503c24d")
 	)
-	(text "Current limit: R42 + R45 fitted = 1.0k, 3.33 A typical (2.9 to 3.7 A), full brick current. Remove R45 = 1.5k, 2.2 A typical (2.0 to 2.5 A).\nThe 3.33 A setting does not protect a 3 A brick: firmware must limit total power. Remove R45 for first power-up. R39 holds the amps off until the MCU drives AMP_PWR_EN.\nR37/R38: trips at 22.4 to 23.3 V, releases at 20.4 to 21.3 V.   C37: about 100 ms ramp, about 0.2 A inrush."
+	(text "Current limit: R42 = 680R, 4.9 A typical (4.3 to 5.4 A) (tps25947 p.32). Never below 680R: J10 is rated 5 A.\nThis does not protect a smaller charger: firmware reads the PD contract and limits total power.\nAMP_ISNS: about 0.124 V per amp of amp current, LEDs not included (p.34). R87 must stay at U14 pin 9 (under 50 pF, p.35). R39 holds the amps off until the MCU drives AMP_PWR_EN.\nR37/R38: trips at 22.4 to 23.3 V, releases at 20.4 to 21.3 V.   C37: about 100 ms ramp, about 0.2 A inrush (0.34 A worst), fine for a 3 A charger."
 		(exclude_from_sim no)
 		(at 22.86 370.84 0)
 		(effects
@@ -5471,7 +5471,7 @@
 		)
 		(uuid "a90ce8bb-5b5d-573d-99cb-0dbaf4ce9f93")
 	)
-	(text "2. USB-PD sink: 20 V, 3 A"
+	(text "2. USB-PD sink: 20 V, up to 5 A"
 		(exclude_from_sim no)
 		(at 164.06 21.82 0)
 		(effects
@@ -5708,12 +5708,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7380b843-349e-56e0-9366-e504db0e13aa")
-	)
-	(junction
-		(at 187.96 323.85)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7628f0fd-3519-51e4-a466-853fbbda07a1")
 	)
 	(junction
 		(at 231.14 93.98)
@@ -6215,7 +6209,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 322.58) (xy 203.2 323.85)
+			(xy 203.2 322.58) (xy 203.2 325.12)
 		)
 		(stroke
 			(width 0)
@@ -6362,16 +6356,6 @@
 			(type default)
 		)
 		(uuid "243a1219-d427-5185-ab5d-9188416c9f0f")
-	)
-	(wire
-		(pts
-			(xy 187.96 323.85) (xy 203.2 323.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "243bbcb2-5166-5e2d-a2f6-d5ff61399679")
 	)
 	(wire
 		(pts
@@ -10204,6 +10188,225 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(junction
+		(at 203.2 325.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7b4bcc62-9545-51db-9655-1a90ae20f276")
+	)
+	(wire
+		(pts
+			(xy 203.2 325.12) (xy 205.74 325.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6239c621-a04f-5d96-9574-410507ce6591")
+	)
+	(global_label "AMP_ISNS"
+		(shape output)
+		(at 205.74 325.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a6651e20-13ff-58dd-a025-59bb729448f9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 205.74 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 203.2 328.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7c0d3f52-6a9e-4b61-9d0a-2f5e8b7c1a89")
+		(property "Reference" "C89"
+			(at 205.74 327.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 205.74 330.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "RPI_COMPILED:generic_capc1005x50"
+			(at 203.2 328.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 328.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 203.2 328.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 203.2 328.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
+			(at 203.2 328.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c8d8ff2f-2da7-57fa-99d4-5ca5a73e0fb8")
+		)
+		(pin "2"
+			(uuid "e1258552-0019-5dfd-9331-033d2fc41470")
+		)
+		(instances
+			(project "ioAmp60W"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/2fb8ee27-3c7c-5da1-a578-d3b22a21eb4d"
+					(reference "C89")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 203.2 332.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "869cd47d-ed23-5e45-8034-4ec3dd0103f3")
+		(property "Reference" "#PWR1006"
+			(at 205.74 331.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 203.2 336.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 332.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 332.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\"
+			(at 203.2 332.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "85d2cc31-4db7-5fa0-97a2-2dc23a0a56a0")
+		)
+		(instances
+			(project "ioAmp60W"
+				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/2fb8ee27-3c7c-5da1-a578-d3b22a21eb4d"
+					(reference "#PWR1006")
+					(unit 1)
 				)
 			)
 		)
@@ -14811,9 +15014,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "55dd918a-0f10-5d91-b100-c85e7e151151")
-		(property "Reference" "R45"
+		(property "Reference" "R87"
 			(at 205.74 317.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14824,7 +15027,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3.01k 1%"
+		(property "Value" "10k 1%"
 			(at 205.74 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14868,7 +15071,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-073K01L"
+		(property "MPN" "0603WAF1002T5E"
 			(at 203.2 318.77 0)
 			(hide yes)
 			(show_name no)
@@ -14879,7 +15082,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137732"
+		(property "LCSC" "C25804"
 			(at 203.2 318.77 0)
 			(hide yes)
 			(show_name no)
@@ -14899,7 +15102,7 @@
 		(instances
 			(project "ioAmp60W"
 				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8/2fb8ee27-3c7c-5da1-a578-d3b22a21eb4d"
-					(reference "R45")
+					(reference "R87")
 					(unit 1)
 				)
 			)
@@ -16777,7 +16980,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "200k 1%"
+		(property "Value" "43k 1%"
 			(at 342.9 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16821,7 +17024,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2003T5E"
+		(property "MPN" "0603WAF4302T5E"
 			(at 340.36 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -16832,7 +17035,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25811"
+		(property "LCSC" "C23172"
 			(at 340.36 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -20401,7 +20604,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.5k 1%"
+		(property "Value" "680R 1%"
 			(at 190.5 320.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20445,7 +20648,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1501T5E"
+		(property "MPN" "0603WAF6800T5E"
 			(at 187.96 318.77 0)
 			(hide yes)
 			(show_name no)
@@ -20456,7 +20659,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22843"
+		(property "LCSC" "C23228"
 			(at 187.96 318.77 0)
 			(hide yes)
 			(show_name no)
@@ -25362,7 +25565,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "43k 1%"
+		(property "Value" "10k 1%"
 			(at 317.5 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25406,7 +25609,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4302T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 314.96 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -25417,7 +25620,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23172"
+		(property "LCSC" "C25804"
 			(at 314.96 39.37 0)
 			(hide yes)
 			(show_name no)
