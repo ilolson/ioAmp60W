@@ -1,0 +1,38 @@
+EESchema-LIBRARY Version 2.3
+#encoding utf-8
+#SamacSys ECAD Model SN74AHCT125RGYR
+#/416105/2072342/2.50/15/4/Integrated Circuit
+DEF SN74AHCT125RGYR IC 0 30 Y Y 1 F N
+F0 "IC" 950 1000 50 H V L CNN
+F1 "SN74AHCT125RGYR" 950 900 50 H V L CNN
+F2 "RGY-(S-PVQFN-N14)" 950 800 50 H I L CNN
+F3 "http://www.ti.com/lit/ds/symlink/sn74ahct125.pdf" 950 700 50 H I L CNN
+F4 "Texas Instruments SN74AHCT125RGYR, Quad Bus Buffer, 10 ns@ 50 pF 8mA, 4.5  5.5 V, 14-Pin VQFN" 950 600 50 H I L CNN "Description"
+F5 "" 950 500 50 H I L CNN "Height"
+F6 "Texas Instruments" 950 400 50 H I L CNN "Manufacturer_Name"
+F7 "SN74AHCT125RGYR" 950 300 50 H I L CNN "Manufacturer_Part_Number"
+F8 "595-SN74AHCT125RGYR" 950 200 50 H I L CNN "Mouser Part Number"
+F9 "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/SN74AHCT125RGYR?qs=WzgTT80quPG58uovxcQWdQ%3D%3D" 950 100 50 H I L CNN "Mouser Price/Stock"
+F10 "SN74AHCT125RGYR" 950 0 50 H I L CNN "Arrow Part Number"
+F11 "https://www.arrow.com/en/products/sn74ahct125rgyr/texas-instruments.html?utm_currency=USD&region=nac" 950 -100 50 H I L CNN "Arrow Price/Stock"
+DRAW
+X 1~OE 1 0 -100 200 R 50 50 0 0 P
+X 1A 2 300 -700 200 U 50 50 0 0 P
+X 1Y 3 400 -700 200 U 50 50 0 0 P
+X 2~OE 4 500 -700 200 U 50 50 0 0 P
+X 2A 5 600 -700 200 U 50 50 0 0 P
+X 2Y 6 700 -700 200 U 50 50 0 0 P
+X GND 7 1100 -100 200 L 50 50 0 0 P
+X 3Y 8 1100 0 200 L 50 50 0 0 P
+X 3A 9 800 1000 200 D 50 50 0 0 P
+X 3~OE 10 700 1000 200 D 50 50 0 0 P
+X 4Y 11 600 1000 200 D 50 50 0 0 P
+X 4A 12 500 1000 200 D 50 50 0 0 P
+X 4~OE 13 400 1000 200 D 50 50 0 0 P
+X VCC 14 0 0 200 R 50 50 0 0 P
+X THERMAL_PAD 15 300 1000 200 D 50 50 0 0 P
+P 5 0 1 6 200 800 900 800 900 -500 200 -500 200 800 N
+ENDDRAW
+ENDDEF
+#
+#End Library

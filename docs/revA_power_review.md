@@ -344,7 +344,7 @@ File: `ioAmp60W/power.kicad_sch`, sheet "Power". Parts come from `CustomLibs/ioA
 | Item | State |
 |---|---|
 | Drawn | D10, D11 (DNP), D12, D13, J10, U10, U11, U12, U13, U14, J11 (DNP), all their passives, 22 test points |
-| No footprint yet, left for layout | C29, C40, C41, D12, D13. Vishay's SS34 is in the SMC package (ss34.pdf p.1), but KiCad's SS34 symbol defaults to SMA. Match the part you buy |
+| Parts chosen later | C29, C40, C41, D12, D13: see section 6 of revA_signal_sheets.md. SS34 uses the SMC package, as in ss34.pdf |
 | Main sheet | U2 (NCP1117) removed, replaced by U12. `VBUS` renamed `VBUS_AUDIO`; it now reaches only J1 and C1. C5 stays as the +3V3 output capacitor |
 | PCB | Not updated. It still contains U2 |
 

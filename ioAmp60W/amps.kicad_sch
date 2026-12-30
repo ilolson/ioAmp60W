@@ -1,6 +1,212 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "ee4a109a-65a1-5955-8c95-bd3940efc060") (paper "A2")
 (title_block (title "ioAmp60W - Amps") (rev "A") (company "Designed by Isaac Olson 2027") (comment 1 "Connection tables and page citations: docs/revA_signal_sheets.md"))
-(lib_symbols (symbol "Connector:TestPoint"
+(lib_symbols (symbol "Connector:Screw_Terminal_01x02"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Screw_Terminal_01x02"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "screw terminal"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TerminalBlock*:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Screw_Terminal_01x02_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 0.3302) (xy 0.3302 -0.508)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 -2.2098) (xy 0.3302 -3.048)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 0.508) (xy 0.508 -0.3302)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 -2.032) (xy 0.508 -2.8702)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 -2.54)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Connector:TestPoint"
 		(pin_numbers
 			(hide yes)
 		)
@@ -113,164 +319,6 @@
 					)
 				)
 				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-(symbol "Connector_Generic:Conn_01x02"
-		(pin_names
-			(offset 1.016)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "J"
-			(at 0 2.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Conn_01x02"
-			(at 0 -5.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "connector"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Connector*:*_1x??_*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "Conn_01x02_1_1"
-			(rectangle
-				(start -1.27 1.27)
-				(end 1.27 -3.81)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(rectangle
-				(start -1.27 0.127)
-				(end 0 -0.127)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -2.413)
-				(end 0 -2.667)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(pin passive line
-				(at -5.08 0 0)
-				(length 3.81)
-				(name "Pin_1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -2.54 0)
-				(length 3.81)
-				(name "Pin_2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1706,13 +1754,13 @@
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "C54") (unit 1)))))
 (label "AMP1_OUT_N" (at 55.88 160.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d323f856-f015-5c9e-b4d5-7eae9c996bbf"))
 (symbol (lib_id "Device:FerriteBead") (at 111.76 147.32 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "99bf3bb4-09dd-53ee-80c6-e4c454148666")
- (property "Reference" "FB1" (at 111.76 143.51 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "0R link" (at 111.76 151.13 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 111.76 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 111.76 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Ferrite bead" (at 111.76 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "FB1" (at 111.76 143.51 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "0R link, 1206" (at 111.76 151.13 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Inductor_SMD:L_1206_3216Metric" (at 111.76 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 111.76 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Ferrite bead" (at 111.76 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "KOA TLRZ2BTTD" (at 111.76 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "cb5640fe-9493-5b12-b5ae-36ba580bb0fb")) (pin "2" (uuid "4e4419b9-cd82-583a-92d8-bdbb51ab2d2b"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "FB1") (unit 1)))))
 (label "AMP1_OUT_P" (at 101.6 147.32 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7e9fa861-0d6d-532b-8486-cf64d9b930bf"))
 (label "AMP1_SPK_P" (at 121.92 147.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fe92fbbf-00a7-5b44-9375-319c09f46013"))
 (symbol (lib_id "Device:FerriteBead") (at 111.76 160.02 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "36d3cd77-92cc-5ef6-ac58-6681e77903f4")
- (property "Reference" "FB2" (at 111.76 156.21 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "0R link" (at 111.76 163.83 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 111.76 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 111.76 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Ferrite bead" (at 111.76 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "FB2" (at 111.76 156.21 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "0R link, 1206" (at 111.76 163.83 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Inductor_SMD:L_1206_3216Metric" (at 111.76 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 111.76 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Ferrite bead" (at 111.76 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "KOA TLRZ2BTTD" (at 111.76 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "239c9304-6a5b-5644-b680-88c54618dc8b")) (pin "2" (uuid "bae58180-e33c-5694-8af7-c55458b6e7e0"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "FB2") (unit 1)))))
 (label "AMP1_OUT_N" (at 101.6 160.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "fc550cf6-3eef-5d3d-ba6c-70ac6f7a2774"))
@@ -1747,8 +1795,8 @@
  (property "Reference" "#PWR218" (at 195.58 158.75 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 193.04 163.83 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 193.04 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 193.04 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 193.04 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "c6e1df9e-b11e-5dc3-b9dd-bffeafd7720b"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "#PWR218") (unit 1)))))
-(symbol (lib_id "Connector_Generic:Conn_01x02") (at 256.54 149.86 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "c897675b-ead3-59ed-9899-5e5d507f2bda")
- (property "Reference" "J12" (at 260.35 148.844 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "WOOFER 1" (at 260.35 152.146 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 256.54 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 256.54 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 256.54 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(symbol (lib_id "Connector:Screw_Terminal_01x02") (at 256.54 149.86 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "c897675b-ead3-59ed-9899-5e5d507f2bda")
+ (property "Reference" "J12" (at 260.35 148.844 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "WOOFER 1" (at 260.35 152.146 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (at 256.54 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 256.54 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 256.54 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "Phoenix Contact 1715721" (at 256.54 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "cc6e1aa6-c211-5316-b94b-353e1238762d")) (pin "2" (uuid "02b95c5e-d963-5bc1-a372-38a90e1017c5"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "J12") (unit 1)))))
 (label "AMP1_SPK_P" (at 243.84 149.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6c471cb4-9180-5613-9098-c8cc6bd43041"))
@@ -1934,13 +1982,13 @@
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "C67") (unit 1)))))
 (label "AMP2_OUT_N" (at 340.36 160.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0bdf37a6-5464-57e6-abaf-369f7e6ceccf"))
 (symbol (lib_id "Device:FerriteBead") (at 396.24 147.32 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "e2bafc24-6ba4-5ffb-923f-d4ec511553ca")
- (property "Reference" "FB3" (at 396.24 143.51 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "0R link" (at 396.24 151.13 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 396.24 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 396.24 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Ferrite bead" (at 396.24 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "FB3" (at 396.24 143.51 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "0R link, 1206" (at 396.24 151.13 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Inductor_SMD:L_1206_3216Metric" (at 396.24 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 396.24 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Ferrite bead" (at 396.24 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "KOA TLRZ2BTTD" (at 396.24 147.32 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "c995bedb-aae6-5752-b65a-c11785efc9d6")) (pin "2" (uuid "f47f7cd9-0ac8-5570-b4be-db9d2ac3b42c"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "FB3") (unit 1)))))
 (label "AMP2_OUT_P" (at 386.08 147.32 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "82e084bd-ae12-519c-943c-d555853f5060"))
 (label "AMP2_SPK_P" (at 406.4 147.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "12047777-4eec-59f8-a737-d81831732715"))
 (symbol (lib_id "Device:FerriteBead") (at 396.24 160.02 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f8d66015-4d93-5d43-a738-5f44986bd22e")
- (property "Reference" "FB4" (at 396.24 156.21 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "0R link" (at 396.24 163.83 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 396.24 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 396.24 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Ferrite bead" (at 396.24 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "FB4" (at 396.24 156.21 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "0R link, 1206" (at 396.24 163.83 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Inductor_SMD:L_1206_3216Metric" (at 396.24 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 396.24 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Ferrite bead" (at 396.24 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "KOA TLRZ2BTTD" (at 396.24 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "21268435-a3e6-53e7-b1a4-282f1a0ad461")) (pin "2" (uuid "3f838071-5cb5-5c8a-93ba-2048af572e0c"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "FB4") (unit 1)))))
 (label "AMP2_OUT_N" (at 386.08 160.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4bd11b6a-2168-5293-91f5-9e0c8f8f4a32"))
@@ -1975,8 +2023,8 @@
  (property "Reference" "#PWR236" (at 480.06 158.75 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 477.52 163.83 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 477.52 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 477.52 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 477.52 160.02 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "af2c2099-4343-5655-b803-5798a04c31d5"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "#PWR236") (unit 1)))))
-(symbol (lib_id "Connector_Generic:Conn_01x02") (at 541.02 149.86 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "b3556087-408e-53b1-ae99-3a3c77e0eb4d")
- (property "Reference" "J13" (at 544.83 148.844 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "WOOFER 2" (at 544.83 152.146 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 541.02 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 541.02 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 541.02 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+(symbol (lib_id "Connector:Screw_Terminal_01x02") (at 541.02 149.86 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "b3556087-408e-53b1-ae99-3a3c77e0eb4d")
+ (property "Reference" "J13" (at 544.83 148.844 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "WOOFER 2" (at 544.83 152.146 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (at 541.02 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 541.02 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 541.02 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "Phoenix Contact 1715721" (at 541.02 149.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "400e1f37-0e84-51d8-85e4-fb50e832d96f")) (pin "2" (uuid "129c4b3e-2f89-5ccd-87c0-018d3a9f4836"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8/b59f1da4-824b-5e3b-946d-139a607631ee" (reference "J13") (unit 1)))))
 (label "AMP2_SPK_P" (at 528.32 149.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "eb42be08-6121-5997-a2d7-0040109696ea"))
@@ -2105,7 +2153,7 @@
 (text "VBAT1S: the amps run in PWR_MODE2 and make VBAT1S themselves (p.87). R48 and R55 must stay unfitted in that mode.\nFitting them feeds VBAT1S from +5V (PWR_MODE1): then also change C48 and C61 to 10 uF (p.81).\nSet PVDD_UVLO above 7.3 V in firmware (p.87).\n\nAVDD: R49 and R56 separate the two 4.7 uF capacitors from U13, whose output limit is 10 uF (lp5912 p.7).\nThey drop about 10 mV at 9.2 mA (p.9). This is a design judgement, not something TI specifies: check +1V8 for ringing on the bench.\n\nSDZ: 10k to ground keeps both amps off until the MCU has started. Raise it only when all rails are stable, then wait 1 ms (p.87).\nEnter software shutdown before pulling SDZ low, so VBAT1S discharges (p.87).\n\nOutputs: the 0R links carry the full speaker current, up to the 5.5 to 6.6 A trip point (p.9). If EMI needs a filter, fit ferrites (120 ohm at 100 MHz,\n7 A) with the 1 nF capacitors. Never fit the 1 nF capacitors without the ferrites (p.82).\nVSNS must be picked up on the speaker side of the ferrites, as close to the connector as possible (p.88). 1k is TI's optional value for R50, R51, R57, R58 (p.81).\n\nSDOUT: both amps share TDM_SDOUT in separate time slots. The 33R parts limit current if firmware gives them the same slot by mistake.\nNC pins are left unconnected (p.3). Pads 9 and 32, and 16 and 33, are single corner pads drawn in two pieces." (exclude_from_sim no) (at 20.32 281.94 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "9bec2b30-fada-5b21-8784-763d380684b9"))
 (rectangle (start 386.08 269.24) (end 579.12 345.44) (stroke (width 0.2) (type default) (color 0 0 0 1)) (fill (type none)) (uuid "abb8a223-ae25-59a4-bd55-ca61315101fb"))
 (text "Open items on this sheet" (exclude_from_sim no) (at 387.58 270.74 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "23c23411-9c0f-56f9-8596-d36852f35051"))
-(text "No footprint yet, chosen at layout: FB1 to FB4, J12, J13. All must be rated for 7 A.\n\n22 uF 35 V ceramics lose much of their value at 20 V, so there are two per amp\n(TI asks for one, 22 uF minimum, p.81). Check the curve of the part you buy.\n\nERC does not prove this circuit works. Bench checks still needed:\nPWR_MODE2 start-up, +1V8 stability, output ringing, temperature at full power." (exclude_from_sim no) (at 391.16 281.94 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "9dcd7711-c7f9-5210-bb2f-09361e3745c9"))
+(text "FB1 to FB4: 1206 metal jumper, 50 A (KOA TLRZ2B). An ordinary 1206 0R is often rated 2 A: do not swap it in.\nJ12, J13: 5.08 mm screw terminals.\n\n22 uF 35 V ceramics lose much of their value at 20 V, so there are two per amp\n(TI asks for one, 22 uF minimum, p.81). Check the curve of the part you buy.\n\nERC does not prove this circuit works. Bench checks still needed:\nPWR_MODE2 start-up, +1V8 stability, output ringing, temperature at full power." (exclude_from_sim no) (at 391.16 281.94 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "9dcd7711-c7f9-5210-bb2f-09361e3745c9"))
 (junction (at 109.22 104.14) (diameter 0) (color 0 0 0 0) (uuid "02207ee5-8adb-569b-b07d-d5e80ee8a3e1"))
 (junction (at 152.4 68.58) (diameter 0) (color 0 0 0 0) (uuid "7e4ff8eb-2a50-5137-b61e-e36b92d25525"))
 (junction (at 152.4 88.9) (diameter 0) (color 0 0 0 0) (uuid "8af1660f-0cb2-570b-a1ea-32e0ab5b82f7"))

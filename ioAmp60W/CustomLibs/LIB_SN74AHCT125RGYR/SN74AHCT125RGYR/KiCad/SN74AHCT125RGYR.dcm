@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP SN74AHCT125RGYR
+D Texas Instruments SN74AHCT125RGYR, Quad Bus Buffer, 10 ns@ 50 pF 8mA, 4.5  5.5 V, 14-Pin VQFN
+K
+F http://www.ti.com/lit/ds/symlink/sn74ahct125.pdf
+$ENDCMP
+#
+#End Doc Library

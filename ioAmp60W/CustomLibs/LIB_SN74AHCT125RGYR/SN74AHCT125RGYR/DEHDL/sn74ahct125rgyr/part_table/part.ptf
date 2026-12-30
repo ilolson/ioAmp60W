@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'SN74AHCT125RGYR'
+CLASS = IC
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "ARROW_PART_NUMBER", "ARROW_PRICE/STOCK", "DESCRIPTION", "DATASHEET";
+{========================================================================================}
+ "Texas Instruments", "SN74AHCT125RGYR" (!) = "", "RGY-(S-PVQFN-N14)", "Other", "595-SN74AHCT125RGYR", "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/SN74AHCT125RGYR?qs=WzgTT80quPG58uovxcQWdQ%3D%3D", "SN74AHCT125RGYR", "https://www.arrow.com/en/products/sn74ahct125rgyr/texas-instruments.html?utm_currency=USD&region=nac", "Texas Instruments SN74AHCT125RGYR, Quad Bus Buffer, 10 ns@ 50 pF 8mA, 4.5  5.5 V, 14-Pin VQFN", "http://www.ti.com/lit/ds/symlink/sn74ahct125.pdf"
+END_PART
+
+END.

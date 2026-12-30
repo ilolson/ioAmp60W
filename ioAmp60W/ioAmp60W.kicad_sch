@@ -10873,7 +10873,339 @@
 		)
 		(embedded_fonts no)
 	)
-	)
+	
+(symbol "Connector_Generic:Conn_02x04_Odd_Even"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 1.27 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_02x04_Odd_Even"
+			(at 1.27 -7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_2x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_02x04_Odd_Even_1_1"
+			(rectangle
+				(start -1.27 3.81)
+				(end 3.81 -6.35)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 2.667)
+				(end 2.54 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 0.127)
+				(end 2.54 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 -2.413)
+				(end 2.54 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 3.81 -4.953)
+				(end 2.54 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 2.54 180)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 0 180)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -2.54 180)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -5.08 180)
+				(length 3.81)
+				(name "Pin_8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
 	(text "JST Debug Connector"
 		(exclude_from_sim no)
 		(at 321.31 191.77 0)
@@ -11582,16 +11914,6 @@
 			(type default)
 		)
 		(uuid "34652a30-ac4b-4a89-a81a-929b1eeb1963")
-	)
-	(wire
-		(pts
-			(xy 201.93 208.28) (xy 196.85 208.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34a9e71a-6d62-4f50-b89d-581f181ec6eb")
 	)
 	(wire
 		(pts
@@ -13123,16 +13445,6 @@
 		)
 		(uuid "45e602eb-e965-4a3e-98fb-02ef1f150d34")
 	)
-	(label "GPIO14"
-		(at 196.85 200.66 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "493df916-65b7-4537-9d24-ff7d7c33a98d")
-	)
 	(label "RUN"
 		(at 247.65 215.9 0)
 		(effects
@@ -13223,16 +13535,6 @@
 		)
 		(uuid "a57a2758-5c62-442a-be84-2604385c2bd2")
 	)
-	(label "LED_DATA"
-		(at 194.31 200.66 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c6e23b48-d450-4317-8534-696beef41fa5")
-	)
 	(label "GPIO29_ADC3"
 		(at 259.08 140.97 180)
 		(effects
@@ -13322,16 +13624,6 @@
 			(justify left bottom)
 		)
 		(uuid "f110321d-ad41-4322-92ce-c32c67148662")
-	)
-	(label "GPIO15"
-		(at 199.39 200.66 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f6746e14-e9ca-4e5f-a48d-523da29da4a3")
 	)
 	(label "RUN"
 		(at 217.17 200.66 90)
@@ -23688,83 +23980,6 @@
 		)
 	)
 	(symbol
-		(lib_id "RPI - Power:PWR_NET")
-		(at 196.85 208.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f1dbeb88-7805-4d15-843a-1f81bb6c723d")
-		(property "Reference" "#PWR041"
-			(at 196.85 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 196.85 204.47 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 196.85 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 196.85 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 196.85 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6e9df753-9ba7-47e8-83cd-d77ce72e2d95")
-		)
-		(instances
-			(project "ioAmp60W"
-				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8"
-					(reference "#PWR041")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "RPI - Power:GND")
 		(at 289.56 217.17 0)
 		(mirror y)
@@ -24339,37 +24554,6 @@
  (pin "1" (uuid "a04fb86b-0d8e-5b09-ac38-00e80e799dcf"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR403") (unit 1)))))
 (text "1/16: 20 V reads 1.25 V.\nU1 pin 40 allows only 0.5 V while\n+3V3 is off (rp2350 p.1336)." (exclude_from_sim no) (at 373.38 154.94 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "3b4afd19-c97c-53cd-a502-a61de936c4bb"))
-(symbol (lib_id "Connector_Generic:Conn_02x05_Odd_Even") (at 342.9 180.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "739ae15d-c5a0-5480-891d-d834d86ad12d")
- (property "Reference" "J16" (at 339.09 170.688 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "SPARE GPIO" (at 339.09 188.468 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
- (pin "1" (uuid "b23e03ec-9706-5193-a157-b8ebdd11e3ce")) (pin "2" (uuid "8c7c8384-1e89-59f0-9fe3-2ce85cdaef4c")) (pin "3" (uuid "7304a9b8-7df5-5589-b38d-75535dd377f3")) (pin "4" (uuid "bf3f468a-5c52-5917-bafb-eab2f1d85ef3")) (pin "5" (uuid "8bdebf75-7152-5e29-a685-35fd80aa52c6")) (pin "6" (uuid "34359d13-1eca-53f0-9d65-c4c8b15892c1")) (pin "7" (uuid "c820f15c-4cc8-5afa-8ec9-41317829d283")) (pin "8" (uuid "ab8a2cdf-01c7-5732-bf64-ebd93fb7f7cf")) (pin "9" (uuid "6cc245e3-01b4-5233-8e9c-7cf354f2b037")) (pin "10" (uuid "9dce88ea-9ba8-5eb1-a132-4c6b6e3f9e41"))
- (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "J16") (unit 1)))))
-(label "GPIO7" (at 332.74 177.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5d40e59e-4bc4-5b86-aa89-c24a1d953f11"))
-(label "GPIO14" (at 355.6 177.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8bffb1fa-3c9c-55df-826f-dfe3dc803ecb"))
-(label "GPIO15" (at 332.74 180.34 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8833777c-ce16-5c6f-92e5-e9386a4e71fd"))
-(label "GPIO27_ADC1" (at 355.6 180.34 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7f33146f-83ea-5d8d-a282-500cc1b11c1b"))
-(label "GPIO28_ADC2" (at 332.74 182.88 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "55b4f64b-387d-5017-8383-2224e14af9dd"))
-(label "GPIO29_ADC3" (at 355.6 182.88 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a3ca2731-5c27-5b88-b711-9529250fa6f6"))
-(symbol (lib_id "power:+3V3") (at 332.74 175.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "cdcebfbe-fdc3-5438-93c5-71d7507c4a42")
- (property "Reference" "#PWR404" (at 335.28 173.99 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 332.74 171.704 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 332.74 175.26 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 332.74 175.26 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 332.74 175.26 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
- (pin "1" (uuid "995e5f16-43b9-54d4-ad46-14e363e3880e"))
- (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR404") (unit 1)))))
-(symbol (lib_id "power:+3V3") (at 355.6 175.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8b9707dc-6652-535b-b591-499a95b5139b")
- (property "Reference" "#PWR405" (at 358.14 173.99 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 355.6 171.704 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 355.6 175.26 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 355.6 175.26 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 355.6 175.26 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
- (pin "1" (uuid "3e0e08e2-44d1-5637-826c-5c376589b191"))
- (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR405") (unit 1)))))
-(symbol (lib_id "power:GND") (at 332.74 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "2cc95cb0-c8da-5aee-a170-0026a68073f6")
- (property "Reference" "#PWR406" (at 335.28 184.15 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 332.74 189.23 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 332.74 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 332.74 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 332.74 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
- (pin "1" (uuid "2637a6fa-06ad-5c8e-8525-3b244be596f6"))
- (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR406") (unit 1)))))
-(symbol (lib_id "power:GND") (at 355.6 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d63d0293-2a38-546a-9560-02d74cdd4cb0")
- (property "Reference" "#PWR407" (at 358.14 184.15 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 355.6 189.23 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 355.6 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 355.6 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 355.6 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
- (pin "1" (uuid "06225a62-0b37-5b9c-a112-1d9265f9fac6"))
- (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR407") (unit 1)))))
-(symbol (lib_id "Connector:TestPoint") (at 370.84 200.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d792eaa2-aa52-5c19-a14d-e12c077eca39")
- (property "Reference" "TP39" (at 372.74 197.26 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "LED_DATA" (at 372.74 199.26 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 370.84 200.66 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 370.84 200.66 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "test point" (at 370.84 200.66 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
- (pin "1" (uuid "851bdaa5-03a7-5c07-a7ff-940afda4a82a"))
- (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "TP39") (unit 1)))))
-(label "LED_DATA" (at 373.38 203.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "751fc63b-4e27-54f8-9d1a-96f7a80c7ddb"))
 (symbol (lib_id "Connector:TestPoint") (at 370.84 213.36 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "33fc2bb0-4d10-51d3-926e-2c351e6933ce")
  (property "Reference" "TP40" (at 372.74 209.96 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "RUN" (at 372.74 211.96 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 370.84 213.36 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 370.84 213.36 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "test point" (at 370.84 213.36 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "fc849d6e-c652-52dc-b027-4576d187c8a3"))
@@ -24380,7 +24564,7 @@
  (pin "1" (uuid "d59860c5-ae61-58f4-8f73-7277c6d00d2b"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "TP41") (unit 1)))))
 (label "V20_SENSE" (at 396.24 203.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a0bef714-6c3b-5590-b6e6-e1a3c7b98efd"))
-(text "LED strip: only the pin is reserved (GPIO13, TP39).\nTP48: keep it away from L1 and U1 pins 46 to 50." (exclude_from_sim no) (at 160 262 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "48ce8aa1-360a-5d30-afb0-7a80e52eded2"))
+(text "TP48: keep it away from L1 and U1 pins 46 to 50." (exclude_from_sim no) (at 160 262 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "48ce8aa1-360a-5d30-afb0-7a80e52eded2"))
 (symbol (lib_id "Connector:TestPoint") (at 396.24 213.36 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "fb36597a-ff88-505f-a5d3-2e242df8931c")
  (property "Reference" "TP48" (at 398.14 209.96 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "+1V1" (at 398.14 211.96 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 396.24 213.36 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 396.24 213.36 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "test point" (at 396.24 213.36 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "5f7746d7-ca9a-5a46-a4ea-bf1566c73b49"))
@@ -24407,18 +24591,6 @@
 (wire (pts (xy 386.08 134.62) (xy 396.24 134.62)) (stroke (width 0) (type default)) (uuid "3af94e88-1e85-5f1f-a545-b342c43eb4f5"))
 (wire (pts (xy 396.24 134.62) (xy 396.24 137.16)) (stroke (width 0) (type default)) (uuid "1d6ae5a8-de00-57b5-9581-0c87331fb60a"))
 (wire (pts (xy 396.24 144.78) (xy 396.24 147.32)) (stroke (width 0) (type default)) (uuid "a88e32c4-9ca3-5b5f-a10f-0f6eab3daa11"))
-(wire (pts (xy 337.82 177.8) (xy 332.74 177.8)) (stroke (width 0) (type default)) (uuid "21e985f1-301f-51c1-947c-e0b6b94a61d4"))
-(wire (pts (xy 350.52 177.8) (xy 355.6 177.8)) (stroke (width 0) (type default)) (uuid "c1584685-59ce-5b12-b5c1-353d6fed50a5"))
-(wire (pts (xy 337.82 180.34) (xy 332.74 180.34)) (stroke (width 0) (type default)) (uuid "76cad003-14b4-56dd-b554-7c359cc31f02"))
-(wire (pts (xy 350.52 180.34) (xy 355.6 180.34)) (stroke (width 0) (type default)) (uuid "e81a793e-cddb-56cf-888c-c30ed7c0e0fe"))
-(wire (pts (xy 337.82 182.88) (xy 332.74 182.88)) (stroke (width 0) (type default)) (uuid "e7eaf919-deaa-5760-bc43-7b6aef499aab"))
-(wire (pts (xy 350.52 182.88) (xy 355.6 182.88)) (stroke (width 0) (type default)) (uuid "f9815d0b-c6c1-5bc8-a546-abc7bb029317"))
-(wire (pts (xy 337.82 175.26) (xy 332.74 175.26)) (stroke (width 0) (type default)) (uuid "e2fa52be-b08d-50a5-9333-7fbda749dbb1"))
-(wire (pts (xy 350.52 175.26) (xy 355.6 175.26)) (stroke (width 0) (type default)) (uuid "74e2f4c2-d13e-5651-b90d-6db689665868"))
-(wire (pts (xy 337.82 185.42) (xy 332.74 185.42)) (stroke (width 0) (type default)) (uuid "ee3f3654-c835-5b88-875f-a6905a2f3d11"))
-(wire (pts (xy 350.52 185.42) (xy 355.6 185.42)) (stroke (width 0) (type default)) (uuid "f9d2b01a-df55-57ea-8998-1786425c478a"))
-(wire (pts (xy 370.84 200.66) (xy 370.84 203.2)) (stroke (width 0) (type default)) (uuid "05405e96-92b0-5bb0-bf64-b616166c4381"))
-(wire (pts (xy 370.84 203.2) (xy 373.38 203.2)) (stroke (width 0) (type default)) (uuid "d310b1c1-b6c4-588d-91b6-c3cfe92263d0"))
 (wire (pts (xy 370.84 213.36) (xy 370.84 215.9)) (stroke (width 0) (type default)) (uuid "799f5b9f-c13c-534e-b021-e52e65c0c039"))
 (wire (pts (xy 370.84 215.9) (xy 373.38 215.9)) (stroke (width 0) (type default)) (uuid "6e90a96e-0cb8-52ab-acf3-baa0c03e5cd6"))
 (wire (pts (xy 393.7 200.66) (xy 393.7 203.2)) (stroke (width 0) (type default)) (uuid "50b4f235-9760-5403-860f-49b32da56415"))
@@ -24525,6 +24697,59 @@
 (wire (pts (xy 386.08 237.49) (xy 386.08 240.03)) (stroke (width 0) (type default)) (uuid "38e929c4-ab24-5423-9a83-63a487861015"))
 (wire (pts (xy 386.08 240.03) (xy 388.62 240.03)) (stroke (width 0) (type default)) (uuid "a9a5b944-421e-51bd-87cf-ee101fac255e"))
 (wire (pts (xy 391.16 180.34) (xy 391.16 182.88)) (stroke (width 0) (type default)) (uuid "6eba0acf-43b1-5fe2-a8e7-3a0c4853af91"))
+	(sheet (at 38.1 63.5) (size 38.1 15.24) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "71b23f4c-96c7-5c88-8c6b-265388e81453")
+		(property "Sheetname" "LEDs" (at 38.1 62.7884 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "leds.kicad_sch" (at 38.1 79.3246 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (page "6"))))
+	)
+(global_label "LED_DATA1" (shape output) (at 194.31 200.66 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "107621a7-532a-54f0-ab1f-b7ef810a9e2a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 194.31 200.66 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LED_DATA2" (shape output) (at 196.85 200.66 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "161b1799-46a2-51ff-a0d8-840e523254ec") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 196.85 200.66 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LED_DATA3" (shape output) (at 199.39 200.66 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c5756aa3-243d-5565-8e49-65c8522dc11b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 199.39 200.66 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "Connector:TestPoint") (at 370.84 177.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "5c762957-77c4-5387-8cb9-7480b283ec0e")
+ (property "Reference" "TP39" (at 372.74 174.4 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "LED_DATA1" (at 372.74 176.4 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 370.84 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 370.84 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "test point" (at 370.84 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (pin "1" (uuid "be07cf64-2d92-5759-8e64-969d2fe35fa0"))
+ (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "TP39") (unit 1)))))
+(global_label "LED_DATA1" (shape output) (at 373.38 180.34 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2dfcdc02-b6fa-50ae-be6d-b8e786531d90") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 373.38 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "power:+3V3") (at 201.93 220.98 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "a123a7a1-6035-5303-8f47-77965ddbb263")
+ (property "Reference" "#PWR1001" (at 204.47 219.71 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 201.93 224.79 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 201.93 220.98 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 201.93 220.98 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 201.93 220.98 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (pin "1" (uuid "43d04669-ea5f-5957-ab65-62d69eadfe6a"))
+ (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR1001") (unit 1)))))
+(symbol (lib_id "Connector_Generic:Conn_02x04_Odd_Even") (at 342.9 180.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "7816087b-9a3f-5818-bba9-80f2198fdb15")
+ (property "Reference" "J16" (at 339.09 173.228 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "SPARE GPIO" (at 339.09 188.468 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (pin "1" (uuid "e8664085-90c1-59e8-8fef-7d366a8f164c")) (pin "2" (uuid "7aa2a0be-e020-5492-979a-aa6deeb99bbc")) (pin "3" (uuid "beb5097c-93a7-5cb6-85d9-7727baaeba2c")) (pin "4" (uuid "53d0ddce-1429-5853-8282-ffdbe03cd3dc")) (pin "5" (uuid "7e335a96-d969-5b1a-aedb-28c9c82284c1")) (pin "6" (uuid "baa36c02-b8cc-53e2-8f65-2029226a5833")) (pin "7" (uuid "ffb5c23c-b5c9-5e4a-beb1-22b479d469a9")) (pin "8" (uuid "39ddeeb2-6903-5840-9a9c-95229ccc717c"))
+ (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "J16") (unit 1)))))
+(label "GPIO7" (at 332.74 180.34 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "173caad4-d46b-5ece-816d-0df0740e8760"))
+(label "GPIO27_ADC1" (at 355.6 180.34 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3d9e77b4-0c59-5b9c-9e21-349262243480"))
+(label "GPIO28_ADC2" (at 332.74 182.88 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "68afd717-4e83-56f7-b7f0-011403b3a31c"))
+(label "GPIO29_ADC3" (at 355.6 182.88 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d0be4eae-d172-53c2-be7e-3252649439b6"))
+(symbol (lib_id "power:+3V3") (at 332.74 177.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "50cd6777-cd4c-541c-b06d-9d449fade052")
+ (property "Reference" "#PWR1002" (at 335.28 176.53 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 332.74 174.244 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 332.74 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 332.74 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 332.74 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (pin "1" (uuid "e4c28ee5-1248-5a55-9155-fd9d10d72953"))
+ (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR1002") (unit 1)))))
+(symbol (lib_id "power:+3V3") (at 355.6 177.8 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8066e688-1f99-569e-8292-7fa9440b5d68")
+ (property "Reference" "#PWR1003" (at 358.14 176.53 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 355.6 174.244 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 355.6 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 355.6 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 355.6 177.8 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (pin "1" (uuid "1df33f68-bdaf-50f1-ac31-9ca11c4c6bad"))
+ (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR1003") (unit 1)))))
+(symbol (lib_id "power:GND") (at 332.74 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d493a798-021f-5854-be92-cd9562bed069")
+ (property "Reference" "#PWR1004" (at 335.28 184.15 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 332.74 189.23 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 332.74 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 332.74 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 332.74 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (pin "1" (uuid "d519a23c-cf28-5441-a53c-99cae7b271a5"))
+ (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR1004") (unit 1)))))
+(symbol (lib_id "power:GND") (at 355.6 185.42 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "449a03e6-aca1-5aa4-91ff-43ee16a79838")
+ (property "Reference" "#PWR1005" (at 358.14 184.15 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 355.6 189.23 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 355.6 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 355.6 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \\" (at 355.6 185.42 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (pin "1" (uuid "dd11ed91-7ec6-5727-94f1-456e544f698d"))
+ (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR1005") (unit 1)))))
+(wire (pts (xy 370.84 177.8) (xy 370.84 180.34)) (stroke (width 0) (type default)) (uuid "0c6c1c8e-a4c2-507b-bc47-f04e5d0aee4a"))
+(wire (pts (xy 370.84 180.34) (xy 373.38 180.34)) (stroke (width 0) (type default)) (uuid "f0685b3d-69ba-5a20-b8b4-db75c59da904"))
+(wire (pts (xy 201.93 208.28) (xy 201.93 220.98)) (stroke (width 0) (type default)) (uuid "92ed9681-4f70-5324-b0d5-95bffad3e5f8"))
+(wire (pts (xy 337.82 180.34) (xy 332.74 180.34)) (stroke (width 0) (type default)) (uuid "cc67f572-7973-57c6-912c-53a4d5972279"))
+(wire (pts (xy 350.52 180.34) (xy 355.6 180.34)) (stroke (width 0) (type default)) (uuid "90265f5c-7041-597c-a3f4-8135ef7d2c90"))
+(wire (pts (xy 337.82 182.88) (xy 332.74 182.88)) (stroke (width 0) (type default)) (uuid "05a33de3-4e09-5c7a-a47e-64db5f5ad9de"))
+(wire (pts (xy 350.52 182.88) (xy 355.6 182.88)) (stroke (width 0) (type default)) (uuid "d6edfbb5-876f-5da9-8353-dd3429c7033e"))
+(wire (pts (xy 337.82 177.8) (xy 332.74 177.8)) (stroke (width 0) (type default)) (uuid "9a1422db-98f8-595c-82df-0bf90570ff73"))
+(wire (pts (xy 350.52 177.8) (xy 355.6 177.8)) (stroke (width 0) (type default)) (uuid "589b41fe-1c4b-57be-8e05-1c521c026811"))
+(wire (pts (xy 337.82 185.42) (xy 332.74 185.42)) (stroke (width 0) (type default)) (uuid "2030c38b-eb7b-52b3-9683-d7ead7990d1c"))
+(wire (pts (xy 350.52 185.42) (xy 355.6 185.42)) (stroke (width 0) (type default)) (uuid "24996c70-4bdd-5c65-92af-c1dd6b919ffe"))
 	(sheet_instances
 		(path "/"
 			(page "1")

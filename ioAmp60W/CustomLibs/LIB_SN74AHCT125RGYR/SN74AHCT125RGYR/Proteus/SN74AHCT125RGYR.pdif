@@ -1,0 +1,223 @@
+;Proteus Design Interchange Format
+(PDIF
+ (vendor "SamacSys Limited")
+ (version 1 0)
+ (library
+  (part "SN74AHCT125RGYR"
+   (description "Texas Instruments SN74AHCT125RGYR, Quad Bus Buffer, 10 ns@ 50 pF 8mA, 4.5  5.5 V, 14-Pin VQFN")
+   (family "ANA")
+   (package "RGY-(S-PVQFN-N14)")
+   (attribute "Datasheet Link" "http://www.ti.com/lit/ds/symlink/sn74ahct125.pdf")
+   (attribute "Manufacturer_Name" "Texas Instruments")
+   (attribute "Manufacturer_Part_Number" "SN74AHCT125RGYR")
+   (attribute "Mouser Part Number" "595-SN74AHCT125RGYR")
+   (attribute "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/SN74AHCT125RGYR?qs=WzgTT80quPG58uovxcQWdQ%3D%3D")
+   (attribute "Arrow Part Number" "SN74AHCT125RGYR")
+   (attribute "Arrow Price/Stock" "https://www.arrow.com/en/products/sn74ahct125rgyr/texas-instruments.html?utm_currency=USD&region=nac")
+   (gate
+    (symbol "SN74AHCT125RGYR")
+    (pin "1$OE$" 1 PS)
+    (pin "1A" 2 PS)
+    (pin "1Y" 3 PS)
+    (pin "2$OE$" 4 PS)
+    (pin "2A" 5 PS)
+    (pin "2Y" 6 PS)
+    (pin "GND" 7 PS)
+    (pin "3Y" 8 PS)
+    (pin "3A" 9 PS)
+    (pin "3$OE$" 10 PS)
+    (pin "4Y" 11 PS)
+    (pin "4A" 12 PS)
+    (pin "4$OE$" 13 PS)
+    (pin "VCC" 14 PS)
+    (pin "THERMAL_PAD" 15 PS)
+   )
+  )
+  (symbol "SN74AHCT125RGYR"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 200 800) (pt 900 800) (pt 900 -500) (pt 200 -500) (pt 200 800) (closed))
+   )
+   (terminal
+    (body (symbol "PIN") (pt 0 -100) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 300 -700) (rot 90) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 400 -700) (rot 90) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 500 -700) (rot 90) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 600 -700) (rot 90) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 700 -700) (rot 90) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1100 -100) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1100 0) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 800 1000) (rot 90) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 700 1000) (rot 90) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 600 1000) (rot 90) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 500 1000) (rot 90) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 400 1000) (rot 90) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 0) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 300 1000) (rot 90) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+  )
+  (symbol "PIN"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 0 0) (pt 200 0))))
+  (symbol "PINSHORT"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 0 0) (pt 100 0))))
+  (package "RGY-(S-PVQFN-N14)"
+   (units MM)
+   (layer TASM
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed true)
+      (pt -1.75 1.75)
+      (pt 1.75 1.75)
+      (pt 1.75 -1.75)
+      (pt -1.75 -1.75)
+      (pt -1.75 1.75))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt -1.75 0.35)
+      (pt -1.75 -0.35))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt 1.75 0.35)
+      (pt 1.75 -0.35))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt -1.75 1.75)
+      (pt -1.75 1.15))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt -1.75 -1.75)
+      (pt -1.75 -1.15))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt 1.75 1.75)
+      (pt 1.75 1.15))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt 1.75 -1.75)
+      (pt 1.75 -1.15))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (circle
+      (pt -2.513 -1.022) (pt -2.351 -1.022)
+     )
+    )
+   )
+   (leg 1 (pt -1.725 -0.75) (padstack 1))
+   (leg 2 (pt -1 -1.725) (padstack 0))
+   (leg 3 (pt -0.5 -1.725) (padstack 0))
+   (leg 4 (pt 0 -1.725) (padstack 0))
+   (leg 5 (pt 0.5 -1.725) (padstack 0))
+   (leg 6 (pt 1 -1.725) (padstack 0))
+   (leg 7 (pt 1.725 -0.75) (padstack 7))
+   (leg 8 (pt 1.725 0.75) (padstack 8))
+   (leg 9 (pt 1 1.725) (padstack 0))
+   (leg 10 (pt 0.5 1.725) (padstack 0))
+   (leg 11 (pt 0 1.725) (padstack 0))
+   (leg 12 (pt -0.5 1.725) (padstack 0))
+   (leg 13 (pt -1 1.725) (padstack 0))
+   (leg 14 (pt -1.725 0.75) (padstack 14))
+   (leg 15 (pt 0 0) (padstack 15))
+   (padstack 0
+    (plated false)
+    (pad (layer TCOP) (rectf 0.28 0.85 0 0 90))
+   )
+   (padstack 14
+    (plated false)
+    (pad (layer TCOP) (rectf 0.28 0.85 0 0 0))
+   )
+   (padstack 1
+    (plated false)
+    (pad (layer TCOP) (rectf 0.28 0.85 0 0 0))
+   )
+   (padstack 8
+    (plated false)
+    (pad (layer TCOP) (rectf 0.28 0.85 0 0 0))
+   )
+   (padstack 7
+    (plated false)
+    (pad (layer TCOP) (rectf 0.28 0.85 0 0 0))
+   )
+   (padstack 15
+    (plated false)
+    (pad (layer TCOP) (square 2.05))
+   )
+   (model "SN74AHCT125RGYR.stp"
+    (euler 0 0 90)
+    (offset 0 0 0)
+   )
+  )
+ )
+)

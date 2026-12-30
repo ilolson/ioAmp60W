@@ -1,8 +1,6 @@
-# Rev A: amps, MCU, microphones and audio USB
+# Rev A: amps, MCU, microphones, audio USB and LEDs
 
-Page numbers are PDF pages. AMP = tas2780.pdf, RP = rp2350.pdf, MIC = infineon-im72d128-datasheet-en.pdf, ESD = DS_usblc6-2.pdf, LDO18 = lp5912.pdf, USBC = usb4105.pdf. **[calc]** marks a hand calculation, **[judgement]** a choice no datasheet settles.
-
-The LED sheet is not drawn. Only GPIO13 (TP39) and the +5V_LED rail are reserved for it.
+Page numbers are PDF pages. AMP = tas2780.pdf, RP = rp2350.pdf, MIC = infineon-im72d128-datasheet-en.pdf, ESD = DS_usblc6-2.pdf, LDO18 = lp5912.pdf, USBC = usb4105.pdf, SHIFT = TI SN74AHCT125 datasheet SCLS264R (https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf), LED = Worldsemi WS2812B-2020 V1.3 (https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf). **[calc]** marks a hand calculation, **[judgement]** a choice no datasheet settles.
 
 ## 1. RP2354A pin map
 
@@ -19,7 +17,7 @@ Pin numbers: RP p.1333 to 1336. Functions: RP p.18, p.19.
 | 8, 9 | 12, 13 | AMP_SDA, AMP_SCL | Amps (I2C0) |
 | 10, 11 | 14, 15 | PD_SDA, PD_SCL | TPS25730A (I2C1) |
 | 12 | 16 | AMP2_SDZ | Amp 2 shutdown, active low |
-| 13 | 17 | LED_DATA | TP39, reserved |
+| 13, 14, 15 | 17, 18, 19 | LED_DATA1, LED_DATA2, LED_DATA3 | U18, then the three LED lines |
 | 16, 17, 18 | 27, 28, 29 | AMP_PWR_EN, AMP_PWR_OK, AMP_PWR_FLT_N | eFuse U14 |
 | 19 | 31 | VBUS_DET | Audio USB detect (also the pin's USB VBUS DET function) |
 | 20 | 32 | MIC_CLK_MCU, then R68 33R, MIC_CLK | MK1 |
@@ -27,7 +25,7 @@ Pin numbers: RP p.1333 to 1336. Functions: RP p.18, p.19.
 | 22, 23, 24 | 34, 35, 36 | BMIC_SCK, BMIC_WS, BMIC_SD | Backup I2S mic header J14 |
 | 25 | 37 | AMP_IRQ_N | Both amps, open drain |
 | 26 (ADC0) | 40 | V20_SENSE | +20V divider |
-| 7, 14, 15, 27, 28, 29 | 10, 18, 19, 41, 42, 43 | Spare | J16, with +3V3 and GND |
+| 7, 27, 28, 29 | 10, 41, 42, 43 | Spare | J16 (2x04), with +3V3 and GND |
 
 ### Changes to the main sheet
 
@@ -117,7 +115,39 @@ J14 (backup I2S mic): 1 +3V3, 2 GND, 3 SCK, 4 WS, 5 SD, 6 GND (L/R select). Modu
 
 **R74 differs from ST's drawing [judgement].** ST connects pin 5 to VBUS (ESD p.11). With that link, after the cable is pulled the pull-up on D+ feeds through U17 into VBUS_AUDIO, about 2.7 V **[calc]**, and VBUS_DET lands between a valid low and a valid high. Without it, U17 still clamps D+ and D-. Fit R74 to go back to ST's circuit.
 
-## 5. Clock plan for firmware
+## 5. LEDs
+
+36 x WS2812B-2020 on the board, in three lines of 12, on sheet "LEDs".
+
+| Line | GPIO | Shifter gate (in, out) | Series resistor | LEDs | Bulk capacitor |
+|---|---|---|---|---|---|
+| 1 | 13 | 1 (pin 2, 3) | R81 330R | D14 to D25 | C76 |
+| 2 | 14 | 2 (pin 5, 6) | R82 330R | D26 to D37 | C77 |
+| 3 | 15 | 3 (pin 9, 8) | R83 330R | D38 to D49 | C78 |
+
+- **U18, SN74AHCT125RGYR:** pinout SHIFT p.3, p.4. Reads a high from 2.0 V (p.5), so 3.3 V logic drives it. All enables are grounded. Gate 4 is unused with its input grounded (p.5, p.10). It runs from +5V_LED, so it can not drive unpowered LEDs. R84 to R86 (10k) hold its inputs low until the MCU is running.
+- **LED pins:** 1 DO, 2 GND, 3 DI, 4 VDD (LED p.2).
+- **Current:** 12 mA per colour (LED p.1, p.3). All 36 at full white: 1.30 A, plus up to 22 mA idle, inside the 1.5 A budget. That is about 6.6 W of heat on the board, so limit brightness in firmware **[calc]**.
+- **Capacitors:** 100 nF per LED (C79 to C114). Worldsemi says none are needed (LED p.5); they are there to contain switching noise near the mic and amps **[judgement]**.
+- **+5V capacitance:** about 420 uF nominal in total, limit 1000 uF (tpsm53603.pdf p.4) **[calc]**.
+- **Data timing:** 0 = high for 220 to 380 ns, 1 = high for 580 ns to 1 us, low for 580 ns to 1 us, reset over 280 us, green first (LED p.4).
+- **U18 footprint:** supplied pads kept. The centre paste is split into four 0.92 mm squares as in TI's drawing (RGY0014B, 4223385, p.3).
+- **Assembly:** the LEDs are moisture level 5a. Solder within 24 hours of opening the bag, or bake first (LED p.7, p.8).
+
+## 6. Parts chosen
+
+Each part number is in the MPN field of the symbol. Stock was not checked.
+
+| Parts | Part | Footprint | Basis |
+|---|---|---|---|
+| C29 | Nichicon UUD1V560MCL1GS, 56 uF 35 V | SMD can 6.3 x 7.7 mm | Nichicon CAT.8100M p.3. Keeps +20V inside 47 to 100 uF |
+| C40, C41 | Panasonic EEU-FR1V471, 470 uF 35 V, 1.79 A ripple | Through-hole, 10 mm, 5 mm lead spacing | Distributor data, not a Panasonic datasheet. 16 mm tall |
+| C76 to C78 | Nichicon UUD1C101MCL1GS, 100 uF 16 V | SMD can 6.3 x 5.8 mm | Nichicon CAT.8100M p.2 |
+| D12, D13 | Vishay SS34 | SMC | ss34.pdf. Other makers sell SS34 in SMA or SMB: buy SMC |
+| FB1 to FB4 | KOA TLRZ2BTTD, 0R metal, 50 A | 1206 | KOA TLRZ datasheet p.1, p.2. Do not swap in an ordinary 1206 0R. A 1206 ferrite fits later, but the 120 ohm ones found are rated 6 A and TI lists 7 A (AMP p.82) |
+| J12, J13 | Phoenix Contact 1715721, 5.08 mm screw terminal | 2 pins, 1.3 mm holes | Search summary of the Phoenix datasheet (24 A). The PDF could not be opened |
+
+## 7. Clock plan for firmware
 
 The amps tolerate little BCLK jitter (AMP p.7), so every audio clock should be a whole-number division.
 
@@ -130,7 +160,7 @@ The amps tolerate little BCLK jitter (AMP p.7), so every audio clock should be a
 
 This replaces the 76.8 MHz idea in the power review, which does not divide evenly to 6.144 MHz. USB audio must run in asynchronous mode so the PC follows this rate. BCLK can not double as the mic clock at 6.144 MHz, which is why the mic has its own pin.
 
-## 6. Firmware must
+## 8. Firmware must
 
 1. Keep SDZ low until AMP_PWR_OK is high, then wait 1 ms before I2C (AMP p.87).
 2. Set PWR_MODE2 in both amps before playing, and PVDD_UVLO above 7.3 V (AMP p.87).
@@ -138,22 +168,23 @@ This replaces the 76.8 MHz idea in the power review, which does not divide evenl
 4. Limit total power: the eFuse setting does not protect a 3 A brick.
 5. Enter software shutdown before pulling SDZ low (AMP p.87).
 6. Turn off the USB pull-up when VBUS_DET is low.
+7. Limit LED brightness: +5V_LED has no current limit of its own.
 
-## 7. Checks
+## 9. Checks
 
 | Check | Result |
 |---|---|
-| ERC, KiCad 10.0.6 | No messages on Power, Amps, Mic or Audio USB. Main sheet: 2 errors, 101 warnings |
+| ERC, KiCad 10.0.6 | No messages on Power, Amps, Mic, Audio USB or LEDs. Main sheet: 2 errors, 100 warnings |
 | The 2 errors | U1 pin 46 and +1V1 "not driven". Both were in the Raspberry Pi design |
-| The 101 warnings | 99 unregistered Raspberry Pi libraries, 2 off-grid wire ends |
-| Netlist against a separately typed table | 323 pins on the new sheets, U1 and the debug connectors, 216 on the power sheet: no mismatches |
-| Symbols against footprints | Pin numbers match pads for all 10 project parts that have a project symbol |
+| The 100 warnings | 98 unregistered Raspberry Pi libraries, 2 off-grid wire ends |
+| Netlist against a separately typed table | 581 pins on the new sheets, U1 and the debug connectors, 216 on the power sheet: no mismatches |
+| Symbols against footprints | Pin numbers match pads for all 11 project parts that have a project symbol, and for every stock footprint added with the LED sheet |
 
 **ERC and the netlist check prove the drawing matches the plan. They do not prove the circuit works.** Nothing has been simulated or built.
 
-## 8. Open items
+## 10. Open items
 
 - **PCB not updated.** It still holds the old parts.
-- **No footprint yet:** C29, C40, C41, D12, D13, FB1 to FB4, J12, J13. FB1 to FB4 and the speaker connectors need a 7 A rating.
-- **LEDs:** strip type, level shifter, 330R series resistor and bulk capacitor wait for your decision. Total +5V capacitance must stay under 1000 uF.
-- **Bench checks:** +20V sense at power-up, +1V8 stability, PWR_MODE2 start-up, output ringing, heat at full power, USB unplug detection.
+- **Before ordering:** confirm stock, C40/C41 against Panasonic's datasheet, and J12/J13 against Phoenix's.
+- **LED positions:** the order along each line can be rearranged at layout.
+- **Bench checks:** +20V sense at power-up, +1V8 stability, PWR_MODE2 start-up, output ringing, heat at full power and with all LEDs on, USB unplug detection.

@@ -1,0 +1,9 @@
+Manufacturer=Texas Instruments
+PartNumber=SN74AHCT125RGYR
+PartCategory=Integrated Circuit
+PackageCategory=Other
+PinCount=15
+Version=3.1
+Released=2017-01-21 14:37:11
+Downloaded=2026-12-30 04:48:21
+3D=Y

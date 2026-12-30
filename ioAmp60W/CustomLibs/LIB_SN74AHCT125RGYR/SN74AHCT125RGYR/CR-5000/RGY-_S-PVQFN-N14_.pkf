@@ -1,0 +1,10 @@
+(unit MM)
+
+(package "RGY-_S-PVQFN-N14_"
+    (type UNDEF)
+    (uver 2)
+    (mountForm default
+        (footprintRef "RGY-_S-PVQFN-N14_")
+        (spec "default")
+    )
+)
