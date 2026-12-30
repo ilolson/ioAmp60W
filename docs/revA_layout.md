@@ -22,7 +22,7 @@ A different stackup changes the USB impedance.
 | Net | Routing |
 |---|---|
 | USB D+ and D-, U17 to R7 and R8 | 45.1 and 45.3 mm, top layer, no vias, 0.24 mm lines with a 0.16 mm gap, solid ground under the whole length. About 88 ohm differential **[calc]**, target 90 |
-| +5V to R48 and R55 | In2 strip and B.Cu copper, 0.78 mm at the narrowest, 3 vias at each resistor |
+| +5V to R48 and R55 (both not fitted by default, so this path is only used if they are added) | In2 strip and B.Cu copper, 0.78 mm at the narrowest, 3 vias at each resistor |
 | R48 and R55 to the amps' VBAT pins | Up to 0.5 mm, 0.25 mm in tight spots and at the pin |
 | +20V_AMP at each amp | 0.75 mm at the narrowest between C44/C57 and C46/C59, with 5 vias near the pin. The PVDD pin itself is 0.2 mm wide |
 
