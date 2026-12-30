@@ -119,17 +119,17 @@ J14 (backup I2S mic): 1 +3V3, 2 GND, 3 SCK, 4 WS, 5 SD, 6 GND (L/R select). Modu
 
 36 x WS2812B-2020 on the board, in three lines of 12, on sheet "LEDs".
 
-| Line | GPIO | Shifter gate (in, out) | Series resistor | LEDs | Bulk capacitor |
+| Line | GPIO | Shifter gate (in, out) | Series resistor | LEDs | 100 nF |
 |---|---|---|---|---|---|
-| 1 | 13 | 1 (pin 2, 3) | R81 330R | D14 to D25 | C76 |
-| 2 | 14 | 2 (pin 5, 6) | R82 330R | D26 to D37 | C77 |
-| 3 | 15 | 3 (pin 9, 8) | R83 330R | D38 to D49 | C78 |
+| 1 | 13 | 1 (pin 2, 3) | R81 330R | D14 to D25 | C77 to C80 |
+| 2 | 14 | 2 (pin 5, 6) | R82 330R | D26 to D37 | C81 to C84 |
+| 3 | 15 | 3 (pin 9, 8) | R83 330R | D38 to D49 | C85 to C88 |
 
 - **U18, SN74AHCT125RGYR:** pinout SHIFT p.3, p.4. Reads a high from 2.0 V (p.5), so 3.3 V logic drives it. All enables are grounded. Gate 4 is unused with its input grounded (p.5, p.10). It runs from +5V_LED, so it can not drive unpowered LEDs. R84 to R86 (10k) hold its inputs low until the MCU is running.
 - **LED pins:** 1 DO, 2 GND, 3 DI, 4 VDD (LED p.2).
 - **Current:** 12 mA per colour (LED p.1, p.3). All 36 at full white: 1.30 A, plus up to 22 mA idle, inside the 1.5 A budget. That is about 6.6 W of heat on the board, so limit brightness in firmware **[calc]**.
-- **Capacitors:** 100 nF per LED (C79 to C114). Worldsemi says none are needed (LED p.5); they are there to contain switching noise near the mic and amps **[judgement]**.
-- **+5V capacitance:** about 420 uF nominal in total, limit 1000 uF (tpsm53603.pdf p.4) **[calc]**.
+- **Capacitors:** one 100 nF per three LEDs, at the middle LED (C77 at D15, C78 at D18, and so on). Worldsemi says none are needed (LED p.5); they are there to contain switching noise near the mic and amps. One 100 uF bulk capacitor, C76, where +5V_LED reaches the LEDs **[judgement]**.
+- **+5V capacitance:** about 215 uF nominal in total, limit 1000 uF (tpsm53603.pdf p.4) **[calc]**.
 - **Data timing:** 0 = high for 220 to 380 ns, 1 = high for 580 ns to 1 us, low for 580 ns to 1 us, reset over 280 us, green first (LED p.4).
 - **U18 footprint:** supplied pads kept. The centre paste is split into four 0.92 mm squares as in TI's drawing (RGY0014B, 4223385, p.3).
 - **Assembly:** the LEDs are moisture level 5a. Solder within 24 hours of opening the bag, or bake first (LED p.7, p.8).
@@ -142,12 +142,12 @@ Each part number is in the MPN field of the symbol. Stock was not checked.
 |---|---|---|---|
 | C29 | Nichicon UUD1V560MCL1GS, 56 uF 35 V | SMD can 6.3 x 7.7 mm | Nichicon CAT.8100M p.3. Keeps +20V inside 47 to 100 uF |
 | C40, C41 | Panasonic EEU-FR1V471, 470 uF 35 V, 1.79 A ripple | Through-hole, 10 mm, 5 mm lead spacing | Distributor data, not a Panasonic datasheet. 16 mm tall |
-| C76 to C78 | Nichicon UUD1C101MCL1GS, 100 uF 16 V | SMD can 6.3 x 5.8 mm | Nichicon CAT.8100M p.2 |
+| C76 | Nichicon UUD1C101MCL1GS, 100 uF 16 V | SMD can 6.3 x 5.8 mm | Nichicon CAT.8100M p.2 |
 | D12, D13 | Diodes Incorporated B340A-13-F, 3 A 40 V, 80 A surge | SMA | DS30891 p.1, p.2, pads p.5 (https://www.diodes.com/assets/Datasheets/ds30891.pdf). Replaces the SMC SS34 to save space. An SS34 in SMA also fits |
 | FB1 to FB4, R35, R36, R43 | KOA TLRZ2BTTD, 0R metal, 50 A | 1206 | KOA TLRZ datasheet p.1, p.2. Do not swap in an ordinary 1206 0R. At FB1 to FB4 a 1206 ferrite fits later, but the 120 ohm ones found are rated 6 A and TI lists 7 A (AMP p.82) |
 | J12, J13 | Phoenix Contact 1715721, 5.08 mm screw terminal | 2 pins, 1.3 mm holes | Search summary of the Phoenix datasheet (24 A). The PDF could not be opened |
 
-Test points are 1.0 mm pads.
+Test points are 1.0 mm pads. To keep the number of part types down, every 10k and 100k on the added sheets is 1%, and every 0603 1 uF is 25 V.
 
 ## 7. Clock plan for firmware
 
@@ -179,7 +179,7 @@ This replaces the 76.8 MHz idea in the power review, which does not divide evenl
 | ERC, KiCad 10.0.6 | No messages on Power, Amps, Mic, Audio USB or LEDs. Main sheet: 2 errors, 100 warnings |
 | The 2 errors | U1 pin 46 and +1V1 "not driven". Both were in the Raspberry Pi design |
 | The 100 warnings | 98 unregistered Raspberry Pi libraries, 2 off-grid wire ends |
-| Netlist against a separately typed table | 581 pins on the new sheets, U1 and the debug connectors, 216 on the power sheet: no mismatches |
+| Netlist against a separately typed table | 529 pins on the new sheets, U1 and the debug connectors, 216 on the power sheet: no mismatches |
 | Symbols against footprints | Pin numbers match pads for all 11 project parts that have a project symbol, and for every stock footprint added with the LED sheet |
 
 **ERC and the netlist check prove the drawing matches the plan. They do not prove the circuit works.** Nothing has been simulated or built.
