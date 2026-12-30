@@ -1,0 +1,28 @@
+EESchema-LIBRARY Version 2.3
+#encoding utf-8
+#SamacSys ECAD Model SMBJ22A
+#/616870/2072342/2.50/2/3/TVS Diode (Uni-directional)
+DEF SMBJ22A D 0 30 Y Y 1 F N
+F0 "D" 400 350 50 H V L BNN
+F1 "SMBJ22A" 400 250 50 H V L BNN
+F2 "DIOM5436X261N" 400 150 50 H I L BNN
+F3 "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=09a6ae9a-73cb-4ac4-acac-e6dab92ab953&filename=littelfuse_tvs_diode_smbj_datasheet.pdf" 400 50 50 H I L BNN
+F4 "Excellent clamping capability  Low incremental surge resistance  Typical IR less than 1uA when VBR min>12V  For surface mounted applications to optimize board space  Low profile package  Typical failure mode is short from over-specified voltage or current" 400 -50 50 H I L BNN "Description"
+F5 "2.61" 400 -150 50 H I L BNN "Height"
+F6 "LITTELFUSE" 400 -250 50 H I L BNN "Manufacturer_Name"
+F7 "SMBJ22A" 400 -350 50 H I L BNN "Manufacturer_Part_Number"
+F8 "576-SMBJ22A" 400 -450 50 H I L BNN "Mouser Part Number"
+F9 "https://www.mouser.co.uk/ProductDetail/Littelfuse/SMBJ22A?qs=zHiv0nsVGmoqCxQQ%252B20LPQ%3D%3D" 400 -550 50 H I L BNN "Mouser Price/Stock"
+F10 "SMBJ22A" 400 -650 50 H I L BNN "Arrow Part Number"
+F11 "https://www.arrow.com/en/products/smbj22a/littelfuse?utm_currency=USD&region=nac" 400 -750 50 H I L BNN "Arrow Price/Stock"
+DRAW
+X ~ 1 0 0 200 R 50 50 0 0 P
+X ~ 2 600 0 200 L 50 50 0 0 P
+P 4 0 1 6 200 0 400 100 400 -100 200 0 N
+P 2 0 1 6 200 -80 240 -100 N
+P 2 0 1 6 200 -80 200 80 N
+P 2 0 1 6 160 100 200 80 N
+ENDDRAW
+ENDDEF
+#
+#End Library

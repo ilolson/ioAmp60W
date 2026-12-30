@@ -1,0 +1,119 @@
+;Proteus Design Interchange Format
+(PDIF
+ (vendor "SamacSys Limited")
+ (version 1 0)
+ (library
+  (part "SMBJ22A"
+   (description "Excellent clamping capability  Low incremental surge resistance  Typical IR less than 1uA when VBR min>12V  For surface mounted applications to optimize board space  Low profile package  Typical failure mode is short from over-specified voltage or current")
+   (family "DIO")
+   (package "DIOM5436X261N")
+   (attribute "Datasheet Link" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=09a6ae9a-73cb-4ac4-acac-e6dab92ab953&filename=littelfuse_tvs_diode_smbj_datasheet.pdf")
+   (attribute "Geometry.Height" "2.61mm")
+   (attribute "Manufacturer_Name" "LITTELFUSE")
+   (attribute "Manufacturer_Part_Number" "SMBJ22A")
+   (attribute "Mouser Part Number" "576-SMBJ22A")
+   (attribute "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Littelfuse/SMBJ22A?qs=zHiv0nsVGmoqCxQQ%252B20LPQ%3D%3D")
+   (attribute "Arrow Part Number" "SMBJ22A")
+   (attribute "Arrow Price/Stock" "https://www.arrow.com/en/products/smbj22a/littelfuse?utm_currency=USD&region=nac")
+   (gate
+    (symbol "SMBJ22A")
+    (pin "K" 1 PS)
+    (pin "A" 2 PS)
+   )
+  )
+  (symbol "SMBJ22A"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 200 0) (pt 400 100) (pt 400 -100) (pt 200 0) (closed))
+   )
+   (graphic
+    (stroke 10)
+    (path (pt 200 -80) (pt 240 -100))
+   )
+   (graphic
+    (stroke 10)
+    (path (pt 200 -80) (pt 200 80))
+   )
+   (graphic
+    (stroke 10)
+    (path (pt 160 100) (pt 200 80))
+   )
+   (terminal
+    (body (symbol "PIN") (pt 0 0) (rot 0) (mir 0) (visible true))
+    (name (pt 0 -20) (rot 0) (just TOP LEFT) (visible false))
+    (number (pt 0 20) (rot 0) (just BOTTOM LEFT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 600 0) (rot 0) (mir X) (visible true))
+    (name (pt 0 -20) (rot 0) (just TOP LEFT) (visible false))
+    (number (pt 0 20) (rot 0) (just BOTTOM LEFT) (visible true)))
+  )
+  (symbol "PIN"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 0 0) (pt 200 0))))
+  (symbol "PINSHORT"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 0 0) (pt 100 0))))
+  (package "DIOM5436X261N"
+   (units MM)
+   (layer OCCA
+    (graphic
+     (stroke 0.05)
+     (path
+      (closed true)
+      (pt -3.55 2.22)
+      (pt 3.55 2.22)
+      (pt 3.55 -2.22)
+      (pt -3.55 -2.22)
+      (pt -3.55 2.22))))
+   (layer TASM
+    (graphic
+     (stroke 0.1)
+     (path
+      (closed true)
+      (pt -2.7 1.81)
+      (pt 2.7 1.81)
+      (pt 2.7 -1.81)
+      (pt -2.7 -1.81)
+      (pt -2.7 1.81))))
+   (layer TASM
+    (graphic
+     (stroke 0.1)
+     (path
+      (closed false)
+      (pt -2.7 0.735)
+      (pt -1.625 1.81))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt 2.7 1.81)
+      (pt -3.275 1.81))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt -2.7 -1.81)
+      (pt 2.7 -1.81))))
+   (leg 1 (pt -2.2 0) (padstack 0))
+   (leg 2 (pt 2.2 0) (padstack 0))
+   (padstack 0
+    (plated false)
+    (pad (layer TCOP) (rectf 2.15 2.2 0 0 0))
+   )
+   (model "SMBJ22A.stp"
+    (euler 0 0 0)
+    (offset 0 0 1.409999966621399)
+   )
+  )
+ )
+)

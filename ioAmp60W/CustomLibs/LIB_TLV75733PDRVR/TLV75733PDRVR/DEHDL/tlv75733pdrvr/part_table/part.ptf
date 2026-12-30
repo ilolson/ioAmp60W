@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'TLV75733PDRVR'
+CLASS = DISCRETE
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "ARROW_PART_NUMBER", "ARROW_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "Texas Instruments", "TLV75733PDRVR" (!) = "", "SON65P200X200X80-7N", "Small Outline No-lead", "595-TLV75733PDRVR", "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TLV75733PDRVR?qs=W0yvOO0ixfGlytsi33vetg%3D%3D", "TLV75733PDRVR", "https://www.arrow.com/en/products/tlv75733pdrvr/texas-instruments.html?utm_currency=USD&region=nac", "LDO Voltage Regulators 1A Low-Quiescent-Current Low-Dropout (LDO) Regulator 6-WSON -40 to 125", "http://www.ti.com/lit/gpn/tlv757p", "0.8 mm"
+END_PART
+
+END.

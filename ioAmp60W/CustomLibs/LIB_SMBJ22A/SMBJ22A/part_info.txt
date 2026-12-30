@@ -1,0 +1,9 @@
+Manufacturer=LITTELFUSE
+PartNumber=SMBJ22A
+PartCategory=TVS Diode (Uni-directional)
+PackageCategory=Diodes Moulded
+PinCount=2
+Version=2.1
+Released=2024-09-09 05:53:35
+Downloaded=2026-12-30 03:18:33
+3D=Y

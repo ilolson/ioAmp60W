@@ -1,0 +1,216 @@
+;Proteus Design Interchange Format
+(PDIF
+ (vendor "SamacSys Limited")
+ (version 1 0)
+ (library
+  (part "TPSM53603RDAR"
+   (description "Switching Voltage Regulators")
+   (family "ANA")
+   (package "TPSM53603RDAR")
+   (attribute "Datasheet Link" "https://www.ti.com/lit/gpn/TPSM53603")
+   (attribute "Geometry.Height" "4.1mm")
+   (attribute "Manufacturer_Name" "Texas Instruments")
+   (attribute "Manufacturer_Part_Number" "TPSM53603RDAR")
+   (attribute "Mouser Part Number" "595-TPSM53603RDAR")
+   (attribute "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TPSM53603RDAR?qs=xZ%2FP%252Ba9zWqbr2xZPwU8Y6g%3D%3D")
+   (attribute "Arrow Part Number" "TPSM53603RDAR")
+   (attribute "Arrow Price/Stock" "https://www.arrow.com/en/products/tpsm53603rdar/texas-instruments.html?utm_currency=USD&region=nac")
+   (gate
+    (symbol "TPSM53603RDAR")
+    (pin "VIN_1" 1 PS)
+    (pin "EN" 2 PS)
+    (pin "NC_1" 3 PS)
+    (pin "DNC_1" 4 PS)
+    (pin "DNC_2" 5 PS)
+    (pin "PGOOD" 6 PS)
+    (pin "VOUT_1" 7 PS)
+    (pin "VOUT_2" 8 PS)
+    (pin "FB" 9 PS)
+    (pin "NC_2" 10 PS)
+    (pin "NC_3" 11 PS)
+    (pin "AGND" 12 PS)
+    (pin "V5V" 13 PS)
+    (pin "VIN_2" 14 PS)
+    (pin "PGND_1" 15 PS)
+    (pin "PGND_2" 16 PS)
+    (pin "PGND_3" 17 PS)
+   )
+  )
+  (symbol "TPSM53603RDAR"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 200 100) (pt 1100 100) (pt 1100 -900) (pt 200 -900) (pt 200 100) (closed))
+   )
+   (terminal
+    (body (symbol "PIN") (pt 0 0) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -100) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -200) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -300) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -400) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -500) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -600) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -700) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -800) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 0) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 -100) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 -200) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 -300) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 -400) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 -500) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 -600) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 -700) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+  )
+  (symbol "PIN"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 0 0) (pt 200 0))))
+  (symbol "PINSHORT"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 0 0) (pt 100 0))))
+  (package "TPSM53603RDAR"
+   (units MM)
+   (layer TASM
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed true)
+      (pt -0.2 -1.37)
+      (pt 4.9 -1.37)
+      (pt 4.9 4.23)
+      (pt -0.2 4.23)
+      (pt -0.2 -1.37))))
+   (layer OCCA
+    (graphic
+     (stroke 0.1)
+     (path
+      (closed true)
+      (pt -2.05 5.23)
+      (pt 6.05 5.23)
+      (pt 6.05 -2.37)
+      (pt -2.05 -2.37)
+      (pt -2.05 5.23))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt -1.05 3.63)
+      (arc (pt -1.050 3.630) (pt -1.050 3.580) (pt -0.950 3.680) (start 180.0) (sweep 180.0))
+      (pt -0.95 3.63)
+      (arc (pt -0.950 3.630) (pt -1.050 3.580) (pt -0.950 3.680) (start 180.0) (sweep .0))
+      (pt -1.05 3.63)
+      (arc (pt -1.050 3.630) (pt -1.050 3.580) (pt -0.950 3.680) (start 180.0) (sweep 180.0))
+      (pt -0.95 3.63))))
+   (leg 1 (pt 0.350 3.575) (padstack 1))
+   (leg 2 (pt 0.000 2.600) (padstack 0))
+   (leg 3 (pt 0.000 1.950) (padstack 0))
+   (leg 4 (pt 0.000 1.300) (padstack 0))
+   (leg 5 (pt 0.000 0.650) (padstack 0))
+   (leg 6 (pt 0.000 0.000) (padstack 0))
+   (leg 7 (pt 0.350 -0.725) (padstack 7))
+   (leg 8 (pt 4.350 -0.725) (padstack 8))
+   (leg 9 (pt 4.700 0.000) (padstack 0))
+   (leg 10 (pt 4.700 0.650) (padstack 0))
+   (leg 11 (pt 4.700 1.300) (padstack 0))
+   (leg 12 (pt 4.700 1.950) (padstack 0))
+   (leg 13 (pt 4.700 2.600) (padstack 0))
+   (leg 14 (pt 4.350 3.575) (padstack 14))
+   (leg 15 (pt 2.350 1.430) (padstack 15))
+   (leg 16 (pt 2.350 3.205) (padstack 16))
+   (leg 17 (pt 2.350 -0.345) (padstack 17))
+   (padstack 0
+    (plated false)
+    (pad (layer TCOP) (rectf 0.350 0.700 0 0 0.000))
+   )
+   (padstack 1
+    (plated false)
+    (pad (layer TCOP) (rectf 0.500 1.400 0 0 0.000))
+   )
+   (padstack 7
+    (plated false)
+    (pad (layer TCOP) (rectf 0.500 1.400 0 0 0.000))
+   )
+   (padstack 8
+    (plated false)
+    (pad (layer TCOP) (rectf 0.500 1.400 0 0 0.000))
+   )
+   (padstack 14
+    (plated false)
+    (pad (layer TCOP) (rectf 0.500 1.400 0 0 0.000))
+   )
+   (padstack 15
+    (plated false)
+    (pad (layer TCOP) (square 2.500))
+   )
+   (padstack 16
+    (plated false)
+    (pad (layer TCOP) (rectf 1.050 1.500 0 0 0.000))
+   )
+   (padstack 17
+    (plated false)
+    (pad (layer TCOP) (rectf 1.050 1.500 0 0 0.000))
+   )
+   (model "TPSM53603RDAR.stp"
+    (euler 0 0 0)
+    (offset 2.2799999713897705 1.4299999475479126 0)
+   )
+  )
+ )
+)

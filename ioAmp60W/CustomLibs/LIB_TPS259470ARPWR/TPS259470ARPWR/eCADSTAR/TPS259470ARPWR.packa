@@ -1,0 +1,13 @@
+(unit MM)
+
+(package "TPS259470ARPWR"
+    (type UNDEF)
+    (uver 2)
+    (cuser "SamacSys")
+    (uuser "SamacSys")
+    (utime 2024-04-30-09:21:04)
+    (mountForm default
+        (footprintRef "TPS259470ARPWR")
+        (spec "System")
+    )
+)

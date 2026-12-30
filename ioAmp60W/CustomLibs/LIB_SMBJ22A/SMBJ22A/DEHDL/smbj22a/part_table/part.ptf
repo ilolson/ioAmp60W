@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'SMBJ22A'
+CLASS = DISCRETE
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "ARROW_PART_NUMBER", "ARROW_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "LITTELFUSE", "SMBJ22A" (!) = "", "DIOM5436X261N", "Diodes Moulded", "576-SMBJ22A", "https://www.mouser.co.uk/ProductDetail/Littelfuse/SMBJ22A?qs=zHiv0nsVGmoqCxQQ%252B20LPQ%3D%3D", "SMBJ22A", "https://www.arrow.com/en/products/smbj22a/littelfuse?utm_currency=USD&region=nac", "Excellent clamping capability  Low incremental surge resistance  Typical IR less than 1uA when VBR min>12V  For surface mounted applications to optimize board space  Low profile package  Typical failure mode is short from over-specified voltage or current", "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=09a6ae9a-73cb-4ac4-acac-e6dab92ab953&filename=littelfuse_tvs_diode_smbj_datasheet.pdf", "2.61 mm"
+END_PART
+
+END.

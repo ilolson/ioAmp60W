@@ -1,0 +1,13 @@
+(unit MM)
+
+(package "IM72D128V01XTMA1"
+    (type UNDEF)
+    (uver 2)
+    (cuser "SamacSys")
+    (uuser "SamacSys")
+    (utime 2022-04-27-05:24:13)
+    (mountForm default
+        (footprintRef "IM72D128V01XTMA1")
+        (spec "System")
+    )
+)

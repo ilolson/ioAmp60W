@@ -1,0 +1,10 @@
+(unit MM)
+
+(package "TAS2780RYAR"
+    (type UNDEF)
+    (uver 2)
+    (mountForm default
+        (footprintRef "TAS2780RYAR")
+        (spec "default")
+    )
+)

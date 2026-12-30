@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP TAS2780RYAR
+D Digital Input Mono Class-D Audio Amplifier With Speaker IV Sense
+K
+F https://www.ti.com/lit/ds/symlink/tas2780.pdf?HQS=dis-mous-null-mousermode-dsf-pf-null-wwe&ts=1664341211018&ref_url=https%253A%252F%252Fwww.mouser.in%252F
+$ENDCMP
+#
+#End Doc Library

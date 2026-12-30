@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'TPS25730ADREFR'
+CLASS = IC
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "ARROW_PART_NUMBER", "ARROW_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "Texas Instruments", "TPS25730ADREFR" (!) = "", "TPS25730ADREFR", "Other", "", "", "TPS25730ADREFR", "https://www.arrow.com/en/products/tps25730adrefr/texas-instruments.html?utm_currency=USD&region=nac", "USB Interface IC TPS25730A USB Type-C and USB PD Controller with Integrated Power Switches for Power Applications 38-WQFN -40 to 125", "https://www.ti.com/lit/ds/symlink/tps25730a.pdf", "0.8 mm"
+END_PART
+
+END.

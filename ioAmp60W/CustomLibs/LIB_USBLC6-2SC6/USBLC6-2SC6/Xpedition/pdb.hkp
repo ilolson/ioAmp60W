@@ -1,0 +1,51 @@
+.Filetype ASCII_PDB
+.Version "02.01"
+.Units MM
+.Notation SI
+
+.Job "2219/2072342/2.50/6/2/1"
+.Creator "SamacSys ECAD Model USBLC6-2SC6"
+.Number "USBLC6-2SC6"
+	..Name "USBLC6-2SC6"
+		...Default
+	..Label "USBLC6-2SC6"
+		...Default
+	..Desc "TVS Diode Array Uni-Directional USBLC6-2SC6 17V, SOT-23 6-Pin"
+	..RefPrefix "IC"
+	..TopCell "SOT95P280X145-6N"
+	..BottomCell ""
+	..Prop "Type",	"1",	"Text"
+	..Prop "Manufacturer_Name",	"STMicroelectronics",	"Text"
+	..Prop "Manufacturer_Part_Number",	"USBLC6-2SC6",	"Text"
+	..Prop "Mouser Part Number",	"511-USBLC6-2SC6",	"Text"
+	..Prop "Mouser Price/Stock",	"https://www.mouser.co.uk/ProductDetail/STMicroelectronics/USBLC6-2SC6?qs=po45yt2pPpu%2FhNIlwQdTlg%3D%3D",	"Text"
+	..Prop "Arrow Part Number",	"USBLC6-2SC6",	"Text"
+	..Prop "Arrow Price/Stock",	"https://www.arrow.com/en/products/usblc6-2sc6/stmicroelectronics.html?utm_currency=USD&region=nac",	"Text"
+	..Prop "Description",	"TVS Diode Array Uni-Directional USBLC6-2SC6 17V, SOT-23 6-Pin",	"Text"
+	..Prop "Datasheet Link",	"https://www.st.com/resource/en/datasheet/usblc6-2.pdf",	"Text"
+	..Prop "Height",	"1.45",	"Real"
+	..SwapGroup	"gate1"
+		...SwapID	"P0"
+		...SwapID	"P1"
+		...SwapID	"P2"
+		...SwapID	"P3"
+		...SwapID	"P4"
+		...SwapID	"P5"
+	..Symbol	"SamacSys:USBLC6-2SC6"
+		...Symbol_SwapGroup	"gate1"
+			....PinName	"I/O1_1"
+			....PinName	"GND"
+			....PinName	"I/O2_1"
+			....PinName	"I/O2_2"
+			....PinName	"VBUS"
+			....PinName	"I/O1_2"
+	..Slots
+		...Slot_SwapGroup	"gate1"
+			....SlotID	1
+			....SwapCode	0
+			....PinNumber	"1"
+			....PinNumber	"2"
+			....PinNumber	"3"
+			....PinNumber	"4"
+			....PinNumber	"5"
+			....PinNumber	"6"

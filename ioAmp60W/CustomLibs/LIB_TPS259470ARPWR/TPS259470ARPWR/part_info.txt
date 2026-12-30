@@ -1,0 +1,9 @@
+Manufacturer=Texas Instruments
+PartNumber=TPS259470ARPWR
+PartCategory=Integrated Circuit
+PackageCategory=Other
+PinCount=14
+Version=4.5
+Released=2021-10-15 11:12:50
+Downloaded=2026-12-30 03:05:46
+3D=Y

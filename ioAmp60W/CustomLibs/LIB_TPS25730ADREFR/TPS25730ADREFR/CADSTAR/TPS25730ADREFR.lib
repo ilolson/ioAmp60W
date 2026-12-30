@@ -1,0 +1,18 @@
+.TPS25730ADREFR :1 ;USB Interface IC TPS25730A USB Type-C and USB PD Controller with Integrated Power Switches for Power Applications 38-WQFN -40 to 125
+TPS25730ADREFR
+*STM IC
+*NGS
+*PLB 1="LDO_3V3" 2="ADCIN1" 3="ADCIN2" 4="LDO_1V5" 5="ADCIN3" 6="CAP_MIS" 7="ADCIN4" 8="I2CT_SDA" 9="I2CT_SCL" 10="DBG_ACC" 11="GND_1" 12="GND_2" 13="PLUG_FLIP" 14="GND_3" 15="DRAIN_1" 16="GND_4" 17="GND_5" 18="'FAULT_IN'" 19="'SINK_EN'" 20="PPHV" 23="VBUS_IN" 26="RESERVED_1" 27="PD5VMAX" 28="CC1" 29="CC2" 30="DRAIN_2" 31="GND_6" 32="VBUS" 34="GND_7" 36="RESERVED_2" 37="PLUG_EVENT" 38="VIN_3V3" 39="GND_8" 40="DRAIN_3"
+*MXP 34
+*DFN TPS25730ADREFR
+~!Manufacturer_Name (Texas Instruments)
+~!Manufacturer_Part_Number (TPS25730ADREFR)
+~!Mouser Part Number (-)
+~!Mouser Price/Stock (-)
+~!Arrow Part Number (TPS25730ADREFR)
+~!Link Arrow Price/Stock (https://www.arrow.com/en/products/tps25730adrefr/texas-instruments.html?utm_currency=USD&region=nac)
+~!Link Datasheet (https://www.ti.com/lit/ds/symlink/tps25730a.pdf)
+~!Height (0.8mm)
+~!3D_Model (TPS25730ADREFR)
+TPS25730ADREFR
+1.1!U 2.1!U 3.1!U 4.1!U 5.1!U 6.1!U 7.1!U 8.1!U 9.1!U 10.1!U 11.1!U 12.1!U 13.1!U 14.1!U 15.1!U 16.1!U 17.1!U 18.1!U 19.1!U 20.1!U 23.1!U 26.1!U 27.1!U 28.1!U 29.1!U 30.1!U 31.1!U 32.1!U 34.1!U 36.1!U 37.1!U 38.1!U 39.1!U 40.1!U 

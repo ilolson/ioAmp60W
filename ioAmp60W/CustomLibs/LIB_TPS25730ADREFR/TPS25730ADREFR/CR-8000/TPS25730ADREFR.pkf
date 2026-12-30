@@ -1,0 +1,10 @@
+(unit MM)
+
+(package "TPS25730ADREFR"
+    (type UNDEF)
+    (uver 2)
+    (mountForm default
+        (footprintRef "TPS25730ADREFR")
+        (spec "default")
+    )
+)

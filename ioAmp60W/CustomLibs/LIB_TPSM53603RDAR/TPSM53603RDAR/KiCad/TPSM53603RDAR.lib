@@ -1,0 +1,40 @@
+EESchema-LIBRARY Version 2.3
+#encoding utf-8
+#SamacSys ECAD Model TPSM53603RDAR
+#/11314370/2072342/2.50/17/4/Integrated Circuit
+DEF TPSM53603RDAR IC 0 30 Y Y 1 F N
+F0 "IC" 1150 300 50 H V L CNN
+F1 "TPSM53603RDAR" 1150 200 50 H V L CNN
+F2 "TPSM53603RDAR" 1150 100 50 H I L CNN
+F3 "https://www.ti.com/lit/gpn/TPSM53603" 1150 0 50 H I L CNN
+F4 "Switching Voltage Regulators" 1150 -100 50 H I L CNN "Description"
+F5 "4.1" 1150 -200 50 H I L CNN "Height"
+F6 "Texas Instruments" 1150 -300 50 H I L CNN "Manufacturer_Name"
+F7 "TPSM53603RDAR" 1150 -400 50 H I L CNN "Manufacturer_Part_Number"
+F8 "595-TPSM53603RDAR" 1150 -500 50 H I L CNN "Mouser Part Number"
+F9 "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TPSM53603RDAR?qs=xZ%2FP%252Ba9zWqbr2xZPwU8Y6g%3D%3D" 1150 -600 50 H I L CNN "Mouser Price/Stock"
+F10 "TPSM53603RDAR" 1150 -700 50 H I L CNN "Arrow Part Number"
+F11 "https://www.arrow.com/en/products/tpsm53603rdar/texas-instruments.html?utm_currency=USD&region=nac" 1150 -800 50 H I L CNN "Arrow Price/Stock"
+DRAW
+X VIN_1 1 0 0 200 R 50 50 0 0 P
+X EN 2 0 -100 200 R 50 50 0 0 P
+X NC_1 3 0 -200 200 R 50 50 0 0 P
+X DNC_1 4 0 -300 200 R 50 50 0 0 P
+X DNC_2 5 0 -400 200 R 50 50 0 0 P
+X PGOOD 6 0 -500 200 R 50 50 0 0 P
+X VOUT_1 7 0 -600 200 R 50 50 0 0 P
+X VOUT_2 8 0 -700 200 R 50 50 0 0 P
+X FB 9 0 -800 200 R 50 50 0 0 P
+X NC_2 10 1300 0 200 L 50 50 0 0 P
+X NC_3 11 1300 -100 200 L 50 50 0 0 P
+X AGND 12 1300 -200 200 L 50 50 0 0 P
+X V5V 13 1300 -300 200 L 50 50 0 0 P
+X VIN_2 14 1300 -400 200 L 50 50 0 0 P
+X PGND_1 15 1300 -500 200 L 50 50 0 0 P
+X PGND_2 16 1300 -600 200 L 50 50 0 0 P
+X PGND_3 17 1300 -700 200 L 50 50 0 0 P
+P 5 0 1 6 200 100 1100 100 1100 -900 200 -900 200 100 N
+ENDDRAW
+ENDDEF
+#
+#End Library

@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP TPS25730ADREFR
+D USB Interface IC TPS25730A USB Type-C and USB PD Controller with Integrated Power Switches for Power Applications 38-WQFN -40 to 125
+K
+F https://www.ti.com/lit/ds/symlink/tps25730a.pdf
+$ENDCMP
+#
+#End Doc Library

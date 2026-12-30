@@ -1,0 +1,13 @@
+(unit MM)
+
+(package "TLV75733PDRVR"
+    (type UNDEF)
+    (uver 2)
+    (cuser "SamacSys")
+    (uuser "SamacSys")
+    (utime 2025-10-31-10:39:56)
+    (mountForm default
+        (footprintRef "SON65P200X200X80-7N")
+        (spec "System")
+    )
+)

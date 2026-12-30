@@ -1,0 +1,10 @@
+(unit MM)
+
+(package "TPSM53603RDAR"
+    (type UNDEF)
+    (uver 2)
+    (mountForm default
+        (footprintRef "TPSM53603RDAR")
+        (spec "default")
+    )
+)

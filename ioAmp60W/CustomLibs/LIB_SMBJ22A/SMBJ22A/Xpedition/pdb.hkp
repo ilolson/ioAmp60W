@@ -1,0 +1,39 @@
+.Filetype ASCII_PDB
+.Version "02.01"
+.Units MM
+.Notation SI
+
+.Job "616870/2072342/2.50/2/3/1"
+.Creator "SamacSys ECAD Model SMBJ22A"
+.Number "SMBJ22A"
+	..Name "SMBJ22A"
+		...Default
+	..Label "SMBJ22A"
+		...Default
+	..Desc "Excellent clamping capability  Low incremental surge resistance  Typical IR less than 1uA when VBR min>12V  For surface mounted applications to optimize board space  Low profile package  Typical failure mode is short from over-specified voltage or current"
+	..RefPrefix "D"
+	..TopCell "DIOM5436X261N"
+	..BottomCell ""
+	..Prop "Type",	"1",	"Text"
+	..Prop "Manufacturer_Name",	"LITTELFUSE",	"Text"
+	..Prop "Manufacturer_Part_Number",	"SMBJ22A",	"Text"
+	..Prop "Mouser Part Number",	"576-SMBJ22A",	"Text"
+	..Prop "Mouser Price/Stock",	"https://www.mouser.co.uk/ProductDetail/Littelfuse/SMBJ22A?qs=zHiv0nsVGmoqCxQQ%252B20LPQ%3D%3D",	"Text"
+	..Prop "Arrow Part Number",	"SMBJ22A",	"Text"
+	..Prop "Arrow Price/Stock",	"https://www.arrow.com/en/products/smbj22a/littelfuse?utm_currency=USD&region=nac",	"Text"
+	..Prop "Description",	"Excellent clamping capability  Low incremental surge resistance  Typical IR less than 1uA when VBR min>12V  For surface mounted applications to optimize board space  Low profile package  Typical failure mode is short from over-specified voltage or current",	"Text"
+	..Prop "Datasheet Link",	"https://www.littelfuse.com/media?resourcetype=datasheets&itemid=09a6ae9a-73cb-4ac4-acac-e6dab92ab953&filename=littelfuse_tvs_diode_smbj_datasheet.pdf",	"Text"
+	..Prop "Height",	"2.61",	"Real"
+	..SwapGroup	"gate1"
+		...SwapID	"P0"
+		...SwapID	"P1"
+	..Symbol	"SamacSys:SMBJ22A"
+		...Symbol_SwapGroup	"gate1"
+			....PinName	"K"
+			....PinName	"A"
+	..Slots
+		...Slot_SwapGroup	"gate1"
+			....SlotID	1
+			....SwapCode	0
+			....PinNumber	"1"
+			....PinNumber	"2"

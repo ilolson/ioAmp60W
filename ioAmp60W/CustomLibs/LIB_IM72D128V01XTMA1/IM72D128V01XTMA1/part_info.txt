@@ -1,0 +1,9 @@
+Manufacturer=Infineon
+PartNumber=IM72D128V01XTMA1
+PartCategory=Microphone
+PackageCategory=Other
+PinCount=5
+Version=1.2
+Released=2022-04-27 05:24:13
+Downloaded=2026-12-30 01:26:25
+3D=Y

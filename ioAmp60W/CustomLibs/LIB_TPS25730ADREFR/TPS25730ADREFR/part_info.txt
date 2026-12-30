@@ -1,0 +1,9 @@
+Manufacturer=Texas Instruments
+PartNumber=TPS25730ADREFR
+PartCategory=Integrated Circuit
+PackageCategory=Other
+PinCount=34
+Version=1.5
+Released=2026-07-31 11:49:00
+Downloaded=2026-12-30 03:21:36
+3D=Y

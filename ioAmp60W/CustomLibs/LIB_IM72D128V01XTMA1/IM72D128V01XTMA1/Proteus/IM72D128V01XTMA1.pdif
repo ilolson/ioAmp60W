@@ -1,0 +1,137 @@
+;Proteus Design Interchange Format
+(PDIF
+ (vendor "SamacSys Limited")
+ (version 1 0)
+ (library
+  (part "IM72D128V01XTMA1"
+   (description "MEMS Microphones")
+   (family "ANA")
+   (package "IM72D128V01XTMA1")
+   (attribute "Datasheet Link" "https://www.infineon.com/dgdl/Infineon-IM72D128-DataSheet-v01_00-EN.pdf?fileId=8ac78c8c80027ecd0180612a60277e10")
+   (attribute "Geometry.Height" "1.3mm")
+   (attribute "Manufacturer_Name" "Infineon")
+   (attribute "Manufacturer_Part_Number" "IM72D128V01XTMA1")
+   (attribute "Mouser Part Number" "726-IM72D128V01XTMA1")
+   (attribute "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Infineon-Technologies/IM72D128V01XTMA1?qs=Znm5pLBrcAIypkbBgAu9GQ%3D%3D")
+   (attribute "Arrow Part Number" "IM72D128V01XTMA1")
+   (attribute "Arrow Price/Stock" "https://www.arrow.com/en/products/im72d128v01xtma1/infineon-technologies-ag.html?utm_currency=USD&region=asia")
+   (gate
+    (symbol "IM72D128V01XTMA1")
+    (pin "DATA" 1 PS)
+    (pin "VDD" 2 PS)
+    (pin "CLOCK" 3 PS)
+    (pin "SELECT" 4 PS)
+    (pin "GND" 5 PS)
+   )
+  )
+  (symbol "IM72D128V01XTMA1"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 200 100) (pt 1100 100) (pt 1100 -300) (pt 200 -300) (pt 200 100) (closed))
+   )
+   (terminal
+    (body (symbol "PIN") (pt 0 0) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -100) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 0 -200) (rot 0) (mir 0) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 0) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+   (terminal
+    (body (symbol "PIN") (pt 1300 -100) (rot 0) (mir X) (visible true))
+    (name (pt 230 0) (rot 0) (just MIDDLE LEFT) (visible true))
+    (number (pt 140 20) (rot 0) (just BOTTOM RIGHT) (visible true)))
+  )
+  (symbol "PIN"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 0 0) (pt 200 0))))
+  (symbol "PINSHORT"
+   (units THOU)
+   (origin (pt 0 0))
+   (graphic
+    (stroke 10)
+    (path (pt 0 0) (pt 100 0))))
+  (package "IM72D128V01XTMA1"
+   (units MM)
+   (layer TASM
+    (graphic
+     (stroke 0.1)
+     (path
+      (closed true)
+      (pt 1.5 -2)
+      (pt -1.5 -2)
+      (pt -1.5 2)
+      (pt 1.5 2)
+      (pt 1.5 -2))))
+   (layer OCCA
+    (graphic
+     (stroke 0.1)
+     (path
+      (closed true)
+      (pt -2.5 3)
+      (pt 2.5 3)
+      (pt 2.5 -3)
+      (pt -2.5 -3)
+      (pt -2.5 3))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt 1.5 0.4)
+      (pt 1.5 -2)
+      (pt 0.8 -2))))
+   (layer TSLK
+    (graphic
+     (stroke 0.2)
+     (path
+      (closed false)
+      (pt -1.5 0.4)
+      (pt -1.5 -2)
+      (pt -0.8 -2))))
+   (layer TSLK
+    (graphic
+     (stroke 0.1)
+     (path
+      (closed true)
+      (pt 2 1.6)
+      (arc (pt 2.000 1.600) (pt 1.950 1.500) (pt 2.050 1.600) (start 180.0) (sweep 90.0))
+      (pt 2 1.5)
+      (arc (pt 2.000 1.500) (pt 1.950 1.500) (pt 2.050 1.600) (start 180.0) (sweep -90.0))
+      (pt 2 1.6))))
+   (leg 1 (pt 0.850 1.500) (padstack 0))
+   (leg 2 (pt 0.850 0.800) (padstack 0))
+   (leg 3 (pt -0.850 1.500) (padstack 0))
+   (leg 4 (pt -0.850 0.800) (padstack 0))
+   (leg 5 (pt 0.000 -0.680) (padstack 5))
+   (padstack 0
+    (plated false)
+    (pad (layer TCOP) (rectf 0.450 0.750 0 0 0.000))
+   )
+   (padstack 5
+    (hole 1.16)
+    (plated true)
+    (pad (layer TCOP) (round 2.080))
+    (pad (layer INNER) (round 2.080))
+    (pad (layer BCOP) (round 2.080))
+   )
+   (model "IM72D128V01XTMA1.stp"
+    (euler 90 0 180)
+    (offset 0 0 0)
+   )
+  )
+ )
+)

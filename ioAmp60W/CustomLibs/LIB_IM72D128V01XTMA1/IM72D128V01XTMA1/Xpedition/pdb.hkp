@@ -1,0 +1,48 @@
+.Filetype ASCII_PDB
+.Version "02.01"
+.Units MM
+.Notation SI
+
+.Job "16120637/2072342/2.50/5/3/1"
+.Creator "SamacSys ECAD Model IM72D128V01XTMA1"
+.Number "IM72D128V01XTMA1"
+	..Name "IM72D128V01XTMA1"
+		...Default
+	..Label "IM72D128V01XTMA1"
+		...Default
+	..Desc "MEMS Microphones"
+	..RefPrefix "MK"
+	..TopCell "IM72D128V01XTMA1"
+	..BottomCell ""
+	..Prop "Type",	"1",	"Text"
+	..Prop "Manufacturer_Name",	"Infineon",	"Text"
+	..Prop "Manufacturer_Part_Number",	"IM72D128V01XTMA1",	"Text"
+	..Prop "Mouser Part Number",	"726-IM72D128V01XTMA1",	"Text"
+	..Prop "Mouser Price/Stock",	"https://www.mouser.co.uk/ProductDetail/Infineon-Technologies/IM72D128V01XTMA1?qs=Znm5pLBrcAIypkbBgAu9GQ%3D%3D",	"Text"
+	..Prop "Arrow Part Number",	"IM72D128V01XTMA1",	"Text"
+	..Prop "Arrow Price/Stock",	"https://www.arrow.com/en/products/im72d128v01xtma1/infineon-technologies-ag.html?utm_currency=USD&region=asia",	"Text"
+	..Prop "Description",	"MEMS Microphones",	"Text"
+	..Prop "Datasheet Link",	"https://www.infineon.com/dgdl/Infineon-IM72D128-DataSheet-v01_00-EN.pdf?fileId=8ac78c8c80027ecd0180612a60277e10",	"Text"
+	..Prop "Height",	"1.3",	"Real"
+	..SwapGroup	"gate1"
+		...SwapID	"P0"
+		...SwapID	"P1"
+		...SwapID	"P2"
+		...SwapID	"P3"
+		...SwapID	"P4"
+	..Symbol	"SamacSys:IM72D128V01XTMA1"
+		...Symbol_SwapGroup	"gate1"
+			....PinName	"DATA"
+			....PinName	"VDD"
+			....PinName	"CLOCK"
+			....PinName	"SELECT"
+			....PinName	"GND"
+	..Slots
+		...Slot_SwapGroup	"gate1"
+			....SlotID	1
+			....SwapCode	0
+			....PinNumber	"1"
+			....PinNumber	"2"
+			....PinNumber	"3"
+			....PinNumber	"4"
+			....PinNumber	"5"

@@ -1,0 +1,18 @@
+.IM72D128V01XTMA1 :1 ;MEMS Microphones
+IM72D128V01XTMA1
+*STM MK
+*NGS
+*PLB 1="DATA" 2="VDD" 3="CLOCK" 4="SELECT" 5="GND"
+*MXP 5
+*DFN IM72D128V01XTMA1
+~!Manufacturer_Name (Infineon)
+~!Manufacturer_Part_Number (IM72D128V01XTMA1)
+~!Mouser Part Number (726-IM72D128V01XTMA1)
+~!Link Mouser Price/Stock (https://www.mouser.co.uk/ProductDetail/Infineon-Technologies/IM72D128V01XTMA1?qs=Znm5pLBrcAIypkbBgAu9GQ%3D%3D)
+~!Arrow Part Number (IM72D128V01XTMA1)
+~!Link Arrow Price/Stock (https://www.arrow.com/en/products/im72d128v01xtma1/infineon-technologies-ag.html?utm_currency=USD&region=asia)
+~!Link Datasheet (https://www.infineon.com/dgdl/Infineon-IM72D128-DataSheet-v01_00-EN.pdf?fileId=8ac78c8c80027ecd0180612a60277e10)
+~!Height (1.3mm)
+~!3D_Model (IM72D128V01XTMA1)
+IM72D128V01XTMA1
+1.1!U 2.1!U 3.1!U 4.1!U 5.1!U 

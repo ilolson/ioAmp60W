@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'TAS2780RYAR'
+CLASS = IC
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "ARROW_PART_NUMBER", "ARROW_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "Texas Instruments", "TAS2780RYAR" (!) = "", "TAS2780RYAR", "Other", "595-TAS2780RYAR", "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TAS2780RYAR?qs=vvQtp7zwQdPyx50LyBP%2FvQ%3D%3D", "TAS2780RYAR", "null?region=nac", "Digital Input Mono Class-D Audio Amplifier With Speaker IV Sense", "https://www.ti.com/lit/ds/symlink/tas2780.pdf?HQS=dis-mous-null-mousermode-dsf-pf-null-wwe&ts=1664341211018&ref_url=https%253A%252F%252Fwww.mouser.in%252F", "1 mm"
+END_PART
+
+END.

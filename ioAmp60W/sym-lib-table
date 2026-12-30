@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "ioLogo") (type "KiCad") (uri "${KIPRJMOD}/CustomLibs/ioLogo.kicad_sym") (options "") (descr ""))
+)

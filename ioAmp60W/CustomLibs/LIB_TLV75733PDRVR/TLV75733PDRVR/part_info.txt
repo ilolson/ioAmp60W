@@ -1,0 +1,9 @@
+Manufacturer=Texas Instruments
+PartNumber=TLV75733PDRVR
+PartCategory=Power Supply
+PackageCategory=Small Outline No-lead
+PinCount=7
+Version=2.1
+Released=2018-07-19 17:06:04
+Downloaded=2026-12-30 02:03:50
+3D=Y

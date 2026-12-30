@@ -1,0 +1,37 @@
+EESchema-LIBRARY Version 2.3
+#encoding utf-8
+#SamacSys ECAD Model TPS259470ARPWR
+#/15332627/2072342/2.50/14/4/Integrated Circuit
+DEF TPS259470ARPWR IC 0 30 Y Y 1 F N
+F0 "IC" 1850 300 50 H V L CNN
+F1 "TPS259470ARPWR" 1850 200 50 H V L CNN
+F2 "TPS259470ARPWR" 1850 100 50 H I L CNN
+F3 "https://www.ti.com/lit/ds/symlink/tps25947.pdf?ts=1634114154088&ref_url=https%253A%252F%252Fwww.ti.com%252Fstore%252Fti%252Fen%252Fp%252Fproduct%252F%253Fp%253DTPS259470ARPWR" 1850 0 50 H I L CNN
+F4 "Hot Swap Voltage Controllers 2.7-V to 23-V, 28-m?, 5.5-A eFuse with integrated reverse polarity protection.." 1850 -100 50 H I L CNN "Description"
+F5 "1" 1850 -200 50 H I L CNN "Height"
+F6 "Texas Instruments" 1850 -300 50 H I L CNN "Manufacturer_Name"
+F7 "TPS259470ARPWR" 1850 -400 50 H I L CNN "Manufacturer_Part_Number"
+F8 "595-TPS259470ARPWR" 1850 -500 50 H I L CNN "Mouser Part Number"
+F9 "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TPS259470ARPWR?qs=iLbezkQI%252BshPGMSX3AmK8g%3D%3D" 1850 -600 50 H I L CNN "Mouser Price/Stock"
+F10 "TPS259470ARPWR" 1850 -700 50 H I L CNN "Arrow Part Number"
+F11 "https://www.arrow.com/en/products/tps259470arpwr/texas-instruments.html?utm_currency=USD&region=nac" 1850 -800 50 H I L CNN "Arrow Price/Stock"
+DRAW
+X EN/UVLO_1 1 0 0 200 R 50 50 0 0 P
+X OVLO_/_OVCSEL 2 0 -100 200 R 50 50 0 0 P
+X PG/_AUXOFF 3 0 -200 200 R 50 50 0 0 P
+X PGTH/_~FLT_1 4 0 -300 200 R 50 50 0 0 P
+X IN 5 0 -400 200 R 50 50 0 0 P
+X OUT 6 0 -500 200 R 50 50 0 0 P
+X DVDT_1 7 0 -600 200 R 50 50 0 0 P
+X GND 8 2000 0 200 L 50 50 0 0 P
+X ILM 9 2000 -100 200 L 50 50 0 0 P
+X ITIMER_1 10 2000 -200 200 L 50 50 0 0 P
+X EN/UVLO_2 11 2000 -300 200 L 50 50 0 0 P
+X PGTH/_~FLT_2 12 2000 -400 200 L 50 50 0 0 P
+X DVDT_2 13 2000 -500 200 L 50 50 0 0 P
+X ITIMER_2 14 2000 -600 200 L 50 50 0 0 P
+P 5 0 1 6 200 100 1800 100 1800 -700 200 -700 200 100 N
+ENDDRAW
+ENDDEF
+#
+#End Library

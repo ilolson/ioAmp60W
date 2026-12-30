@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'IM72D128V01XTMA1'
+CLASS = DISCRETE
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "ARROW_PART_NUMBER", "ARROW_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "Infineon", "IM72D128V01XTMA1" (!) = "", "IM72D128V01XTMA1", "Other", "726-IM72D128V01XTMA1", "https://www.mouser.co.uk/ProductDetail/Infineon-Technologies/IM72D128V01XTMA1?qs=Znm5pLBrcAIypkbBgAu9GQ%3D%3D", "IM72D128V01XTMA1", "https://www.arrow.com/en/products/im72d128v01xtma1/infineon-technologies-ag.html?utm_currency=USD&region=asia", "MEMS Microphones", "https://www.infineon.com/dgdl/Infineon-IM72D128-DataSheet-v01_00-EN.pdf?fileId=8ac78c8c80027ecd0180612a60277e10", "1.3 mm"
+END_PART
+
+END.

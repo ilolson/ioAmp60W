@@ -1,0 +1,18 @@
+.TLV75733PDRVR :1 ;LDO Voltage Regulators 1A Low-Quiescent-Current Low-Dropout (LDO) Regulator 6-WSON -40 to 125
+SON65P200X200X80-7N
+*STM PS
+*NGS
+*PLB 1="OUT" 2="NC_1" 3="GND_1" 4="EN" 5="NC_2" 6="IN" 7="GND_2"
+*MXP 7
+*DFN TLV75733PDRVR
+~!Manufacturer_Name (Texas Instruments)
+~!Manufacturer_Part_Number (TLV75733PDRVR)
+~!Mouser Part Number (595-TLV75733PDRVR)
+~!Link Mouser Price/Stock (https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TLV75733PDRVR?qs=W0yvOO0ixfGlytsi33vetg%3D%3D)
+~!Arrow Part Number (TLV75733PDRVR)
+~!Link Arrow Price/Stock (https://www.arrow.com/en/products/tlv75733pdrvr/texas-instruments.html?utm_currency=USD&region=nac)
+~!Link Datasheet (http://www.ti.com/lit/gpn/tlv757p)
+~!Height (0.8mm)
+~!3D_Model (TLV75733PDRVR)
+TLV75733PDRVR
+1.1!Y 2.1!U 3.1!G 7.1!G 6.1!P 5.1!U 4.1!I 

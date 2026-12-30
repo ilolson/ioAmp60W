@@ -1,0 +1,9 @@
+Manufacturer=Texas Instruments
+PartNumber=TAS2780RYAR
+PartCategory=Integrated Circuit
+PackageCategory=Other
+PinCount=34
+Version=1.9
+Released=2022-09-29 13:55:41
+Downloaded=2026-12-30 01:12:43
+3D=Y
