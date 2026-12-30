@@ -42,7 +42,7 @@ Marks used below:
 | ~~LP5912~~ | Resolved: TI datasheet added as `Datasheets/lp5912.pdf` |
 | ~~USB4105~~ | Resolved: from https://gct.co/files/drawings/usb4105.pdf. Kept out of git because the drawing forbids copying |
 | ~~Schottky~~ | Resolved: SS34, Vishay datasheet added as `Datasheets/ss34.pdf` |
-| **Full RP2350 datasheet** (only the 10-page product brief is here) | MCU sheet: pin functions, GPIO behaviour with 3.3 V off, PLL limits, unused QSPI pins on RP2354A |
+| ~~Full RP2350 datasheet~~ | Resolved: `Datasheets/rp2350.pdf`, from Raspberry Pi |
 | **SN74AHCT1G125 datasheet** | LED sheet: pinout, input thresholds |
 | **TPS25730A register/host-interface manual** | Firmware only: PD p.34 shows the I2C protocol, but this PDF has no register map |
 
@@ -134,7 +134,7 @@ The library has one plated 1.16 mm hole and no solder paste on the ground ring. 
 - **IV sense at 3.072 MHz has no spare room.** 64 bits per frame is 8 slots, and two amps with 16-bit V and I use all 8 (AMP p.20). The default one-bit offset pushes the last bit past the frame, where it is cut off (AMP p.20, register 0x0D). Either set the offset to 0, or run BCLK at 6.144 MHz (supported, AMP p.29). I recommend 6.144 MHz.
 - **Mic clock:** BCLK at 3.072 MHz is allowed (2.9 to 3.3 MHz) if duty is 48 to 52% and edges are 13 ns or faster (MIC p.7). At 6.144 MHz it is not. I recommend a separate synchronous 3.072 MHz GPIO, which also keeps the mic running when the amps stop.
 - **Mic supply must be +3V3**, not +1V8. Its inputs may not exceed VDD + 0.3 V (MIC p.7).
-- **Clock accuracy:** the amps tolerate about 0.5 to 1 ns RMS of BCLK jitter (AMP p.7), so the MCU clock should be an exact multiple. 153.6 MHz fits but is above the rated 150 MHz (RP p.3); 76.8 MHz also fits **[calc]**. To be settled with the full RP2350 datasheet.
+- **Clock accuracy:** the amps tolerate about 0.5 to 1 ns RMS of BCLK jitter (AMP p.7), so the MCU clock should be an exact multiple. 153.6 MHz fits but is above the rated 150 MHz (RP p.3); 76.8 MHz also fits **[calc]**. Settled in revA_signal_sheets.md, section 5: 147.43 MHz.
 - **Amp addresses:** ADDR shorted to GND = 0x70, 470 ohm to GND = 0x72 (AMP p.17). Those are 8-bit values, so 0x38 and 0x39 in 7-bit form.
 - **I2C:** put the PD chip on the second I2C controller, so an unpowered PD chip cannot disturb the amps while injecting 5V. **[judgement]**
 
@@ -302,7 +302,7 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 | 6 | IN | +5V; 10 uF to GND (C42). Recommended maximum 6.5 V, absolute maximum 7 V | p.3, p.4, p.21 |
 | 7 (pad) | EP | GND, with thermal vias | p.3 |
 
-**Limit to settle on the amp sheet:** total +1V8 capacitance must be 0.7 to 10 uF (LDO18 p.7). TI asks for 4.7 uF on each amp's AVDD (AMP p.82), so two amps plus C43 is 10.4 uF nominal, just over. The amps' IOVDD capacitors do not count here if IOVDD runs from +3V3, which the 3.3 V MCU signals need anyway (AMP p.4, p.5).
+**Settled on the amp sheet with 1 ohm in each AVDD feed (revA_signal_sheets.md, section 2).** The limit: total +1V8 capacitance must be 0.7 to 10 uF (LDO18 p.7). TI asks for 4.7 uF on each amp's AVDD (AMP p.82), so two amps plus C43 is 10.4 uF nominal, just over. The amps' IOVDD capacitors do not count here if IOVDD runs from +3V3, which the 3.3 V MCU signals need anyway (AMP p.4, p.5).
 
 ### U14: TPS259470ARPWR
 
@@ -332,7 +332,7 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 
 | Item | Connection |
 |---|---|
-| +20V sense | Divider from +20V to an MCU ADC pin. Values wait for the full RP2350 datasheet |
+| +20V sense | R69 150k and R70 10k to GPIO26 on the main sheet (revA_signal_sheets.md, section 1) |
 | Test points | VBUS_PWR, +20V, +5V_BUCK, +5V, +3V3, +1V8, +20V_EFUSE, +20V_AMP, PD_LDO_3V3, PGOOD, CAP_MIS, FAULT_IN, AMP_PWR_EN, AMP_PWR_OK, AMP_PWR_FLT_N, PD_SDA, PD_SCL, and at least 4 GND |
 
 ---
