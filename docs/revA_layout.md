@@ -1,6 +1,6 @@
 # Rev A: PCB layout
 
-93.3 x 44.4 mm, 4 layers, all parts on the top. 292 footprints, 218 fitted. Nothing here has been simulated or built.
+93.3 x 44.4 mm, 4 layers, all parts on the top. 292 footprints, 215 fitted. Nothing here has been simulated or built.
 
 ## Layers
 
