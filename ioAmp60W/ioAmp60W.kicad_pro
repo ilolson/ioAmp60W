@@ -917,6 +917,26 @@
     [
       "94683f5c-9cd9-448e-be96-9792537b5cb8",
       "ioAmp60W"
+    ],
+    [
+      "2fb8ee27-3c7c-5da1-a578-d3b22a21eb4d",
+      "Power"
+    ],
+    [
+      "b59f1da4-824b-5e3b-946d-139a607631ee",
+      "Amps"
+    ],
+    [
+      "27e99f4d-0672-54e7-9b4a-36624cce4d6b",
+      "Mic"
+    ],
+    [
+      "b568718d-0f61-56ad-808b-fff342cf9858",
+      "Audio USB"
+    ],
+    [
+      "71b23f4c-96c7-5c88-8c6b-265388e81453",
+      "LEDs"
     ]
   ],
   "text_variables": {},
