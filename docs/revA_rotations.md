@@ -2,11 +2,11 @@
 
 Checked 30 Dec 2026 on a copy of the board, by running the placement code of KiCad JLCPCB tools 2026.12.10 (Bouni) and comparing every pad with JLCPCB's own footprint for the exact LCSC number. Nothing on the PCB was rotated.
 
-With the plugin's default rules, **44 parts are placed wrong**. The eight rules below fix all of them. **They were entered for this project on 30 Dec 2026**, and the order files were exported with them.
+With the plugin's default rules, **44 parts are placed wrong**. The eight rotation rules below fix all of them. Three more rules correct positions. **They were entered for this project on 30 Dec 2026**, and the order files were exported with them.
 
 ## Rules entered
 
-To enter one again by hand: in the plugin, right-click the part, choose **Add Correction by LCSC**, and type the rotation. Leave both offsets at 0.
+To enter one again by hand: in the plugin, right-click the part, choose **Add Correction by LCSC**, and type the rotation. Leave both offsets at 0, except for the position rules below.
 
 | LCSC number | Parts | Rotation | Without the rule |
 |---|---|---|---|
@@ -19,13 +19,25 @@ To enter one again by hand: in the plugin, right-click the part, choose **Add Co
 | C42411119 | L1 | 180 | Backwards (note 1) |
 | C480516 | J12, J13 | 180 | Speaker wires would enter from inside the board (note 2) |
 
+### Position rules
+
+JLCPCB places a part by its own footprint's origin. The plugin exports the centre of the pads. For these parts the two are not the same point, which showed up in JLCPCB's preview on 30 Dec 2026.
+
+| LCSC number | Parts | Rotation | Offset X | Offset Y | Without the rule |
+|---|---|---|---|---|---|
+| C5119248 | MK1 | 0 | 0 | -0.41 | 0.41 mm too low. Contacts reach the wrong pads and the sound hole is off |
+| C3020560 | J10, J17 | 0 | 0 | -0.18 | 0.18 mm too far left |
+| C5214951 | U15, U16 | 0 | 0 | -0.09 | 0.09 mm too far left |
+
+Offsets are in mm and turn with the part, so Y on J10, J17, U15 and U16 (at -90 degrees) moves them right. With the rule, the sound hole in JLCPCB's MK1 footprint lands on ours at (117.20, 112.88).
+
 **Enter each rule once.** The plugin adds it to the KiCad rotation when it exports. Do not also turn the part in JLCPCB's preview, and do not rotate the footprint on the PCB. The plugin uses one rule per part, and a part-number rule replaces the built-in one, so they never add up.
 
 ## Where the rules are saved
 
 In `ioAmp60W/jlcpcb/project.db`, inside this project, together with the plugin's 59 built-in rules. The plugin uses this file for this board by itself.
 
-**Do not turn on "Use global corrections" in the plugin for this project.** That deletes the project's rules. If it happens, enter the eight rules again from this page. The plugin's CSV export of rules also leaves out part-number rules.
+**Do not turn on "Use global corrections" in the plugin for this project.** That deletes the project's rules. If it happens, enter all eleven rules again from this page. The plugin's CSV export of rules also leaves out part-number rules.
 
 ## Every polarized or multi-pin part
 
@@ -40,15 +52,15 @@ Final rotation = KiCad rotation + the one rule that applies. Sides are as seen f
 | D12, D13 | D_SMA | C85098 | 0 | NONE | 0 | - | 0 | left | left | Match, 2 of 2 pads, cathode band agrees |
 | **D14 to D49 (36)** | LED_WS2812B-2020_PLCC4_2.0x2.0mm | C52917434 | 0 | `^LED_WS2812B-2020_PLCC4_2.0x2.0mm` (+90) | 90 | **0** | 0 | top left | top left | Match, 4 of 4 pads |
 | J4 | jst_sm03b-srss-tb-lf--sn- | C160403 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 5 of 5 pads |
-| J10 | USB4105-GF-A | C3020560 | -90 (= 270) | NONE | -90 (= 270) | - | -90 (= 270) | top right | top right | Match, 20 of 20 pads (USB pins share pads, e.g. A1 with B12) |
+| J10 | USB4105-GF-A | C3020560 | -90 (= 270) | NONE | -90 (= 270) | position only | -90 (= 270) | top right | top right | Match, 20 of 20 pads (USB pins share pads, e.g. A1 with B12) |
 | **J12** | TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal | C480516 | 90 | NONE | 90 | **180** | 270 | wires enter from right | wires enter from right | Match on wire-entry side, not pad number (note 2) |
 | **J13** | TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal | C480516 | 90 | NONE | 90 | **180** | 270 | wires enter from right | wires enter from right | Match on wire-entry side, not pad number (note 2) |
 | **J14** | PinHeader_1x06_P2.54mm_Vertical | C37208 | 90 | NONE | 90 | **270** | 0 | left | left | Match, 6 of 6 pads |
 | J15 | SM03B-SRSS-TB | C160403 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 5 of 5 pads |
 | **J16** | PinHeader_2x04_P2.54mm_Vertical | C492421 | 90 | NONE | 90 | **270** | 0 | left | left | Match, 8 of 8 pads |
-| J17 | USB4105-GF-A | C3020560 | -90 (= 270) | NONE | -90 (= 270) | - | -90 (= 270) | top right | top right | Match, 20 of 20 pads (USB pins share pads, e.g. A1 with B12) |
+| J17 | USB4105-GF-A | C3020560 | -90 (= 270) | NONE | -90 (= 270) | position only | -90 (= 270) | top right | top right | Match, 20 of 20 pads (USB pins share pads, e.g. A1 with B12) |
 | **L1** | abracon_aota-b201610s3r3-101-t | C42411119 | 180 | NONE | 180 | **180** | 0 | dot top right (+1V1 side) | dot top right | Match on polarity dot, not pad number (note 1) |
-| MK1 | IM72D128V01XTMA1 | C5119248 | 0 | NONE | 0 | - | 0 | top right | top right | Match, 5 of 5 pads |
+| MK1 | IM72D128V01XTMA1 | C5119248 | 0 | NONE | 0 | position only | 0 | top right | top right | Match, 5 of 5 pads |
 | SW1 | wurthelek_434133025816 | C5504987 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 4 of 4 pads. Either way round works |
 | SW2 | wurthelek_434133025816 | C5504987 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 4 of 4 pads. Either way round works |
 | U1 | rpi_rp2350a_vias | C41378174 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 61 of 61 pads |
@@ -57,8 +69,8 @@ Final rotation = KiCad rotation + the one rule that applies. Sides are as seen f
 | U12 | TLV75733PDRVR | C2868428 | 0 | NONE | 0 | - | 0 | top left | top left | Match, 7 of 7 pads |
 | U13 | LP5912-1.8DRVR | C2876234 | 0 | NONE | 0 | - | 0 | top left | top left | Match, 7 of 7 pads |
 | U14 | TPS259470ARPWR | C3662799 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 10 of 10 pads |
-| U15 | TAS2780RYAR | C5214951 | -90 (= 270) | NONE | -90 (= 270) | - | -90 (= 270) | top right | top right | Match, 30 of 30 pads |
-| U16 | TAS2780RYAR | C5214951 | -90 (= 270) | NONE | -90 (= 270) | - | -90 (= 270) | top right | top right | Match, 30 of 30 pads |
+| U15 | TAS2780RYAR | C5214951 | -90 (= 270) | NONE | -90 (= 270) | position only | -90 (= 270) | top right | top right | Match, 30 of 30 pads |
+| U16 | TAS2780RYAR | C5214951 | -90 (= 270) | NONE | -90 (= 270) | position only | -90 (= 270) | top right | top right | Match, 30 of 30 pads |
 | **U17** | USBLC6-2SC6 | C7519 | 0 | NONE | 0 | **270** | 270 | top left | top left | Match, 6 of 6 pads |
 | U18 | SN74AHCT125RGYR | C2675532 | 0 | NONE | 0 | - | 0 | bottom left | bottom left | Match, 15 of 15 pads |
 | X1 | generic_xtalcc320x250x80-4 | C20625731 | 180 | NONE | 180 | - | 180 | top right | top right | Match, 4 of 4 pads. Either way round works |
@@ -70,17 +82,18 @@ C29 was a Panasonic EEHZK1V560P (C542445) until 30 Dec 2026. JLCPCB has no footp
 
 The other 151 fitted parts are resistors, ceramic capacitors and 0R links. They have no direction, no rule matches them, and they export at their KiCad rotation.
 
-## Can't verify from files
+## Checked in JLCPCB's preview
 
-| What | How to settle it |
-|---|---|
-| JLCPCB's machine data matches its public footprints | Check the preview for every part in bold above |
-| J10, J17, MK1 position. The plugin's centre is up to 0.4 mm from JLCPCB's | In the preview, check that they sit on their pads |
+Checked on 30 Dec 2026 against a picture of the preview. Every polarized and multi-pin part is turned the right way, including C29, L1, all 36 LEDs, and J12 and J13 (wires enter from the board edge). The picture was taken before the position rules were added, so check MK1, J10, J17, U15 and U16 once more after uploading the new CPL.
+
+Not verified: that the parts sit in JLCPCB's reels the way its footprints say.
 
 ## When exporting
 
 The files to upload are in `ioAmp60W/jlcpcb/production_files/`. If the board changes, export again from the plugin.
 
 Use the plugin's CPL file, not KiCad's own placement export. KiCad's puts U11 2.75 mm off centre, and J4, J10, J15 and J17 more than 2 mm off.
+
+Positions (Mid X, Mid Y) of the parts with position rules: MK1 **17.20, -31.79**, J10 **5.00, -11.28**, J17 **5.00, -24.13**, U15 **71.78, -8.45**, U16 **71.78, -26.15**.
 
 These lines in the CPL should read (checked in the 30 Dec 2026 export): C29 **90**, D14 to D49 **0**, D10 **90**, U17 **270**, J14 **0**, J16 **0**, L1 **0**, J12 and J13 **270**.
