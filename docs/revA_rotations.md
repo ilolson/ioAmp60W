@@ -1,0 +1,80 @@
+# Rev A: part rotations for JLCPCB
+
+Checked 30 Dec 2026 on a copy of the board, by running the placement code of KiCad JLCPCB tools 2026.12.10 (Bouni) and comparing every pad with JLCPCB's own footprint for the exact LCSC number. Nothing on the PCB was rotated.
+
+With the plugin's default rules, **43 parts are placed wrong**. The seven rules below fix all of them. **They are not entered in the plugin yet.**
+
+## Rules to enter
+
+In the plugin, right-click the part, choose **Add Correction by LCSC**, and type the rotation. Leave both offsets at 0.
+
+| LCSC number | Parts | Rotation | Without the rule |
+|---|---|---|---|
+| C52917434 | D14 to D49 (36 LEDs) | 0 | A built-in rule turns them 90 degrees, which is wrong for this version (V6) |
+| C523793 | D10 | 270 | 90 degrees off |
+| C7519 | U17 | 270 | 90 degrees off |
+| C37208 | J14 | 270 | 90 degrees off |
+| C492421 | J16 | 270 | 90 degrees off |
+| C42411119 | L1 | 180 | Backwards (note 1) |
+| C480516 | J12, J13 | 180 | Speaker wires would enter from inside the board (note 2) |
+
+**Enter each rule once.** The plugin adds it to the KiCad rotation when it exports. Do not also turn the part in JLCPCB's preview, and do not rotate the footprint on the PCB. The plugin uses one rule per part, and a part-number rule replaces the built-in one, so they never add up.
+
+## Where the rules are saved
+
+The plugin keeps them in its own database on this Mac, not in the board file and not in git. Its CSV export leaves out part-number rules. On another computer, or after a reinstall, enter them again from this page.
+
+## Every polarized or multi-pin part
+
+Final rotation = KiCad rotation + the one rule that applies. Sides are as seen from the top of the board, relative to the part's centre. "Default" is what the plugin exports before the new rules.
+
+| Ref | Footprint | LCSC | KiCad rotation | Default rule matched | Default export | Rule to add | Final rotation | Pin 1, our board | Pin 1, JLCPCB at final rotation | Result |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **C29** | CP_Elec_6.3x7.7 | C542445 | 90 | `^CP_Elec_6.3x7.7` (+180) | 270 | - | 270 | bottom (+) | unknown | **CAN'T VERIFY**: JLCPCB has no footprint for this number |
+| C40, C41 | CP_Radial_D10.0mm_P5.00mm | C178715 | 180 | NONE | 180 | - | 180 | right | right | Match, 2 of 2 pads, + mark agrees |
+| C76 | CP_Elec_6.3x5.8 | C340733 | 0 | NONE | 0 | - | 0 | left | left | Match, 2 of 2 pads, + mark agrees |
+| **D10** | TVS2200DRVR | C523793 | 180 | NONE | 180 | **270** | 90 | bottom right | bottom right | Match, 7 of 7 pads |
+| D12, D13 | D_SMA | C85098 | 0 | NONE | 0 | - | 0 | left | left | Match, 2 of 2 pads, cathode band agrees |
+| **D14 to D49 (36)** | LED_WS2812B-2020_PLCC4_2.0x2.0mm | C52917434 | 0 | `^LED_WS2812B-2020_PLCC4_2.0x2.0mm` (+90) | 90 | **0** | 0 | top left | top left | Match, 4 of 4 pads |
+| J4 | jst_sm03b-srss-tb-lf--sn- | C160403 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 5 of 5 pads |
+| J10 | USB4105-GF-A | C3020560 | -90 (= 270) | NONE | -90 (= 270) | - | -90 (= 270) | top right | top right | Match, 20 of 20 pads (USB pins share pads, e.g. A1 with B12) |
+| **J12** | TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal | C480516 | 90 | NONE | 90 | **180** | 270 | wires enter from right | wires enter from right | Match on wire-entry side, not pad number (note 2) |
+| **J13** | TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal | C480516 | 90 | NONE | 90 | **180** | 270 | wires enter from right | wires enter from right | Match on wire-entry side, not pad number (note 2) |
+| **J14** | PinHeader_1x06_P2.54mm_Vertical | C37208 | 90 | NONE | 90 | **270** | 0 | left | left | Match, 6 of 6 pads |
+| J15 | SM03B-SRSS-TB | C160403 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 5 of 5 pads |
+| **J16** | PinHeader_2x04_P2.54mm_Vertical | C492421 | 90 | NONE | 90 | **270** | 0 | left | left | Match, 8 of 8 pads |
+| J17 | USB4105-GF-A | C3020560 | -90 (= 270) | NONE | -90 (= 270) | - | -90 (= 270) | top right | top right | Match, 20 of 20 pads (USB pins share pads, e.g. A1 with B12) |
+| **L1** | abracon_aota-b201610s3r3-101-t | C42411119 | 180 | NONE | 180 | **180** | 0 | dot top right (+1V1 side) | dot top right | Match on polarity dot, not pad number (note 1) |
+| MK1 | IM72D128V01XTMA1 | C5119248 | 0 | NONE | 0 | - | 0 | top right | top right | Match, 5 of 5 pads |
+| SW1 | wurthelek_434133025816 | C5504987 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 4 of 4 pads. Either way round works |
+| SW2 | wurthelek_434133025816 | C5504987 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 4 of 4 pads. Either way round works |
+| U1 | rpi_rp2350a_vias | C41378174 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 61 of 61 pads |
+| U10 | TPS25730ADREFR | C55128590 | 90 | NONE | 90 | - | 90 | bottom | bottom | Match, 44 of 44 pads (its merged pads cover pins 20-22, 23-25, 32-33, 34-35) |
+| U11 | TPSM53603RDAR | C2860943 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 15 of 15 pads |
+| U12 | TLV75733PDRVR | C2868428 | 0 | NONE | 0 | - | 0 | top left | top left | Match, 7 of 7 pads |
+| U13 | LP5912-1.8DRVR | C2876234 | 0 | NONE | 0 | - | 0 | top left | top left | Match, 7 of 7 pads |
+| U14 | TPS259470ARPWR | C3662799 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 10 of 10 pads |
+| U15 | TAS2780RYAR | C5214951 | -90 (= 270) | NONE | -90 (= 270) | - | -90 (= 270) | top right | top right | Match, 30 of 30 pads |
+| U16 | TAS2780RYAR | C5214951 | -90 (= 270) | NONE | -90 (= 270) | - | -90 (= 270) | top right | top right | Match, 30 of 30 pads |
+| **U17** | USBLC6-2SC6 | C7519 | 0 | NONE | 0 | **270** | 270 | top left | top left | Match, 6 of 6 pads |
+| U18 | SN74AHCT125RGYR | C2675532 | 0 | NONE | 0 | - | 0 | bottom left | bottom left | Match, 15 of 15 pads |
+| X1 | generic_xtalcc320x250x80-4 | C20625731 | 180 | NONE | 180 | - | 180 | top right | top right | Match, 4 of 4 pads. Either way round works |
+
+1. **L1:** pad numbers mislead here. JLCPCB's drawing has the polarity dot at its pad 2; ours is at pad 1. The dot must be on the +1V1 side (rp2350.pdf figures 26 and 28), and the datasheet says the direction matters.
+2. **J12, J13:** both pads are the same, so pad numbers cannot show a reversed part. The wires enter on the face 4.6 mm from the pins. That face is at the board edge on our board, and on the opposite side in JLCPCB's model.
+
+The other 151 fitted parts are resistors, ceramic capacitors and 0R links. They have no direction, no rule matches them, and they export at their KiCad rotation.
+
+## Can't verify from files
+
+| What | How to settle it |
+|---|---|
+| C29 rotation. The built-in rule adds 180, giving 270. | In JLCPCB's preview, + must face the bottom edge of the board (+20V pad at 124.45, 87.5). If it faces the top edge, add a rule for C542445 with rotation 0 |
+| JLCPCB's machine data matches its public footprints | Check the preview for every part in bold above |
+| J10, J17, MK1 position. The plugin's centre is up to 0.4 mm from JLCPCB's | In the preview, check that they sit on their pads |
+
+## When exporting
+
+Use the plugin's CPL file, not KiCad's own placement export. KiCad's puts U11 2.75 mm off centre, and J4, J10, J15 and J17 more than 2 mm off.
+
+After entering the rules, these lines in the CPL should read: D14 to D49 **0**, D10 **90**, U17 **270**, J14 **0**, J16 **0**, L1 **0**, J12 and J13 **270**.
