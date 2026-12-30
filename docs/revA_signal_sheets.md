@@ -141,7 +141,7 @@ Every fitted part has its LCSC/JLCPCB number in the `LCSC` field and its maker n
 
 | Parts | Part | Footprint | Basis |
 |---|---|---|---|
-| C29 | Panasonic EEHZK1V560P, 56 uF 35 V hybrid, 60 mohm | SMD can 6.3 x 6.1 mm, on the 6.3 x 7.7 footprint | JLCPCB listing C542445. Replaces Nichicon UUD1V560MCL1GS, which had no stock. Keeps +20V inside 47 to 100 uF |
+| C29 | KEMET A768EB566M1VLAS042, 56 uF 35 V polymer, 42 mohm, 1175 mA ripple | SMD can 6.3 x 5.7 mm, on the 6.3 x 7.7 footprint (same pads as KEMET recommends) | JLCPCB listing C1517632. Replaces Panasonic EEHZK1V560P (C542445), which has no JLCPCB footprint or preview. Keeps +20V inside 47 to 100 uF |
 | C40, C41 | Panasonic EEU-FR1V471, 470 uF 35 V, 1.79 A ripple | Through-hole, 10 mm, 5 mm lead spacing | Distributor data, not a Panasonic datasheet. 16 mm tall |
 | C76 | Nichicon UUD1C101MCL1GS, 100 uF 16 V | SMD can 6.3 x 5.8 mm | Nichicon CAT.8100M p.2 |
 | D12, D13 | Diodes Incorporated B340A-13-F, 3 A 40 V, 80 A surge | SMA | DS30891 p.1, p.2, pads p.5 (https://www.diodes.com/assets/Datasheets/ds30891.pdf). Replaces the SMC SS34 to save space. An SS34 in SMA also fits |

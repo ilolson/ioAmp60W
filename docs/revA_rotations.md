@@ -2,7 +2,7 @@
 
 Checked 30 Dec 2026 on a copy of the board, by running the placement code of KiCad JLCPCB tools 2026.12.10 (Bouni) and comparing every pad with JLCPCB's own footprint for the exact LCSC number. Nothing on the PCB was rotated.
 
-With the plugin's default rules, **43 parts are placed wrong**. The seven rules below fix all of them. **They were entered for this project on 30 Dec 2026**, and the order files were exported with them.
+With the plugin's default rules, **44 parts are placed wrong**. The eight rules below fix all of them. **They were entered for this project on 30 Dec 2026**, and the order files were exported with them.
 
 ## Rules entered
 
@@ -11,6 +11,7 @@ To enter one again by hand: in the plugin, right-click the part, choose **Add Co
 | LCSC number | Parts | Rotation | Without the rule |
 |---|---|---|---|
 | C52917434 | D14 to D49 (36 LEDs) | 0 | A built-in rule turns them 90 degrees, which is wrong for this version (V6) |
+| C1517632 | C29 | 0 | A built-in rule turns it 180 degrees, which puts it in backwards |
 | C523793 | D10 | 270 | 90 degrees off |
 | C7519 | U17 | 270 | 90 degrees off |
 | C37208 | J14 | 270 | 90 degrees off |
@@ -24,7 +25,7 @@ To enter one again by hand: in the plugin, right-click the part, choose **Add Co
 
 In `ioAmp60W/jlcpcb/project.db`, inside this project, together with the plugin's 59 built-in rules. The plugin uses this file for this board by itself.
 
-**Do not turn on "Use global corrections" in the plugin for this project.** That deletes the project's rules. If it happens, enter the seven rules again from this page. The plugin's CSV export of rules also leaves out part-number rules.
+**Do not turn on "Use global corrections" in the plugin for this project.** That deletes the project's rules. If it happens, enter the eight rules again from this page. The plugin's CSV export of rules also leaves out part-number rules.
 
 ## Every polarized or multi-pin part
 
@@ -32,7 +33,7 @@ Final rotation = KiCad rotation + the one rule that applies. Sides are as seen f
 
 | Ref | Footprint | LCSC | KiCad rotation | Default rule matched | Default export | Rule added | Final rotation | Pin 1, our board | Pin 1, JLCPCB at final rotation | Result |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **C29** | CP_Elec_6.3x7.7 | C542445 | 90 | `^CP_Elec_6.3x7.7` (+180) | 270 | - | 270 | bottom (+) | unknown | **CAN'T VERIFY**: JLCPCB has no footprint for this number |
+| **C29** | CP_Elec_6.3x7.7 | C1517632 | 90 | `^CP_Elec_6.3x7.7` (+180) | 270 | **0** | 90 | bottom (+) | bottom (+) | Match, 2 of 2 pads, + mark and cut corners agree |
 | C40, C41 | CP_Radial_D10.0mm_P5.00mm | C178715 | 180 | NONE | 180 | - | 180 | right | right | Match, 2 of 2 pads, + mark agrees |
 | C76 | CP_Elec_6.3x5.8 | C340733 | 0 | NONE | 0 | - | 0 | left | left | Match, 2 of 2 pads, + mark agrees |
 | **D10** | TVS2200DRVR | C523793 | 180 | NONE | 180 | **270** | 90 | bottom right | bottom right | Match, 7 of 7 pads |
@@ -65,13 +66,14 @@ Final rotation = KiCad rotation + the one rule that applies. Sides are as seen f
 1. **L1:** pad numbers mislead here. JLCPCB's drawing has the polarity dot at its pad 2; ours is at pad 1. The dot must be on the +1V1 side (rp2350.pdf figures 26 and 28), and the datasheet says the direction matters.
 2. **J12, J13:** both pads are the same, so pad numbers cannot show a reversed part. The wires enter on the face 4.6 mm from the pins. That face is at the board edge on our board, and on the opposite side in JLCPCB's model.
 
+C29 was a Panasonic EEHZK1V560P (C542445) until 30 Dec 2026. JLCPCB has no footprint for that one, so its rotation could not be checked. It is now a KEMET A768EB566M1VLAS042.
+
 The other 151 fitted parts are resistors, ceramic capacitors and 0R links. They have no direction, no rule matches them, and they export at their KiCad rotation.
 
 ## Can't verify from files
 
 | What | How to settle it |
 |---|---|
-| C29 rotation. The built-in rule adds 180, giving 270. | In JLCPCB's preview, + must face the bottom edge of the board (+20V pad at 124.45, 87.5). If it faces the top edge, add a rule for C542445 with rotation 0 |
 | JLCPCB's machine data matches its public footprints | Check the preview for every part in bold above |
 | J10, J17, MK1 position. The plugin's centre is up to 0.4 mm from JLCPCB's | In the preview, check that they sit on their pads |
 
@@ -81,4 +83,4 @@ The files to upload are in `ioAmp60W/jlcpcb/production_files/`. If the board cha
 
 Use the plugin's CPL file, not KiCad's own placement export. KiCad's puts U11 2.75 mm off centre, and J4, J10, J15 and J17 more than 2 mm off.
 
-These lines in the CPL should read (checked in the 30 Dec 2026 export): D14 to D49 **0**, D10 **90**, U17 **270**, J14 **0**, J16 **0**, L1 **0**, J12 and J13 **270**.
+These lines in the CPL should read (checked in the 30 Dec 2026 export): C29 **90**, D14 to D49 **0**, D10 **90**, U17 **270**, J14 **0**, J16 **0**, L1 **0**, J12 and J13 **270**.

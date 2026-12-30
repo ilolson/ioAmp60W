@@ -19784,7 +19784,7 @@
 				)
 			)
 		)
-		(property "MPN" "EEHZK1V560P"
+		(property "MPN" "A768EB566M1VLAS042"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19796,7 +19796,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C542445"
+		(property "LCSC" "C1517632"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
