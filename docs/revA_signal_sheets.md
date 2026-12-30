@@ -14,6 +14,7 @@ Pin numbers: RP p.1333 to 1336. Functions: RP p.18, p.19.
 | 4 | 7 | AMP1_SDZ | Amp 1 shutdown, active low |
 | 5 | 8 | TDM_SDOUT | IV sense from both amps |
 | 6 | 9 | SDIN_MCU, then R67 33R, TDM_SDIN | Audio to both amps |
+| 7 | 10 | LED_DATA4 | U18, then the LED strip pads J18 |
 | 8, 9 | 12, 13 | AMP_SDA, AMP_SCL | Amps (I2C0) |
 | 10, 11 | 14, 15 | PD_SDA, PD_SCL | TPS25730A (I2C1) |
 | 12 | 16 | AMP2_SDZ | Amp 2 shutdown, active low |
@@ -25,8 +26,11 @@ Pin numbers: RP p.1333 to 1336. Functions: RP p.18, p.19.
 | 22, 23, 24 | 34, 35, 36 | BMIC_SCK, BMIC_WS, BMIC_SD | Backup I2S mic header J14 |
 | 25 | 37 | AMP_IRQ_N | Both amps, open drain |
 | 26 (ADC0) | 40 | V20_SENSE | +20V divider |
-| 27 (ADC1) | 41 | AMP_ISNS | Amp current from eFuse U14 through R87. Also on J16 pin 4, for measuring only |
-| 7, 28, 29 | 10, 42, 43 | Spare | J16 (2x04), with +3V3 and GND |
+| 27 (ADC1) | 41 | AMP_ISNS | Amp current from eFuse U14 through R87 |
+| 28 (ADC2) | 42 | BUCK_TEMP | Thermistor TH1 beside U11 |
+| 29 (ADC3) | 43 | BTN_ADC | Volume buttons SW3 and SW4 |
+
+No pin is spare. GPIO 22 to 24 only reach the backup mic header, so they are free on a board that never uses it.
 
 ### Changes to the main sheet
 
@@ -36,7 +40,7 @@ Pin numbers: RP p.1333 to 1336. Functions: RP p.18, p.19.
 | C2 | Kept. Place at U1 pin 54: that pin now also feeds the flash (RP p.1329) |
 | QSPI pins 55 to 59 | Marked unconnected. Keep them without tracks (RP p.1329) |
 | BOOTSEL | Unchanged: QSPI_SS, R6 1k, SW1, GND |
-| J2, J3 (36-pin headers) | Removed: they would hang stubs on every audio clock. J15 (serial) and J16 (spare GPIO) replace them |
+| J2, J3 (36-pin headers) | Removed: they would hang stubs on every audio clock. J15 (serial) replaces them. J16 (spare GPIO) was replaced by the volume buttons on 30 Dec 2026 |
 | J1, C1 | Removed with the micro-USB port. J17 and C74 replace them |
 | Core regulator, L1, crystal, decoupling | Same connections and values as before: 128 pins compared. Only the two SWD lines at J4 changed, through R77 and R78 |
 
@@ -54,11 +58,28 @@ Both match the Raspberry Pi Debug Probe: horizontal JST-SH, SM03B-SRSS-TB, strai
 - Print "SWD" and "UART" beside the connectors: the two plugs are identical (spec p.4).
 - The probe does not power the board.
 - J15 uses `CustomLibs/ioAmp60W.pretty/SM03B-SRSS-TB`, the same pads as J4 already has on the board.
-- J11 (5 V input), J14 (backup mic) and J16 (spare GPIO) stay 2.54 mm. All three are DNP: holes on the board, header not fitted.
+- J11 (5 V input) and J14 (backup mic) stay 2.54 mm. Both are DNP: holes on the board, header not fitted.
 
 ### +20V sense
 
 R69 150k and R70 10k divide by 16: 20 V reads 1.25 V. C70 1 uF filters it (about 9 ms). GPIO26 is not a 5 V tolerant pin, and may only see 0.5 V while +3V3 is off (RP p.1336). The ratio keeps it below that up to 8 V. Since R31 became 43k the buck starts at the 5 V stage, so +3V3 is up before the step to 20 V. Confirm this at first power-up.
+
+### Volume buttons
+
+R91 10k pulls BTN_ADC up to +3V3. SW3 (VOL -) pulls it down through R92 43k, SW4 (VOL +) through R93 10k. C91 100 nF smooths it.
+
+| Pressed | Share of 3.3 V **[calc]** |
+|---|---|
+| None | 1.00 |
+| VOL - | 0.81 |
+| VOL + | 0.50 |
+| Both (mute) | 0.45 |
+
+With 1 % resistors at their worst, all four stay clear of the firmware's borders at 0.905, 0.656 and 0.474 (checked in `firmware/tests`). The ADC runs from the same 3.3 V, so the rail's tolerance does not matter.
+
+### Thermistor
+
+TH1 is a Murata NCP15XH103F03RC: 10k 1 % at 25 C, B 3434 K from 25 to 85 C, 0402 (LCSC C77131). R90 10k pulls BUCK_TEMP up to +3V3, C90 100 nF smooths it. About 2 C of error in all **[calc]**. It reads the board about 7 mm from the middle of U11, so U11 itself is hotter.
 
 ### Chip version
 
@@ -126,12 +147,14 @@ J14 (backup I2S mic): 1 +3V3, 2 GND, 3 SCK, 4 WS, 5 SD, 6 GND (L/R select). Modu
 | 1 | 13 | 1 (pin 2, 3) | R81 330R | D14 to D25 | C77 to C80 |
 | 2 | 14 | 2 (pin 5, 6) | R82 330R | D26 to D37 | C81 to C84 |
 | 3 | 15 | 3 (pin 9, 8) | R83 330R | D38 to D49 | C85 to C88 |
+| Strip | 7 | 4 (pin 12, 11) | R88 330R | J18, off the board | - |
 
-- **U18, SN74AHCT125RGYR:** pinout SHIFT p.3, p.4. Reads a high from 2.0 V (p.5), so 3.3 V logic drives it. All enables are grounded. Gate 4 is unused with its input grounded (p.5, p.10). It runs from +5V_LED, so it can not drive unpowered LEDs. R84 to R86 (10k) hold its inputs low until the MCU is running.
+- **U18, SN74AHCT125RGYR:** pinout SHIFT p.3, p.4. Reads a high from 2.0 V (p.5), so 3.3 V logic drives it. All enables are grounded. Gate 4 drives the strip. It runs from +5V_LED, so it can not drive unpowered LEDs. R84 to R86 and R89 (10k) hold its inputs low until the MCU is running.
 - **LED pins:** 1 DO, 2 GND, 3 DI, 4 VDD (LED p.2).
 - **Current:** 12 mA per colour (LED p.1, p.3). All 36 at full white: 1.30 A, plus up to 22 mA idle, inside the 1.5 A budget. That is about 6.6 W of heat on the board, so limit brightness in firmware **[calc]**.
+- **Strip pads J18:** 2.5 x 3 mm on the back, 3.5 mm apart, for a JST SM pigtail. See section 2j of revA_power_review.md for the current. If R35 is removed the pads have no 5 V but DATA still runs, so type `strip 0` or leave the strip unplugged.
 - **Capacitors:** one 100 nF per three LEDs, at the middle LED (C77 at D15, C78 at D18, and so on). Worldsemi says none are needed (LED p.5); they are there to contain switching noise near the mic and amps. One 100 uF bulk capacitor, C76, where +5V_LED reaches the LEDs **[judgement]**.
-- **+5V capacitance:** about 215 uF nominal in total, limit 1000 uF (tpsm53603.pdf p.4) **[calc]**.
+- **+5V capacitance:** about 215 uF nominal in total, limit 1000 uF (tpsm53603.pdf p.4) **[calc]**. The strip counts too: do not add the 1000 uF capacitor that many strip guides suggest. 470 uF is the most.
 - **Data timing:** 0 = high for 220 to 380 ns, 1 = high for 580 ns to 1 us, low for 580 ns to 1 us, reset over 280 us, green first (LED p.4).
 - **U18 footprint:** supplied pads kept. The centre paste is split into four 0.92 mm squares as in TI's drawing (RGY0014B, 4223385, p.3).
 - **Assembly:** the LEDs are moisture level 5a. Solder within 24 hours of opening the bag, or bake first (LED p.7, p.8).
@@ -172,15 +195,15 @@ This replaces the 76.8 MHz idea in the power review, which does not divide evenl
 4. Read the charger contract and limit total power to it: the eFuse setting (4.9 A) does not protect a smaller charger or the 5 A connector. GPIO27 reads the amp current, 0.124 V per amp.
 5. Enter software shutdown before pulling SDZ low (AMP p.87).
 6. Turn off the USB pull-up when VBUS_DET is low.
-7. Limit LED brightness: +5V_LED has no current limit of its own. On a 5 V port without a PD contract, stay inside the Type-C current level (TPS25730A register 0x40, bits 3-2).
+7. Limit LED brightness, on the board and on the strip: neither has a current limit of its own. Strip 1.5 A at most, and all of +5V 3 A. On a 5 V port without a PD contract, stay inside the Type-C current level (TPS25730A register 0x40, bits 3-2).
 
 ## 9. Checks
 
 | Check | Result |
 |---|---|
-| ERC, KiCad 10.0.6 | No messages on Power, Amps, Mic, Audio USB or LEDs. Main sheet: 2 errors, 100 warnings |
+| ERC, KiCad 10.0.6 | No messages on Power, Amps, Mic, Audio USB or LEDs. Main sheet: 2 errors, 113 warnings |
 | The 2 errors | U1 pin 46 and +1V1 "not driven". Both were in the Raspberry Pi design |
-| The 100 warnings | 98 unregistered Raspberry Pi libraries, 2 off-grid wire ends |
+| The 113 warnings | 111 unregistered Raspberry Pi libraries, 2 off-grid wire ends |
 | Netlist against a separately typed table | 529 pins on the new sheets, U1 and the debug connectors, 216 on the power sheet: no mismatches |
 | Symbols against footprints | Pin numbers match pads for all 11 project parts that have a project symbol, and for every stock footprint added with the LED sheet |
 

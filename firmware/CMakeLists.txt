@@ -17,7 +17,7 @@ pico_sdk_init()
 set(SPEAKER_OHMS 4 CACHE STRING "Lowest speaker impedance connected, in ohms")
 
 add_executable(ioamp60w
-  src/main.c src/control.c src/power_fsm.c src/limits.c src/tas2780.c
+  src/main.c src/control.c src/power_fsm.c src/limits.c src/buttons.c src/tas2780.c
   src/audio.c src/pdm.c src/leds.c src/led_limit.c src/console.c
   src/usb_audio.c src/usb_descriptors.c src/usb_host_guess.c)
 
@@ -27,7 +27,7 @@ endforeach()
 
 target_include_directories(ioamp60w PRIVATE src)
 target_compile_definitions(ioamp60w PRIVATE SPEAKER_OHMS=${SPEAKER_OHMS}.0f)
-set_property(SOURCE src/main.c src/control.c src/power_fsm.c src/limits.c src/tas2780.c
+set_property(SOURCE src/main.c src/control.c src/power_fsm.c src/limits.c src/buttons.c src/tas2780.c
   src/audio.c src/pdm.c src/leds.c src/led_limit.c src/console.c src/usb_audio.c src/usb_descriptors.c
   APPEND PROPERTY COMPILE_OPTIONS -Wall -Wextra -Wdouble-promotion)
 target_link_libraries(ioamp60w PRIVATE

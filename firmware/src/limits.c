@@ -22,24 +22,45 @@ uint32_t typec_ma(uint32_t pd_status) {
     }
 }
 
-uint32_t led_budget_ma(pd_contract_t c, uint32_t typec) {
+static float led_light_ma(pd_contract_t c, uint32_t typec, uint32_t strip_leds) {
     float watts = c.valid ? (float)c.mv * (float)c.ma * 1e-6f : (float)typec * 5e-3f;
-    float ma = watts * CHARGER_USE * 200 - BOARD_MA;     // 1 W is 200 mA at 5 V
+    return watts * CHARGER_USE * 200 - BOARD_MA - (float)(strip_leds * STRIP_IDLE_MA);   // 1 W is 200 mA at 5 V
+}
+
+uint32_t led_budget_ma(pd_contract_t c, uint32_t typec, uint32_t strip_leds) {
+    float ma = led_light_ma(c, typec, strip_leds);
     return ma <= 0 ? 0 : ma < LED_MAX_MA ? (uint32_t)ma : LED_MAX_MA;
 }
 
-float audio_budget_w(pd_contract_t c, float v20) {
+uint32_t strip_budget_ma(pd_contract_t c, uint32_t typec, uint32_t strip_leds, float t) {
+    float ma = fminf(led_light_ma(c, typec, strip_leds) - LED_MAX_MA, STRIP_MAX_MA - (float)(strip_leds * STRIP_IDLE_MA));
+    if (isnan(t)) ma *= 0.3f;                // sensor missing: stay careful
+    else ma *= fminf(1, fmaxf(0, (STRIP_OFF_C - t) / (STRIP_OFF_C - STRIP_HOT_C)));
+    return strip_leds && ma > 0 ? (uint32_t)ma : 0;
+}
+
+float ntc_celsius(float s) {
+    if (!(s > 0.02f && s < 0.98f)) return NAN;
+    // TH1: 10 k at 25 C, B = 3434 between 25 and 85 C, with 10 k to 3.3 V
+    return 1 / (1 / 298.15f + logf(s / (1 - s)) / 3434) - 273.15f;
+}
+
+float rail_5v_w(uint32_t strip_ma) {
+    return RAIL_5V_RESERVE_W + (float)strip_ma * 5e-3f / BUCK_EFFICIENCY;
+}
+
+float audio_budget_w(pd_contract_t c, float v20, float rail_w) {
     float input = c.valid ? (float)c.mv * (float)c.ma * 1e-6f : NO_CONTRACT_W;
-    float amps  = input * CHARGER_USE - RAIL_5V_RESERVE_W;
+    float amps  = input * CHARGER_USE - rail_w;
     float fuse  = EFUSE_MIN_A * v20;
     if (!(amps < fuse)) amps = fuse;
     float out = amps * AMP_EFFICIENCY;       // heat is limited per channel in limiter_step
     return out > 0 ? out : 0;
 }
 
-float amp_current_allowed(pd_contract_t c) {
+float amp_current_allowed(pd_contract_t c, float rail_w) {
     float total = c.valid ? (float)c.ma * 1e-3f : NO_CONTRACT_W / 20;
-    float a = total - RAIL_5V_RESERVE_W / 20;
+    float a = total - rail_w / 20;
     if (a > EFUSE_MIN_A) a = EFUSE_MIN_A;
     return a > 0 ? a : 0;
 }

@@ -61,6 +61,11 @@ static void status(void) {
     P("Limits:   %.1f W total, %.1f W per speaker, limiter at %.1f dB\n",
       (double)g.budget_w, (double)g.channel_w, (double)audio_limiter_db());
     P("LEDs:     up to %lu mA\n", (unsigned long)g.led_max_ma);
+    if (g.strip_leds) P("Strip:    %lu LEDs, about %lu mA now, up to %lu mA of light\n",
+        (unsigned long)g.strip_leds, (unsigned long)g.strip_ma, (unsigned long)g.strip_max_ma);
+    else P("Strip:    none\n");
+    if (isnan(g.buck_temp)) P("5 V converter: temperature sensor does not answer\n");
+    else P("5 V converter: %.0f C beside it\n", (double)g.buck_temp);
     P("Volume:   %.0f dB%s, USB audio %s, %lu late blocks\n", (double)audio_volume(), audio_muted() ? " (muted)" : "",
       !usb_cable() ? "unplugged" : g.streaming ? "playing" : "idle", (unsigned long)audio_underruns());
     for (int i = 0; i < 2; i++) {
@@ -97,6 +102,10 @@ static void command(char *line) {
         if (arg && v >= 0 && v <= 100) g.led_percent = (uint32_t)v;
         P("LEDs %lu%%\n", (unsigned long)g.led_percent);
     }
+    else if (!strcmp(line, "strip")) {
+        if (arg && v >= 0 && v <= STRIP_LEDS_MAX) g.strip_leds = (uint32_t)v;
+        P("Strip with %lu LEDs, until the next restart\n", (unsigned long)g.strip_leds);
+    }
     else if (!strcmp(line, "off")) { g.want_off = true; P("Amps off\n"); }
     else if (!strcmp(line, "on")) { g.want_off = false; P("Amps on\n"); }
     else if (!strcmp(line, "reset")) { g.reset_faults = true; P("Faults cleared, starting again\n"); }
@@ -106,7 +115,7 @@ static void command(char *line) {
         while ((int32_t)(to_ms_since_boot(get_absolute_time()) - until) < 0) { watchdog_update(); audio_task(); tud_task(); }
         rom_reset_usb_boot(0, 0);
     }
-    else if (*line) P("Commands: status, vol -20, mute, tone 440, led 50, off, on, reset, bootsel\n");
+    else if (*line) P("Commands: status, vol -20, mute, tone 440, led 50, strip 60, off, on, reset, bootsel\n");
 }
 
 static void input(int port, char c) {

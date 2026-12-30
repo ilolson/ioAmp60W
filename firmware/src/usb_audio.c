@@ -5,7 +5,9 @@
 #include "tusb.h"
 #include "audio.h"
 #include "board.h"
+#include "buttons.h"
 #include "settings.h"
+#include "shared.h"
 #include "usb_host_guess.h"
 
 static uint8_t bytes;            // per sample, 0 = the computer is not playing
@@ -49,6 +51,37 @@ bool usb_audio_read(float (*out)[2], unsigned frames) {
             out[i][c] = (float)(int32_t)v * (1.0f / 2147483648.0f);
         }
     return true;
+}
+
+// With a computer the buttons act as its volume keys, and it then sets the volume here.
+// Without one they change the volume directly.
+void usb_keys_task(void) {
+    static uint32_t done[4];
+    static bool down;
+    static const uint16_t code[4] = { 0, HID_USAGE_CONSUMER_VOLUME_DECREMENT, HID_USAGE_CONSUMER_VOLUME_INCREMENT, HID_USAGE_CONSUMER_MUTE };
+    bool computer = tud_mounted();
+    if (!computer) down = false;
+    else if (tud_suspended()) {                        // asleep: forget the presses
+        for (int k = KEY_VOL_DOWN; k <= KEY_MUTE; k++) done[k] = g.keys[k];
+        return;
+    }
+    else if (!tud_hid_ready()) return;                 // the last report has not been collected yet
+    else if (down) { uint16_t none = 0; if (tud_hid_report(0, &none, 2)) down = false; return; }
+    for (int k = KEY_VOL_DOWN; k <= KEY_MUTE; k++) {
+        if (done[k] == g.keys[k]) continue;
+        if (computer) { if (!tud_hid_report(0, &code[k], 2)) return; down = true; }
+        else if (k == KEY_MUTE) audio_set_mute(!audio_muted());
+        else audio_set_volume(audio_volume() + (k == KEY_VOL_UP ? BUTTON_STEP_DB : -BUTTON_STEP_DB));
+        done[k]++;
+        return;
+    }
+}
+uint16_t tud_hid_get_report_cb(uint8_t itf, uint8_t id, hid_report_type_t type, uint8_t *buf, uint16_t len) {
+    (void)itf; (void)id; (void)type; (void)buf; (void)len;
+    return 0;
+}
+void tud_hid_set_report_cb(uint8_t itf, uint8_t id, hid_report_type_t type, uint8_t const *buf, uint16_t len) {
+    (void)itf; (void)id; (void)type; (void)buf; (void)len;
 }
 
 static bool set_stream(tusb_control_request_t const *r, bool closing) {

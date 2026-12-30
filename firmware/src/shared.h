@@ -14,6 +14,10 @@ typedef struct {
     volatile uint32_t pd_mv, pd_ma;
     volatile uint32_t typec_ma;          // offered at 5 V without a contract
     volatile uint32_t led_max_ma;        // 0 until the charger has been checked
+    volatile uint32_t strip_max_ma;      // the same for the LED strip
+    volatile uint32_t strip_ma;          // worked out from the picture, not measured
+    volatile float    buck_temp;         // beside the 5 V converter, NAN if the sensor is missing
+    volatile uint32_t keys[4];           // volume key presses so far, by vol_key_t
     volatile float    budget_w, channel_w;
     volatile float    amp_a, amp_a_max;  // eFuse current in A, and its peak since the last "status"
     volatile float    amp_temp[2], amp_pvdd[2];
@@ -26,6 +30,7 @@ typedef struct {
     volatile bool     streaming;
     volatile float    level[2];          // 0..1 peak, for the LED meter
     volatile uint32_t led_percent;
+    volatile uint32_t strip_leds;
 } shared_t;
 
 extern shared_t g;

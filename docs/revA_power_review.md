@@ -13,6 +13,7 @@ Approved decisions:
 | 5 | 4-layer board, Raspberry Pi core area unchanged on the outer layers. Applied at layout, not in the schematic | 2f |
 | 6 | 2026-12-30: ask for up to 5 A (100 W), eFuse limit 4.9 A, amp current read by the RP2354A | 2h |
 | 7 | 2026-12-30: buck EN = 100k / 43k, so the board also runs from a 5 V port, without the amps | 2i |
+| 8 | 2026-12-30: LED strip pads J18 on +5V_BUCK without a fuse, limited by firmware. Thermistor beside U11 | 2j |
 
 
 Page numbers are PDF page numbers of the files in `Datasheets/`, which is no longer kept in this repository. Short names:
@@ -211,6 +212,23 @@ R31 is now 43k. The buck turns on at about 4.1 V and off at about 3.8 V **[calc]
 - **Weak ports:** firmware reads the port's Type-C current level and lowers the LED limit. Unknown counts as 0.5 A.
 - **Side benefit:** +3V3 is up before 20 V arrives, so GPIO26 no longer sees the 20 V step while unpowered.
 - **To measure:** +5V on a scope while the charger steps from 5 V to 20 V. It must stay below 5.3 V, the LEDs' limit.
+
+### 2j. LED strip pads, 2026-12-30
+
+J18 takes 5 V straight from U11, before R35 and R36. There is no fuse, by choice.
+
+| Item | Value **[calc]** |
+|---|---|
+| Copper from U11 to the 5V pad | Good for all 3 A that U11 can give: 6 mV drop, 0.02 W |
+| Path | 8 vias to a pour on the back. Busiest via 0.76 A at 3 A |
+| Limit in firmware | 1.5 A for the strip. With the board LEDs, chips and idle current about 2.2 A of U11's 3 A |
+| Taken from the amps at 1.5 A | About 8.5 W of charger power |
+
+- **A short on the strip** is caught only by U11's own limit, which is above 3 A. Thin strip wires can get hot before it acts. Use 0.5 mm2 (AWG 20) or thicker, and keep them short.
+- **Firmware does not measure this current.** It adds it up from the colours sent, at 20 mA per colour per LED. It assumes WS2812B-type LEDs and the right LED count: LEDs beyond the count stay dark.
+- **Weak 5 V ports:** the board's own LEDs come first, the strip gets what is left. On basic USB (0.5 A) it stays dark.
+- **Heat:** the strip is dimmed when TH1 passes 75 C and is dark at 95 C.
+- **To measure:** strip current at full brightness, and TH1 against a thermometer on U11.
 
 ## 3. Power section, pin by pin
 

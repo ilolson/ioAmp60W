@@ -13,7 +13,8 @@
 #define EFUSE_MIN_A             4.3f   // lowest the eFuse may trip at with R42 = 680 ohm (4.9 A typical)
 #define AMP_EFFICIENCY          0.85f
 #define CHARGER_USE             0.90f  // use at most this share of what the charger offers
-#define RAIL_5V_RESERVE_W       4.5f   // LEDs, MCU and losses
+#define RAIL_5V_RESERVE_W       4.5f   // board LEDs, MCU and losses. The LED strip is added to this
+#define BUCK_EFFICIENCY         0.88f  // of the 5 V converter [estimate]
 #define NO_CONTRACT_W           20.0f  // assumed input power if the charger contract is unknown
 
 #define V20_ON_MV               18500  // amps may start above this
@@ -29,6 +30,17 @@
 #define LED_MA_PER_COLOUR       12
 #define BOARD_MA                250    // everything on the 5 V rail except LED light [estimate]
 
+// --- LED strip on J18 (protects the board: these pads have no fuse) ----------
+#define STRIP_LEDS              60     // LEDs on your strip, 0 if there is none
+#define STRIP_LEDS_MAX          300
+#define STRIP_MAX_MA            1500   // for the whole strip. The 5 V converter gives 3000 in all
+#define STRIP_MA_PER_COLOUR     20     // older WS2812B. Newer ones draw less
+#define STRIP_IDLE_MA           1      // each LED, even when dark
+// The strip is dimmed from STRIP_HOT_C and dark at STRIP_OFF_C, measured beside the converter
+#define STRIP_HOT_C             75.0f
+#define STRIP_OFF_C             95.0f
+
 // --- Audio ------------------------------------------------------------------
 #define START_VOLUME_DB         (-20)
 #define MIN_VOLUME_DB           (-60)
+#define BUTTON_STEP_DB          2      // only without a computer. With one, the computer decides

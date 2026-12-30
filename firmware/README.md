@@ -1,6 +1,6 @@
 # ioAmp60W firmware
 
-Turns the board into a USB sound card: stereo speakers, a microphone and a serial console. It needs no driver on macOS, Linux or Windows 10 and later.
+Turns the board into a USB sound card: stereo speakers, a microphone, volume buttons and a serial console. It needs no driver on macOS, Linux or Windows 10 and later.
 
 > **Not tested on a board yet.** It builds without warnings, and the tests below pass. Follow [First power-up](#first-power-up).
 
@@ -21,6 +21,8 @@ Turns the board into a USB sound card: stereo speakers, a microphone and a seria
 - **Sound:** 48 kHz, 16 or 24 bit. The computer follows the board's clock. Left is AMP1 (J12), right is AMP2 (J13).
 - **Microphone:** 48 kHz, 16 bit, mono.
 - **LEDs:** top row is the left level, bottom row the right. Pulsing amber means waiting for 20 V, which only the amps need, pulsing red means a fault.
+- **LED strip** on the pads at the back: the same meter, from the middle of the strip outwards. Set `STRIP_LEDS` in [settings.h](src/settings.h) to your number of LEDs (now 60, 0 for none). `strip 30` in the console changes it until the next restart.
+- **VOL buttons:** hold to repeat, both together for mute. They work like a keyboard's volume keys, so they move the computer's own volume. Without a computer they change the board's volume in 2 dB steps.
 
 How it protects the board:
 
@@ -32,6 +34,8 @@ How it protects the board:
 | Too much heat | Limit of 16 W per speaker averaged over a few seconds, less as the amps pass 95 °C |
 | Amp or eFuse fault | Everything off, retry after 2 s. After 5 faults in a minute it stays off until you type `reset` |
 | LEDs | All together capped at 400 mA. On a weak 5 V port less, about 200 mA on basic USB |
+| LED strip, which has no fuse | Capped at 1.5 A, worked out from the colours, not measured. Its power comes off the amps' share of the charger. Dark on basic USB |
+| 5 V converter gets hot | Dims the strip from 75 °C, dark at 95 °C, measured beside the converter |
 | Firmware hangs | Watchdog restarts the chip after 0.5 s, which turns the amps off |
 
 It doesn't know your speakers' power rating. Use speakers that can take 16 W nonstop and bursts of about 30 W. Lowering `AMP_CONTINUOUS_W` lowers the 16 W, not the bursts. That and the other limits are in [settings.h](src/settings.h). The power numbers are calculated, not measured.
@@ -46,11 +50,12 @@ Use the USB serial port, or J15 at 115200 baud.
 
 | Command | Does |
 |---|---|
-| `status` | Power, charger, amp current (not the LEDs), temperatures, measured speaker power, faults |
+| `status` | Power, charger, amp current (not the LEDs), strip limit, temperatures, measured speaker power, faults |
 | `vol -20` | Volume in dB, 0 is loudest |
 | `mute` | Mute on or off |
 | `tone 440` | 2 second test tone at the current volume |
-| `led 50` | LED brightness in percent |
+| `led 50` | LED brightness in percent, strip included |
+| `strip 60` | Number of LEDs on the strip, 0 for none |
 | `off`, `on` | Amps off or on |
 | `reset` | Clear faults and try again |
 | `bootsel` | Ready for `./flash.sh`, without the buttons |
@@ -61,7 +66,8 @@ Use the USB serial port, or J15 at 115200 baud.
 2. Check the state says "running", and that both amps show about 20 V and a sensible temperature.
 3. Turn off, connect one cheap speaker, set `vol -40`, then `tone 440`. Go up slowly.
 4. In `status`, the measured ohms should be close to your speaker's. If they are far off, stop.
-5. Before long loud use, check the amp temperatures with both speakers playing.
+5. LED strip: start with a short one and `led 20`. Measure its current while you go up, and compare it with `status`. It must stay under 1.5 A.
+6. Before long loud use, check the amp temperatures with both speakers playing.
 
 Pulling the 20 V plug while playing may cause a pop. The supply is gone too fast for the firmware to react.
 
@@ -75,10 +81,11 @@ Pulling the 20 V plug while playing may cause a pop. The supply is gone too fast
 | `tas2780.c` | Amp registers, with datasheet pages |
 | `audio.c`, `limits.c` | Sound path and volume. Power budget and limiter |
 | `pdm.c` | Microphone filter |
-| `leds.c`, `led_limit.c` | Level meter and current cap |
-| `usb_audio.c`, `usb_descriptors.c` | USB sound card |
+| `leds.c`, `led_limit.c` | Level meter, strip and current cap |
+| `buttons.c` | Volume buttons |
+| `usb_audio.c`, `usb_descriptors.c` | USB sound card and volume keys |
 | `tdm.pio`, `mic.pio`, `leds.pio` | Exact signal timing |
 
-`./tests/run.sh` checks the limiter, power steps, amp set-up, LED cap and microphone filter on your computer.
+`./tests/run.sh` checks the limiter, power steps, amp set-up, LED and strip caps, buttons, thermistor and microphone filter on your computer.
 
 The USB ID (CAFE:4A60) is a test ID. Get your own before selling boards. `usb_host_guess.c` comes from TinyUSB under the MIT license.

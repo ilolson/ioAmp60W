@@ -15,7 +15,7 @@ To enter one again by hand: in the plugin, right-click the part, choose **Add Co
 | C523793 | D10 | 270 | 90 degrees off |
 | C7519 | U17 | 270 | 90 degrees off |
 | C37208 | J14 (not fitted) | 270 | 90 degrees off |
-| C492421 | J16 (not fitted) | 270 | 90 degrees off |
+| C492421 | none now (was J16) | 270 | Left over, does nothing |
 | C42411119 | L1 | 180 | Backwards (note 1) |
 | C480516 | J12, J13 | 180 | Speaker wires would enter from inside the board (note 2) |
 
@@ -57,12 +57,13 @@ Final rotation = KiCad rotation + the one rule that applies. Sides are as seen f
 | **J13** | TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal | C480516 | 90 | NONE | 90 | **180** | 270 | wires enter from right | wires enter from right | Match on wire-entry side, not pad number (note 2) |
 | **J14** | PinHeader_1x06_P2.54mm_Vertical | C37208 | 90 | NONE | 90 | **270** | 0 | left | left | Match, 6 of 6 pads. Not fitted |
 | J15 | SM03B-SRSS-TB | C160403 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 5 of 5 pads |
-| **J16** | PinHeader_2x04_P2.54mm_Vertical | C492421 | 90 | NONE | 90 | **270** | 0 | left | left | Match, 8 of 8 pads. Not fitted |
 | J17 | USB4105-GF-A | C3020560 | -90 (= 270) | NONE | -90 (= 270) | position only | -90 (= 270) | top right | top right | Match, 20 of 20 pads (USB pins share pads, e.g. A1 with B12) |
 | **L1** | abracon_aota-b201610s3r3-101-t | C42411119 | 180 | NONE | 180 | **180** | 0 | dot top right (+1V1 side) | dot top right | Match on polarity dot, not pad number (note 1) |
 | MK1 | IM72D128V01XTMA1 | C5119248 | 0 | NONE | 0 | position only | 0 | top right | top right | Match, 5 of 5 pads |
 | SW1 | wurthelek_434133025816 | C5504987 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 4 of 4 pads. Either way round works |
 | SW2 | wurthelek_434133025816 | C5504987 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 4 of 4 pads. Either way round works |
+| SW3 | wurthelek_434133025816 | C5504987 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 4 of 4 pads. Either way round works |
+| SW4 | wurthelek_434133025816 | C5504987 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 4 of 4 pads. Either way round works |
 | U1 | rpi_rp2350a_vias | C41378174 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 61 of 61 pads |
 | U10 | TPS25730ADREFR | C55128590 | 90 | NONE | 90 | - | 90 | bottom | bottom | Match, 44 of 44 pads (its merged pads cover pins 20-22, 23-25, 32-33, 34-35) |
 | U11 | TPSM53603RDAR | C2860943 | 90 | NONE | 90 | - | 90 | bottom left | bottom left | Match, 15 of 15 pads |
@@ -80,13 +81,13 @@ Final rotation = KiCad rotation + the one rule that applies. Sides are as seen f
 
 C29 was a Panasonic EEHZK1V560P (C542445) until 30 Dec 2026. JLCPCB has no footprint for that one, so its rotation could not be checked. It is now a KEMET A768EB566M1VLAS042.
 
-J14 and J16 are not fitted since 30 Dec 2026. Their holes stay on the board, but they are left out of the BOM and CPL. Their rules stay saved in case they are fitted later (rotation 0 in the CPL).
+J14 is not fitted since 30 Dec 2026. Its holes stay on the board, but it is left out of the BOM and CPL. Its rule stays saved in case it is fitted later (rotation 0 in the CPL). J16 was removed from the board on 30 Dec 2026, and SW3 and SW4 took its place. J18 is bare pads on the back, so it is not in the BOM or CPL either.
 
-The other 153 fitted parts are resistors, ceramic capacitors and 0R links. They have no direction, no rule matches them, and they export at their KiCad rotation.
+The other 162 fitted parts are resistors, ceramic capacitors, 0R links and the thermistor TH1. They have no direction, no rule matches them, and they export at their KiCad rotation.
 
 ## Checked in JLCPCB's preview
 
-Checked on 30 Dec 2026 against a picture of the preview. Every polarized and multi-pin part is turned the right way, including C29, L1, all 36 LEDs, and J12 and J13 (wires enter from the board edge). The picture was taken before the position rules were added, so check MK1, J10, J17, U15 and U16 once more after uploading the new CPL.
+Checked on 30 Dec 2026 against a picture of the preview. Every polarized and multi-pin part is turned the right way, including C29, L1, all 36 LEDs, and J12 and J13 (wires enter from the board edge). The picture was taken before the position rules were added, so check MK1, J10, J17, U15 and U16 once more after uploading the new CPL. SW3, SW4 and TH1 were added later too.
 
 Not verified: that the parts sit in JLCPCB's reels the way its footprints say.
 

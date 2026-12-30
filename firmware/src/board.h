@@ -7,6 +7,7 @@
 #define PIN_AMP1_SDZ      4
 #define PIN_TDM_SDOUT     5   // amps -> MCU
 #define PIN_TDM_SDIN      6   // MCU -> amps
+#define PIN_LED_DATA4     7   // LED strip pads J18
 #define PIN_AMP_SDA       8   // I2C0
 #define PIN_AMP_SCL       9
 #define PIN_PD_SDA        10  // I2C1
@@ -22,6 +23,8 @@
 #define PIN_AMP_IRQ_N     25
 #define PIN_V20_SENSE     26  // ADC0, +20V / 16
 #define PIN_AMP_ISNS      27  // ADC1, current through the eFuse: both amps, not the LEDs
+#define PIN_BUCK_TEMP     28  // ADC2, thermistor TH1 beside the 5 V converter
+#define PIN_BTN_ADC       29  // ADC3, volume buttons SW3 and SW4
 
 #define V20_DIVIDER       16
 #define AMP_ISNS_V_PER_A  (680 * 182e-6f)   // R42 x monitor gain, about +/-10 % (tps25947 p.34)

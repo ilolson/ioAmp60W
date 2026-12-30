@@ -7,10 +7,11 @@
 #include "board.h"
 #include "console.h"
 #include "control.h"
+#include "settings.h"
 #include "shared.h"
 #include "usb_audio.h"
 
-shared_t g = { .led_percent = 60 };
+shared_t g = { .led_percent = 60, .strip_leds = STRIP_LEDS };
 
 int main(void) {
     control_pins_safe();
@@ -31,6 +32,7 @@ int main(void) {
     for (;;) {
         uint32_t now = to_ms_since_boot(get_absolute_time());
         usb_poll(now);
+        usb_keys_task();
         audio_task();
         console_task();
         if (g.beat1 != seen) { seen = g.beat1; seen_ms = now; }

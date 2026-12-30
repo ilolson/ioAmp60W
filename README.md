@@ -1,6 +1,6 @@
 # ioAmp60W
 
-A USB-C powered stereo speaker amplifier board built around the Raspberry Pi RP2354A. One USB-C port takes 20 V power and a second one connects to a computer for audio. It also has a microphone and 36 RGB LEDs.
+A USB-C powered stereo speaker amplifier board built around the Raspberry Pi RP2354A. One USB-C port takes 20 V power and a second one connects to a computer for audio. It also has a microphone, 36 RGB LEDs, volume buttons, and pads for an LED strip.
 
 ![Top view of the board](docs/images/ioAmp60W_top.png)
 
@@ -22,8 +22,9 @@ The board asks its USB-C charger for up to 100 W (20 V, 5 A) and also works with
 | TLV75733P (U12), LP5912 (U13) | Make 3.3 V and 1.8 V |
 | IM72D128 (MK1) | Digital microphone |
 | 36 x WS2812B-2020 | RGB LEDs, 3 rows of 12, driven through U18 |
+| TH1 | Thermistor beside U11, so the firmware can dim an LED strip when the 5 V converter gets hot |
 
-The board is 93.3 x 44.4 mm with 4 layers. All parts are on the top.
+The board is 93.3 x 44.4 mm with 4 layers. All parts are on the top. The LED strip pads are on the back.
 
 ## Connectors
 
@@ -35,12 +36,14 @@ The board is 93.3 x 44.4 mm with 4 layers. All parts are on the top.
 | SWD (J4) | Raspberry Pi Debug Probe, port D | SWCLK, GND, SWD |
 | UART (J15) | Raspberry Pi Debug Probe, port U | RX (into the board), GND, TX |
 | I2S MIC (J14)* | Backup microphone | 3V3, GND, SCK, WS, SD, GND |
-| GPIO (J16)* | Spare pins | 1 and 2: 3V3. 3 to 6: GPIO 7, 27, 28, 29. 7 and 8: GND. 27 carries the amp current reading, so only measure it |
+| LED STRIP (J18, on the back) | Solder pads for a 5 V WS2812B strip, for example a 3-pin JST SM pigtail. **No fuse.** 1.5 A at most, kept by the firmware | 5V, DATA, GND, as printed |
 | 5V IN (J11)* | Bench testing only | 5V, GND |
 
 \* Holes only, no header fitted. Pin 1 has the square pad.
 
-The BOOT and RESET buttons are for loading firmware.
+The BOOT and RESET buttons are for loading firmware. The **VOL** buttons, - and +, sit right beside BOOT. Press both for mute.
+
+There are no free GPIOs brought out. If you never use the backup microphone, GPIO 22, 23 and 24 are on J14.
 
 ## Before you power it
 

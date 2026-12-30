@@ -5,6 +5,7 @@
 #include "hardware/i2c.h"
 #include "pico/stdlib.h"
 #include "board.h"
+#include "buttons.h"
 #include "leds.h"
 #include "limits.h"
 #include "power_fsm.h"
@@ -102,19 +103,22 @@ static bool amps_check(void) {
     return true;
 }
 
-static float budget, allowed_a, trim = 1;
+static pd_contract_t contract;
+static float trim = 1;
 
 static void update_limits(void) {
     uint32_t pdo = 0, rdo = 0;
     g.pd_answers = pd_read32(0x34, &pdo) && pd_read32(0x35, &rdo);
     pd_contract_t c = g.pd_answers ? pd_decode(pdo, rdo) : (pd_contract_t){0};
+    contract = c;
     g.pd_valid = c.valid; g.pd_mv = c.mv; g.pd_ma = c.ma;
     uint32_t status = 0;
     g.typec_ma   = typec_ma(g.pd_answers && pd_read32(0x40, &status) ? status : 0);
-    g.led_max_ma = led_budget_ma(c, g.typec_ma);
+    uint32_t strip = g.strip_leds;
+    g.buck_temp  = ntc_celsius(read_volts(PIN_BUCK_TEMP) / 3.3f);
+    g.led_max_ma = led_budget_ma(c, g.typec_ma, strip);
+    g.strip_max_ma = strip_budget_ma(c, g.typec_ma, strip, g.buck_temp);
     float k = fminf(temperature_derate(g.amp_temp[0]), temperature_derate(g.amp_temp[1]));
-    budget = audio_budget_w(c, (float)g.v20_mv / 1000.0f);
-    allowed_a = amp_current_allowed(c);
     g.channel_w = AMP_CONTINUOUS_W * k;
 }
 
@@ -122,6 +126,8 @@ void control_core1(void) {
     adc_init();
     adc_gpio_init(PIN_V20_SENSE);
     adc_gpio_init(PIN_AMP_ISNS);
+    adc_gpio_init(PIN_BUCK_TEMP);
+    adc_gpio_init(PIN_BTN_ADC);
     i2c_init(AMP_I2C, 400000);
     i2c_init(PD_I2C, 100000);
     static const uint8_t i2c_pins[] = { PIN_AMP_SDA, PIN_AMP_SCL, PIN_PD_SDA, PIN_PD_SCL };
@@ -136,6 +142,8 @@ void control_core1(void) {
     uint32_t next_limits = 0, next_check = 0, next_leds = 0;
     int init_result = 0;
     bool amp_fault = false;
+    button_state_t buttons = {0};
+    float strip_ma = 0;
 
     for (;;) {
         uint32_t now = to_ms_since_boot(get_absolute_time());
@@ -144,8 +152,14 @@ void control_core1(void) {
         g.amp_a = read_volts(PIN_AMP_ISNS) / AMP_ISNS_V_PER_A;
         if (g.clear_peak) { g.amp_a_max = 0; g.clear_peak = false; }
         g.amp_a_max = fmaxf(g.amp_a_max, g.amp_a);
-        trim = current_trim(trim, g.amp_a, allowed_a);
-        g.budget_w = budget * trim;
+        // Power the strip uses comes off what the amps may use. It is given back over
+        // about 2 s, so the volume does not move with every flicker.
+        strip_ma = fmaxf((float)g.strip_ma, strip_ma - strip_ma * 0.0005f);
+        float rail = rail_5v_w((uint32_t)strip_ma);
+        trim = current_trim(trim, g.amp_a, amp_current_allowed(contract, rail));
+        g.budget_w = audio_budget_w(contract, (float)g.v20_mv / 1000.0f, rail) * trim;
+        vol_key_t key = buttons_step(&buttons, read_volts(PIN_BTN_ADC) / 3.3f, now);
+        if (key != KEY_NOTHING) g.keys[key]++;
 
         if (g.reset_faults) {
             pwr_init(&fsm, now);

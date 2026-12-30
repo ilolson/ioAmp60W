@@ -59,9 +59,9 @@ The first pass had 10 errors, all inside supplied footprints. The pads were trim
 | U10 pads 20 and 23 (+20V to VBUS) | 0.10 mm | 0.20 mm | 0.15 mm |
 | U10 pads 32 and 34 (VBUS to GND) | 0.10 mm | 0.15 mm | 0.15 mm |
 
-Copper on In1, In2 and B.Cu is cut away under L1 and the VREG_LX node (rp2350.pdf figure 27). AMP_IRQ_N, GPIO28 and GPIO29 were rerouted around it.
+Copper on In1, In2 and B.Cu is cut away under L1 and the VREG_LX node (rp2350.pdf figure 27). AMP_IRQ_N, GPIO28 (BUCK_TEMP) and GPIO29 (BTN_ADC) were rerouted around it.
 
-51 warnings: 35 for the missing `RPI_COMPILED` library, 14 for USB-C outlines crossing the board edge, 2 for track ends in the original Raspberry Pi core.
+59 warnings: 44 for the missing `RPI_COMPILED` library, 14 for USB-C outlines crossing the board edge, 1 for a track end in the original Raspberry Pi core.
 
 Passing DRC does not prove the board works.
 
@@ -71,6 +71,7 @@ Passing DRC does not prove the board works.
 - **+20V_AMP and VBAT** are wider than in the first pass, but heating has not been calculated or measured. Check both amps at full power.
 - TDM lines are 36 to 51 mm with 5 to 7 vias, slightly longer than in the first pass. Look at BCLK on a scope.
 - Bottom-layer signals cross gaps between the In2 power areas. The ground fill beside them is the main return path.
+- U12 has no label since 30 Dec 2026: TH1 took its place. U12 is the small chip below U11, to the right of U13.
 - 6 test points have no number beside them because there is no room: TP15, 16, 25, 32, 43, 47. A map on the back of the board shows where they are.
 - Printed text is 0.8 mm tall with 0.15 mm lines. JLCPCB lists 1.0 mm, so small numbers may print faintly.
 - Speaker polarity is printed on the front beside each terminal (TOP -, BOT +) and on the back at each pin.

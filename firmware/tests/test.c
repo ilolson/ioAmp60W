@@ -2,6 +2,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+#include "buttons.h"
 #include "led_limit.h"
 #include "limits.h"
 #include "pdm.h"
@@ -29,14 +30,14 @@ static void test_contract(void) {
 
 static void test_budget(void) {
     pd_contract_t none = {0}, w45 = {true, 20000, 2250}, w60 = {true, 20000, 3000}, w100 = {true, 20000, 5000};
-    float n = audio_budget_w(none, 20), a = audio_budget_w(w45, 20), b = audio_budget_w(w60, 20);
+    float n = audio_budget_w(none, 20, RAIL_5V_RESERVE_W), a = audio_budget_w(w45, 20, RAIL_5V_RESERVE_W), b = audio_budget_w(w60, 20, RAIL_5V_RESERVE_W);
     CHECK(n > 5 && n < a && a < b);
-    float d = audio_budget_w(w100, 20);
+    float d = audio_budget_w(w100, 20, RAIL_5V_RESERVE_W);
     CHECK(b < d && d / AMP_EFFICIENCY + RAIL_5V_RESERVE_W <= 100 && d / AMP_EFFICIENCY / 20 <= EFUSE_MIN_A + 0.001f);
     CHECK(a / AMP_EFFICIENCY + RAIL_5V_RESERVE_W <= 45);
     CHECK(b / AMP_EFFICIENCY + RAIL_5V_RESERVE_W <= 60);
     CHECK(a / AMP_EFFICIENCY / 20 <= EFUSE_MIN_A && b / AMP_EFFICIENCY / 20 <= EFUSE_MIN_A);
-    CHECK(audio_budget_w((pd_contract_t){true, 5000, 500}, 5) == 0);
+    CHECK(audio_budget_w((pd_contract_t){true, 5000, 500}, 5, RAIL_5V_RESERVE_W) == 0);
     CHECK(temperature_derate(25) == 1 && temperature_derate(150) == 0.25f && temperature_derate(NAN) == 0.25f);
 }
 
@@ -53,7 +54,7 @@ static float bass_amps(pd_contract_t c, float hz) {
             p[i] = v * v / 4;
             asked[0] += p[i] / 48; asked[1] += p[i] / 48;
         }
-        float now = limiter_step(&l, asked, (power_limits_t){audio_budget_w(c, 20), 16}, 0.001f);
+        float now = limiter_step(&l, asked, (power_limits_t){audio_budget_w(c, 20, rail_5v_w(0)), 16}, 0.001f);
         for (int i = 0; i < 48; i++) {
             float g = was + (now - was) * (float)(i + 1) / 48, a = 2 * p[i] * g * g / AMP_EFFICIENCY / 20;
             int k = (ms % 2) * 48 + i;
@@ -76,8 +77,8 @@ static void test_bass(void) {
 
 static void test_current(void) {
     pd_contract_t w60 = {true, 20000, 3000}, w100 = {true, 20000, 5000}, none = {0};
-    CHECK(amp_current_allowed(w60) < 3 && amp_current_allowed(w60) > 2.5f);
-    CHECK(amp_current_allowed(w100) == EFUSE_MIN_A && amp_current_allowed(none) < 1);
+    CHECK(amp_current_allowed(w60, RAIL_5V_RESERVE_W) < 3 && amp_current_allowed(w60, RAIL_5V_RESERVE_W) > 2.5f);
+    CHECK(amp_current_allowed(w100, RAIL_5V_RESERVE_W) == EFUSE_MIN_A && amp_current_allowed(none, RAIL_5V_RESERVE_W) < 1);
     float t = 1;
     for (int i = 0; i < 1000; i++) t = current_trim(t, 2.0f, 2.7f);
     CHECK(t == 1);                                              // inside the limit: untouched
@@ -146,14 +147,84 @@ static void test_weak_port(void) {
     pd_contract_t none = {0}, w100 = {true, 20000, 5000}, w15 = {true, 5000, 3000}, tiny = {true, 5000, 100};
     CHECK(typec_ma(0) == 500 && typec_ma(1 << 2) == 500 && typec_ma(2 << 2) == 1500 && typec_ma(3 << 2) == 3000);
     CHECK(typec_ma(0xFFFFFFF3) == 500);                         // other bits are ignored
-    CHECK(led_budget_ma(none, 500) + BOARD_MA <= 500 && led_budget_ma(none, 500) > 0);
-    CHECK(led_budget_ma(none, 1500) == LED_MAX_MA && led_budget_ma(none, 3000) == LED_MAX_MA);
-    CHECK(led_budget_ma(w15, 500) == LED_MAX_MA && led_budget_ma(w100, 500) == LED_MAX_MA);
-    CHECK(led_budget_ma(tiny, 3000) == 0);
+    CHECK(led_budget_ma(none, 500, 0) + BOARD_MA <= 500 && led_budget_ma(none, 500, 0) > 0);
+    CHECK(led_budget_ma(none, 1500, 0) == LED_MAX_MA && led_budget_ma(none, 3000, 0) == LED_MAX_MA);
+    CHECK(led_budget_ma(w15, 500, 0) == LED_MAX_MA && led_budget_ma(w100, 500, 0) == LED_MAX_MA);
+    CHECK(led_budget_ma(tiny, 3000, 0) == 0);
     rgb_t px[36];
     memset(px, 255, sizeof px);
-    CHECK(led_limit(px, 36, LED_MA_PER_COLOUR, led_budget_ma(none, 500)) + BOARD_MA <= 500);
+    CHECK(led_limit(px, 36, LED_MA_PER_COLOUR, led_budget_ma(none, 500, 0)) + BOARD_MA <= 500);
     CHECK(led_limit(px, 36, LED_MA_PER_COLOUR, 0) == 0);        // dark until the charger is known
+}
+
+static void test_strip(void) {
+    pd_contract_t none = {0}, w45 = {true, 20000, 2250}, w60 = {true, 20000, 3000}, w100 = {true, 20000, 5000};
+    static rgb_t px[STRIP_LEDS_MAX];
+    CHECK(strip_budget_ma(none, 500, 60, 25) == 0);             // basic USB: strip stays dark
+    CHECK(strip_budget_ma(w100, 500, 0, 25) == 0);
+    pd_contract_t src[] = {none, none, none, w45, w60, w100};
+    uint32_t port[] = {500, 1500, 3000, 500, 500, 500};
+    for (int i = 0; i < 6; i++)
+        for (uint32_t n = 0; n <= STRIP_LEDS_MAX; n += 30) {
+            memset(px, 255, sizeof px);
+            uint32_t light = strip_budget_ma(src[i], port[i], n, 25), board = led_budget_ma(src[i], port[i], n);
+            uint32_t strip = led_limit(px, n, STRIP_MA_PER_COLOUR, light) + n * STRIP_IDLE_MA, all = BOARD_MA + board + strip;
+            CHECK(strip <= STRIP_MAX_MA && all <= 3000);
+            if (!src[i].valid && board) CHECK(all <= port[i]);
+        }
+    CHECK(strip_budget_ma(w60, 500, 60, 25) == STRIP_MAX_MA - 60);
+    CHECK(strip_budget_ma(w60, 500, 60, 85) < 730 && strip_budget_ma(w60, 500, 60, 85) > 700);
+    CHECK(strip_budget_ma(w60, 500, 60, 100) == 0);
+    CHECK(strip_budget_ma(w60, 500, 60, NAN) == 432);
+    // Strip at its limit: amps and strip together stay inside the charger
+    pd_contract_t c[] = {w45, w60, w100};
+    for (int i = 0; i < 3; i++) {
+        float rail = rail_5v_w(STRIP_MAX_MA), watts = (float)c[i].ma * 0.02f;
+        CHECK(audio_budget_w(c[i], 20, rail) / AMP_EFFICIENCY + rail <= watts * CHARGER_USE + 0.01f);
+        CHECK(amp_current_allowed(c[i], rail) * 20 + rail <= watts + 0.01f);
+        CHECK(audio_budget_w(c[i], 20, rail) > 15);
+    }
+}
+
+static void test_ntc(void) {
+    // NCP15XH103F03RC: B is 3380 up to 50 C, 3434 up to 85 C, 3455 up to 100 C
+    static const float t[] = {25, 50, 85, 100}, bk[] = {3380, 3380, 3434, 3455};
+    for (int i = 0; i < 4; i++) {
+        float k = 10 * expf(bk[i] * (1 / (t[i] + 273.15f) - 1 / 298.15f));
+        CHECK(fabsf(ntc_celsius(k / (k + 10)) - t[i]) < 1.0f);
+    }
+    CHECK(isnan(ntc_celsius(0)) && isnan(ntc_celsius(1)));
+}
+
+static button_state_t bs;
+static uint32_t bt;
+static int got[4];
+static void press(float share, uint32_t ms) {
+    while (ms--) { got[buttons_step(&bs, share, bt++)]++; }
+}
+#define KEYS(d, u, m) (got[KEY_VOL_DOWN] == (d) && got[KEY_VOL_UP] == (u) && got[KEY_MUTE] == (m))
+#define NEXT() (press(1, 100), memset(got, 0, sizeof got))
+static void test_buttons(void) {
+    // 1 % resistors at their worst, all four states
+    for (int m = 0; m < 8; m++) {
+        float a = m & 1 ? 10.1f : 9.9f, d = m & 2 ? 43.43f : 42.57f, u = m & 4 ? 10.1f : 9.9f, both = d * u / (d + u);
+        CHECK(buttons_decode(1) == BTN_NONE && buttons_decode(d / (d + a)) == BTN_DOWN);
+        CHECK(buttons_decode(u / (u + a)) == BTN_UP && buttons_decode(both / (both + a)) == BTN_BOTH);
+    }
+    const float DN = 0.811f, UP = 0.5f, BOTH = 0.448f;
+    bt = 0xFFFFFF80u;                                           // timer wraps on the way
+    press(1, 200); CHECK(KEYS(0, 0, 0));
+    press(UP, 40);  press(1, 100); CHECK(KEYS(0, 1, 0)); NEXT();    // quick tap
+    press(DN, 200); press(1, 100); CHECK(KEYS(1, 0, 0)); NEXT();    // normal press
+    press(UP, 1500); CHECK(got[KEY_VOL_UP] >= 8 && got[KEY_VOL_UP] <= 10 && !got[KEY_VOL_DOWN]); NEXT();
+    for (int i = 0; i < 30; i++) { press(UP, 3); press(1, 3); }     // bouncing contact
+    CHECK(KEYS(0, 0, 0)); NEXT();
+    press(0.95f, 1); press(DN, 2); press(0.6f, 1); press(UP, 200); press(0.7f, 1); press(0.85f, 1); press(1, 100);
+    CHECK(KEYS(0, 1, 0)); NEXT();                               // passing through the levels on the way
+    press(DN, 30); press(BOTH, 800); press(UP, 200); press(1, 100); CHECK(KEYS(0, 0, 1)); NEXT();   // mute only
+    press(BOTH, 25); press(1, 100); CHECK(KEYS(0, 0, 1)); NEXT();
+    press(BOTH, 100); press(DN, 100); press(BOTH, 100); press(1, 100); CHECK(KEYS(0, 0, 1)); NEXT();
+    press(DN, 100); CHECK(KEYS(1, 0, 0));
 }
 
 static void test_leds(void) {
@@ -237,7 +308,7 @@ static void test_mic(void) {
 }
 
 int main(void) {
-    test_contract(); test_budget(); test_bass(); test_current(); test_limiter(); test_power(); test_weak_port(); test_leds(); test_amp(); test_mic();
+    test_contract(); test_budget(); test_bass(); test_current(); test_limiter(); test_power(); test_weak_port(); test_strip(); test_ntc(); test_buttons(); test_leds(); test_amp(); test_mic();
     printf("%d checks, %d failed\n", checks, failed);
     return failed != 0;
 }
