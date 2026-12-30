@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "ioAmp60W") (type "KiCad") (uri "${KIPRJMOD}/CustomLibs/ioAmp60W.pretty") (options "") (descr "Rev A parts, checked against their datasheets"))
+)

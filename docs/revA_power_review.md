@@ -1,6 +1,17 @@
 # Rev A: steps 1 to 3 (tools, spec review, power connection table)
 
-Status: proposal for review. No KiCad file has been changed.
+Status: steps 1 to 3 reviewed. Changes A, B, D, E and the 4-layer board were approved on 2026-12-29.
+
+Approved decisions:
+
+| # | Decision | Section |
+|---|---|---|
+| 1 | VBAT1S is not fed from +5V. Amps use PWR_MODE2; one DNP 0 ohm link per amp stays as the alternative | 2a, A |
+| 2 | eFuse ILM = 1.5 kohm (about 2.2 A) instead of 825 ohm | 2a, B |
+| 3 | Buck EN = 100k / 23.7k divider instead of a tie to VIN | 2a, D |
+| 4 | External 5V header on the load side of the 0 ohm link | 2a, E |
+| 5 | 4-layer board, Raspberry Pi core area unchanged on the outer layers. Applied at layout, not in the schematic | 2f |
+
 
 Page numbers are PDF page numbers of the files in `Datasheets/`. Short names:
 PD = tps25730a.pdf, BUCK = tpsm53603.pdf, FUSE = tps25947.pdf, LDO33 = tlv757p.pdf, AMP = tas2780.pdf,
@@ -312,6 +323,35 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 |---|---|
 | +20V sense | Divider from +20V to an MCU ADC pin. Values wait for the full RP2350 datasheet |
 | Test points | VBUS_PWR, +20V, +5V_BUCK, +5V, +3V3, +1V8, +20V_EFUSE, +20V_AMP, PD_LDO_3V3, PGOOD, CAP_MIS, FAULT_IN, AMP_PWR_EN, AMP_PWR_OK, AMP_PWR_FLT_N, PD_SDA, PD_SCL, and at least 4 GND |
+
+---
+
+## 4. Step 4: power sheet as drawn
+
+File: `ioAmp60W/power.kicad_sch`, sheet "Power". Parts come from `CustomLibs/ioAmp60W.kicad_sym` (real pin types) and `CustomLibs/ioAmp60W.pretty` (pads copied unchanged from the supplied libraries).
+
+| Item | State |
+|---|---|
+| Drawn | D10, D11 (DNP), U10, U11, U12, U14, J11, all their passives, 20 test points |
+| **Not drawn** | J10, U13, D12, D13: datasheets missing. Marked in red on the sheet |
+| No footprint yet | C29, C40, C41: parts not chosen |
+| Main sheet | U2 (NCP1117) removed, replaced by U12. `VBUS` renamed `VBUS_AUDIO`; it now reaches only J1 and C1. C5 stays as the +3V3 output capacitor |
+| PCB | Not updated. It still contains U2 |
+
+ERC, KiCad 10.0.6: 129 messages, 3 errors.
+
+| Error | Cause |
+|---|---|
+| VBUS_PWR not driven | Real gap: J10 is not drawn |
+| U1 pin 46 and +1V1 (#PWR16) not driven | Already in the Raspberry Pi design |
+
+The 126 warnings are all on the main sheet: 124 unregistered Raspberry Pi libraries, 2 off-grid wire ends.
+Netlist compared with the tables in section 3: 183 pins checked, 0 mismatches.
+
+Choices to confirm:
+- The 0 ohm links are 2512 size so a 3 A part fits. Small passives are 0603.
+- VOUT pin 8 of U11 is typed passive, because two joined power outputs would raise a false ERC warning.
+- The optional MCU current reading at U14 pin 9 is not included.
 
 ---
 

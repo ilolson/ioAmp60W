@@ -9597,12 +9597,6 @@
 		(uuid "5abd3b76-14da-4feb-afc3-95fc7433b2f8")
 	)
 	(junction
-		(at 86.36 44.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5adfe952-4cd2-4d8d-b896-6b688a7c7341")
-	)
-	(junction
 		(at 388.62 134.62)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9739,12 +9733,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "966033d5-f901-4bbd-8048-8c28d771b71d")
-	)
-	(junction
-		(at 58.42 44.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9a7b5805-a3e0-4651-a30a-83523dc66a19")
 	)
 	(junction
 		(at 388.62 160.02)
@@ -9913,12 +9901,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ef129936-adf5-46b7-9998-cadb21a0b111")
-	)
-	(junction
-		(at 93.98 44.45)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f1b82a39-7aba-4650-a7b8-0112610fab01")
 	)
 	(junction
 		(at 312.42 132.08)
@@ -10360,16 +10342,6 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 44.45) (xy 86.36 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19d151e4-72fd-44da-91e3-1201299392f4")
-	)
-	(wire
-		(pts
 			(xy 308.61 34.29) (xy 308.61 29.21)
 		)
 		(stroke
@@ -10710,16 +10682,6 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 43.18) (xy 85.09 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3f6cd5ad-d1fd-4e86-974a-9d365dad83d6")
-	)
-	(wire
-		(pts
 			(xy 266.7 151.13) (xy 243.84 151.13)
 		)
 		(stroke
@@ -10827,16 +10789,6 @@
 			(type default)
 		)
 		(uuid "47743573-8657-495f-b3b5-bfb4d8a0b2a5")
-	)
-	(wire
-		(pts
-			(xy 86.36 45.72) (xy 86.36 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47de4f0f-e717-4426-aec0-1e76940b93c6")
 	)
 	(wire
 		(pts
@@ -11400,16 +11352,6 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 50.8) (xy 76.2 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6ed60d69-63c8-44f9-825f-375c95cd986f")
-	)
-	(wire
-		(pts
 			(xy 152.4 148.59) (xy 175.26 148.59)
 		)
 		(stroke
@@ -11457,16 +11399,6 @@
 			(type default)
 		)
 		(uuid "73faa341-654c-47b2-9945-03efbe483a7a")
-	)
-	(wire
-		(pts
-			(xy 86.36 44.45) (xy 93.98 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "744098cd-8398-4674-bba6-025eca4070c0")
 	)
 	(wire
 		(pts
@@ -12960,16 +12892,6 @@
 	)
 	(wire
 		(pts
-			(xy 67.31 44.45) (xy 58.42 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e34e8a51-25de-4bc4-82c5-910b459fc4a6")
-	)
-	(wire
-		(pts
 			(xy 335.28 199.39) (xy 332.74 199.39)
 		)
 		(stroke
@@ -13257,16 +13179,6 @@
 			(type default)
 		)
 		(uuid "f5ae2888-0787-4fad-9801-f99e6ae2a0f1")
-	)
-	(wire
-		(pts
-			(xy 85.09 45.72) (xy 86.36 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6303a88-8442-489c-8f65-306e07151e2a")
 	)
 	(wire
 		(pts
@@ -18638,236 +18550,6 @@
 		)
 	)
 	(symbol
-		(lib_id "RPI_DB:Integrated_Circuits | Power | LDO/RP-01JWD9-7JRX6J")
-		(at 76.2 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00000000-0000-0000-0000-00005f04c8b7")
-		(property "Reference" "U2"
-			(at 69.596 50.292 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "NCP1117ST33T3G"
-			(at 67.818 39.624 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "RPI_COMPILED:onsemi_ncp1117st33t3g"
-			(at 76.2 36.195 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Integrated_Circuits\\Power\\LDO\\ONSEMI_NCP1117ST33T3G\\datasheets"
-			(at 76.2 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "LDO, Vin=4.75-20V, Vout=3.3V, 1A min, SOT-223"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "part_uid" "RP-01JWD9-7JRX6J"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "manufacturer" "ON Semiconductor"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "manufacturer_pn" "NCP1117ST33T3G"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "packaging" "Tape & Reel"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "packaging_qty" "4000"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "voltage" "3.3V"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "operating_temp_max" "+125C"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "operating_temp_min" "+0C"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "z_height_max" "1.8mm"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "package" "SOT-223"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "size" "6.5x7x1.8mm"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "current" "1A"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "z_height_nom" "1.8mm"
-			(at 76.2 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "98c5285d-fe98-4315-bfb7-537025841fbb")
-		)
-		(pin "2"
-			(uuid "516cf5b8-5c8b-4cb1-bd95-087841ac86df")
-		)
-		(pin "3"
-			(uuid "b7ebbd30-b8df-4305-90d8-18d487cd29c9")
-		)
-		(pin "4"
-			(uuid "ec801465-9687-4bcf-b122-30cfcad17bb4")
-		)
-		(instances
-			(project "ioAmp60W"
-				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8"
-					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "RPI - Power:PWR_NET")
 		(at 48.26 43.18 0)
 		(unit 1)
@@ -18889,7 +18571,7 @@
 				)
 			)
 		)
-		(property "Value" "VBUS"
+		(property "Value" "VBUS_AUDIO"
 			(at 48.26 39.37 0)
 			(show_name no)
 			(do_not_autoplace yes)
@@ -18939,83 +18621,6 @@
 			(project "ioAmp60W"
 				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8"
 					(reference "#PWR2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RPI - Power:GND")
-		(at 76.2 53.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00000000-0000-0000-0000-00005f06a60b")
-		(property "Reference" "#PWR8"
-			(at 76.2 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 76.2 57.277 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 76.2 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 76.2 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 76.2 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "447b3c7f-897f-44bf-8bee-984c561a13ab")
-		)
-		(instances
-			(project "ioAmp60W"
-				(path "/94683f5c-9cd9-448e-be96-9792537b5cb8"
-					(reference "#PWR8")
 					(unit 1)
 				)
 			)
@@ -28299,6 +27904,12 @@
 				)
 			)
 		)
+	)
+	(sheet (at 114.3 40.64) (size 38.1 15.24) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "2fb8ee27-3c7c-5da1-a578-d3b22a21eb4d")
+		(property "Sheetname" "Power" (at 114.3 39.9284 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "power.kicad_sch" (at 114.3 56.4646 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (page "2"))))
 	)
 	(sheet_instances
 		(path "/"
