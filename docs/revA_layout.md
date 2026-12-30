@@ -70,6 +70,6 @@ Passing DRC does not prove the board works.
 - **+20V_AMP and VBAT** are wider than in the first pass, but heating has not been calculated or measured. Check both amps at full power.
 - TDM lines are 36 to 51 mm with 5 to 7 vias, slightly longer than in the first pass. Look at BCLK on a scope.
 - Bottom-layer signals cross gaps between the In2 power areas. The ground fill beside them is the main return path.
-- 7 test points have no number beside them because there is no room: TP15, 16, 25, 32, 42, 43, 47. A map on the back of the board shows where they are.
+- 6 test points have no number beside them because there is no room: TP15, 16, 25, 32, 43, 47. A map on the back of the board shows where they are.
 - Printed text is 0.8 mm tall with 0.15 mm lines. JLCPCB lists 1.0 mm, so small numbers may print faintly.
 - Speaker polarity is printed on the front beside each terminal (TOP -, BOT +) and on the back at each pin.
