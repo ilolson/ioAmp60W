@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'TVS2200DRVR'
+CLASS = IC
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "ARROW_PART_NUMBER", "ARROW_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "Texas Instruments", "TVS2200DRVR" (!) = "", "SON65P200X200X80-7N", "Small Outline No-lead", "595-TVS2200DRVR", "https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TVS2200DRVR?qs=W0yvOO0ixfHPbvei2cYdIw%3D%3D", "TVS2200DRVR", "https://www.arrow.com/en/products/tvs2200drvr/texas-instruments.html?utm_currency=USD&region=europe", "22V Flat-Clamp Surge Protection Device", "https://www.ti.com/lit/ds/symlink/tvs2200.pdf?ts=1636348695619&ref_url=https%253A%252F%252Fwww.google.com%252F", "0.8 mm"
+END_PART
+
+END.

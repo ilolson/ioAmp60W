@@ -1,0 +1,18 @@
+.TVS2200DRVR :1 ;22V Flat-Clamp Surge Protection Device
+SON65P200X200X80-7N
+*STM IC
+*NGS
+*PLB 1="GND_1" 2="GND_2" 3="GND_3" 4="IN_1" 5="IN_2" 6="IN_3" 7="GND_4"
+*MXP 7
+*DFN TVS2200DRVR
+~!Manufacturer_Name (Texas Instruments)
+~!Manufacturer_Part_Number (TVS2200DRVR)
+~!Mouser Part Number (595-TVS2200DRVR)
+~!Link Mouser Price/Stock (https://www.mouser.co.uk/ProductDetail/Texas-Instruments/TVS2200DRVR?qs=W0yvOO0ixfHPbvei2cYdIw%3D%3D)
+~!Arrow Part Number (TVS2200DRVR)
+~!Link Arrow Price/Stock (https://www.arrow.com/en/products/tvs2200drvr/texas-instruments.html?utm_currency=USD&region=europe)
+~!Link Datasheet (https://www.ti.com/lit/ds/symlink/tvs2200.pdf?ts=1636348695619&ref_url=https%253A%252F%252Fwww.google.com%252F)
+~!Height (0.8mm)
+~!3D_Model (TVS2200DRVR)
+TVS2200DRVR
+1.1!U 2.1!U 3.1!U 7.1!U 6.1!U 5.1!U 4.1!U 
