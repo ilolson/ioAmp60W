@@ -41,7 +41,7 @@ Marks used below:
 |---|---|
 | ~~LP5912~~ | Resolved: TI datasheet added as `Datasheets/lp5912.pdf` |
 | ~~USB4105~~ | Resolved: from https://gct.co/files/drawings/usb4105.pdf. Kept out of git because the drawing forbids copying |
-| ~~Schottky~~ | Resolved: SS34, Vishay datasheet added as `Datasheets/ss34.pdf` |
+| ~~Schottky~~ | Resolved: SS34 first (`Datasheets/ss34.pdf`), later B340A in SMA to save space |
 | ~~Full RP2350 datasheet~~ | Resolved: `Datasheets/rp2350.pdf`, from Raspberry Pi |
 | **SN74AHCT1G125 datasheet** | LED sheet: pinout, input thresholds |
 | **TPS25730A register/host-interface manual** | Firmware only: PD p.34 shows the I2C protocol, but this PDF has no register map |
@@ -208,7 +208,7 @@ Reference designators are provisional. "GND" is the main ground plane.
 | | 4, 5, 6 | VBUS_PWR | TVS p.3 |
 | D11 SMBJ22A, **DNP** | 1 (K) | VBUS_PWR | library symbol |
 | | 2 (A) | GND | library symbol |
-| D12 SS34 (40 V, 3 A, ss34.pdf p.1) | K | VBUS_PWR | PD p.40 |
+| D12 B340A (40 V, 3 A, DS30891 p.1) | K | VBUS_PWR | PD p.40 |
 | | A | GND | PD p.40 |
 
 ### U10: TPS25730ADREFR
@@ -313,7 +313,7 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 | 3 | AUXOFF | AMP_PWR_OK, to MCU; 10k to +3V3 | p.5, p.38 |
 | 4, 12 | FLT | AMP_PWR_FLT_N, to MCU; 10k to +3V3 | p.5, p.38 |
 | 5 | IN | +20V; 1 uF 50 V + 100 nF 50 V at the pin | p.5, p.61, p.62 |
-| 6 | OUT | +20V_EFUSE; 1 uF 50 V + SS34 D13 (K to OUT, A to GND) | p.5, p.61, p.63 |
+| 6 | OUT | +20V_EFUSE; 1 uF 50 V + B340A D13 (K to OUT, A to GND) | p.5, p.61, p.63 |
 | 7, 13 | DVDT | 10 nF 50 V to GND | p.5, p.8, p.30 |
 | 8 | GND | GND | p.5, p.63 |
 | 9 | ILM | R42 1.5k 1% and R45 3.01k 1%, both to GND. Optional MCU current reading through a 10k resistor at the pin, keeping stray capacitance under 50 pF | p.6, p.32, p.35 |
@@ -344,7 +344,7 @@ File: `ioAmp60W/power.kicad_sch`, sheet "Power". Parts come from `CustomLibs/ioA
 | Item | State |
 |---|---|
 | Drawn | D10, D11 (DNP), D12, D13, J10, U10, U11, U12, U13, U14, J11 (DNP), all their passives, 22 test points |
-| Parts chosen later | C29, C40, C41, D12, D13: see section 6 of revA_signal_sheets.md. SS34 uses the SMC package, as in ss34.pdf |
+| Parts chosen later | C29, C40, C41, D12, D13: see section 6 of revA_signal_sheets.md. D12 and D13 are now B340A in SMA |
 | Main sheet | U2 (NCP1117) removed, replaced by U12. `VBUS` renamed `VBUS_AUDIO`; it now reaches only J1 and C1. C5 stays as the +3V3 output capacitor |
 | PCB | Not updated. It still contains U2 |
 
@@ -358,7 +358,7 @@ The 126 warnings are all on the main sheet: 124 unregistered Raspberry Pi librar
 Netlist compared with the tables in section 3: 218 pins checked, 0 mismatches.
 
 Choices to confirm:
-- The 0 ohm links are 2512 size so a 3 A part fits (R43 now needs 4 A). Small passives are 0603.
+- The 0 ohm links R35, R36 and R43 are 1206 metal jumpers rated 50 A. Small passives are 0603.
 - VOUT pin 8 of U11 is typed passive, because two joined power outputs would raise a false ERC warning.
 - The optional MCU current reading at U14 pin 9 is not included.
 

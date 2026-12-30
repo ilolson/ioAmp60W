@@ -143,9 +143,11 @@ Each part number is in the MPN field of the symbol. Stock was not checked.
 | C29 | Nichicon UUD1V560MCL1GS, 56 uF 35 V | SMD can 6.3 x 7.7 mm | Nichicon CAT.8100M p.3. Keeps +20V inside 47 to 100 uF |
 | C40, C41 | Panasonic EEU-FR1V471, 470 uF 35 V, 1.79 A ripple | Through-hole, 10 mm, 5 mm lead spacing | Distributor data, not a Panasonic datasheet. 16 mm tall |
 | C76 to C78 | Nichicon UUD1C101MCL1GS, 100 uF 16 V | SMD can 6.3 x 5.8 mm | Nichicon CAT.8100M p.2 |
-| D12, D13 | Vishay SS34 | SMC | ss34.pdf. Other makers sell SS34 in SMA or SMB: buy SMC |
-| FB1 to FB4 | KOA TLRZ2BTTD, 0R metal, 50 A | 1206 | KOA TLRZ datasheet p.1, p.2. Do not swap in an ordinary 1206 0R. A 1206 ferrite fits later, but the 120 ohm ones found are rated 6 A and TI lists 7 A (AMP p.82) |
+| D12, D13 | Diodes Incorporated B340A-13-F, 3 A 40 V, 80 A surge | SMA | DS30891 p.1, p.2, pads p.5 (https://www.diodes.com/assets/Datasheets/ds30891.pdf). Replaces the SMC SS34 to save space. An SS34 in SMA also fits |
+| FB1 to FB4, R35, R36, R43 | KOA TLRZ2BTTD, 0R metal, 50 A | 1206 | KOA TLRZ datasheet p.1, p.2. Do not swap in an ordinary 1206 0R. At FB1 to FB4 a 1206 ferrite fits later, but the 120 ohm ones found are rated 6 A and TI lists 7 A (AMP p.82) |
 | J12, J13 | Phoenix Contact 1715721, 5.08 mm screw terminal | 2 pins, 1.3 mm holes | Search summary of the Phoenix datasheet (24 A). The PDF could not be opened |
+
+Test points are 1.0 mm pads.
 
 ## 7. Clock plan for firmware
 
