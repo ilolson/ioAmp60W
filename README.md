@@ -6,7 +6,7 @@ A USB-C powered stereo speaker amplifier board built around the Raspberry Pi RP2
 
 *KiCad render. The LEDs are drawn with a similar part's 3D model.*
 
-> **Status: rev A, not built or tested yet.** The design has been checked on paper only, and there is no firmware in this repository.
+> **Status: rev A, not built or tested yet.** The design has been checked on paper only. The [firmware](firmware/) builds, but has never run on a board.
 
 "60W" is the most the board can take from its USB-C charger (20 V, 3 A). It is not the audio output. The estimate for continuous audio is about 18 W per channel, limited by heat. This has not been measured.
 
@@ -45,7 +45,7 @@ The BOOT and RESET buttons are for loading firmware.
 ## Before you power it
 
 - **Remove R35 before using 5V IN, and don't use 5V IN again once R35 is back.** With R35 in place, 5 V flows backwards into the 20 V supply and can damage U11.
-- **Firmware has to protect the board.** It must check that the charger really gives 20 V, and limit volume and LED brightness. All LEDs at full white plus loud audio makes more heat than the board can shed.
+- **Use firmware that protects the board.** [This one](firmware/README.md) is written to. Any other must check that the charger really gives 20 V, and limit volume and LED brightness. All LEDs at full white plus loud audio makes more heat than the board can shed.
 
 The full firmware list and the GPIO map are in [revA_signal_sheets.md](docs/revA_signal_sheets.md).
 
@@ -56,7 +56,7 @@ The full firmware list and the GPIO map are in [revA_signal_sheets.md](docs/revA
 | [ioAmp60W/](ioAmp60W/) | KiCad 10 project. Open `ioAmp60W.kicad_pro` |
 | [ioAmp60W/jlcpcb/production_files/](ioAmp60W/jlcpcb/production_files/) | Gerbers, BOM and CPL for JLCPCB |
 | [docs/](docs/) | Design notes |
-| [Datasheets/](Datasheets/) | Datasheets for the main parts |
+| [firmware/](firmware/) | USB sound card firmware, with install and build scripts |
 
 Design notes:
 
@@ -76,4 +76,4 @@ If you change the board, export again with the [KiCad JLCPCB tools](https://gith
 
 ## Credits and license
 
-The microcontroller section comes from Raspberry Pi's RP2350A board design, under the MIT license in [LICENSE.txt](ioAmp60W/LICENSE.txt). Datasheets and part libraries belong to their makers.
+The microcontroller section comes from Raspberry Pi's RP2350A board design, under the MIT license in [LICENSE.txt](ioAmp60W/LICENSE.txt). Part libraries belong to their makers.

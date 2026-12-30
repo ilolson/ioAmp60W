@@ -1,0 +1,30 @@
+; Audio to and from both amps on one bus. Makes BCLK and FSYNC.
+; 4 PIO cycles per bit, 128 bits per frame: four 32-bit words out, four in.
+; FSYNC rises one bit before word 0. Data changes on BCLK falling and is
+; sampled on BCLK rising, on both ends.
+.program tdm
+.side_set 2                         ; bit 0 = BCLK, bit 1 = FSYNC
+.fifo txrx
+    mov isr, null       side 0b00   ; y = 62, too big for "set"
+    set x, 31           side 0b00
+    in x, 5             side 0b00
+    in null, 1          side 0b00
+    mov y, isr          side 0b00
+    mov x, y            side 0b00
+    mov isr, null       side 0b00
+.wrap_target
+first:
+    out pins, 1         side 0b10 [1]
+    in pins, 1          side 0b11
+    jmp x--, first      side 0b11
+    out pins, 1         side 0b00
+    mov x, y            side 0b00
+    in pins, 1          side 0b01 [1]
+second:
+    out pins, 1         side 0b00 [1]
+    in pins, 1          side 0b01
+    jmp x--, second     side 0b01
+    out pins, 1         side 0b10
+    mov x, y            side 0b10
+    in pins, 1          side 0b11 [1]
+.wrap

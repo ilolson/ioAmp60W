@@ -13,7 +13,7 @@ Approved decisions:
 | 5 | 4-layer board, Raspberry Pi core area unchanged on the outer layers. Applied at layout, not in the schematic | 2f |
 
 
-Page numbers are PDF page numbers of the files in `Datasheets/`. Short names:
+Page numbers are PDF page numbers of the files in `Datasheets/`, which is no longer kept in this repository. Short names:
 PD = tps25730a.pdf, BUCK = tpsm53603.pdf, FUSE = tps25947.pdf, LDO33 = tlv757p.pdf, AMP = tas2780.pdf,
 TVS = tvs2200.pdf, LDO18 = lp5912.pdf, USBC = usb4105.pdf (GCT drawing), SMBJ = DS_smbj22a.pdf, MIC = infineon-im72d128-datasheet-en.pdf, RP = RP-008374-DS-1-rp2350-product-brief.pdf.
 

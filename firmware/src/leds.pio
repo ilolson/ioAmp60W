@@ -1,0 +1,12 @@
+; WS2812B-2020. 12 cycles per bit at sys/15 (102 ns per cycle):
+; 0 = 305 ns high, 916 ns low. 1 = 610 ns high, 610 ns low.
+.program leds
+.side_set 1
+.wrap_target
+bit:
+    out x, 1        side 0 [5]
+    jmp !x, low     side 1 [2]
+    jmp bit         side 1 [2]
+low:
+    nop             side 0 [2]
+.wrap

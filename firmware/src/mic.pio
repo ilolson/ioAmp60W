@@ -1,0 +1,9 @@
+; PDM microphone. SELECT is tied to GND, so a new bit appears after the clock
+; falls. It is sampled as the clock rises: the PIO input is two system clocks
+; old, so this reads the bit just before the mic lets go of the line.
+.program mic
+.side_set 1
+.wrap_target
+    in pins, 1  side 1 [3]
+    nop         side 0 [3]
+.wrap
