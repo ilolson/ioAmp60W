@@ -2,11 +2,11 @@
 
 Checked 30 Dec 2026 on a copy of the board, by running the placement code of KiCad JLCPCB tools 2026.12.10 (Bouni) and comparing every pad with JLCPCB's own footprint for the exact LCSC number. Nothing on the PCB was rotated.
 
-With the plugin's default rules, **43 parts are placed wrong**. The seven rules below fix all of them. **They are not entered in the plugin yet.**
+With the plugin's default rules, **43 parts are placed wrong**. The seven rules below fix all of them. **They were entered for this project on 30 Dec 2026**, and the order files were exported with them.
 
-## Rules to enter
+## Rules entered
 
-In the plugin, right-click the part, choose **Add Correction by LCSC**, and type the rotation. Leave both offsets at 0.
+To enter one again by hand: in the plugin, right-click the part, choose **Add Correction by LCSC**, and type the rotation. Leave both offsets at 0.
 
 | LCSC number | Parts | Rotation | Without the rule |
 |---|---|---|---|
@@ -22,13 +22,15 @@ In the plugin, right-click the part, choose **Add Correction by LCSC**, and type
 
 ## Where the rules are saved
 
-The plugin keeps them in its own database on this Mac, not in the board file and not in git. Its CSV export leaves out part-number rules. On another computer, or after a reinstall, enter them again from this page.
+In `ioAmp60W/jlcpcb/project.db`, inside this project, together with the plugin's 59 built-in rules. The plugin uses this file for this board by itself.
+
+**Do not turn on "Use global corrections" in the plugin for this project.** That deletes the project's rules. If it happens, enter the seven rules again from this page. The plugin's CSV export of rules also leaves out part-number rules.
 
 ## Every polarized or multi-pin part
 
 Final rotation = KiCad rotation + the one rule that applies. Sides are as seen from the top of the board, relative to the part's centre. "Default" is what the plugin exports before the new rules.
 
-| Ref | Footprint | LCSC | KiCad rotation | Default rule matched | Default export | Rule to add | Final rotation | Pin 1, our board | Pin 1, JLCPCB at final rotation | Result |
+| Ref | Footprint | LCSC | KiCad rotation | Default rule matched | Default export | Rule added | Final rotation | Pin 1, our board | Pin 1, JLCPCB at final rotation | Result |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **C29** | CP_Elec_6.3x7.7 | C542445 | 90 | `^CP_Elec_6.3x7.7` (+180) | 270 | - | 270 | bottom (+) | unknown | **CAN'T VERIFY**: JLCPCB has no footprint for this number |
 | C40, C41 | CP_Radial_D10.0mm_P5.00mm | C178715 | 180 | NONE | 180 | - | 180 | right | right | Match, 2 of 2 pads, + mark agrees |
@@ -75,6 +77,8 @@ The other 151 fitted parts are resistors, ceramic capacitors and 0R links. They 
 
 ## When exporting
 
+The files to upload are in `ioAmp60W/jlcpcb/production_files/`. If the board changes, export again from the plugin.
+
 Use the plugin's CPL file, not KiCad's own placement export. KiCad's puts U11 2.75 mm off centre, and J4, J10, J15 and J17 more than 2 mm off.
 
-After entering the rules, these lines in the CPL should read: D14 to D49 **0**, D10 **90**, U17 **270**, J14 **0**, J16 **0**, L1 **0**, J12 and J13 **270**.
+These lines in the CPL should read (checked in the 30 Dec 2026 export): D14 to D49 **0**, D10 **90**, U17 **270**, J14 **0**, J16 **0**, L1 **0**, J12 and J13 **270**.
