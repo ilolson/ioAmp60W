@@ -25373,6 +25373,12 @@
 (wire (pts (xy 393.7 200.66) (xy 393.7 203.2)) (stroke (width 0) (type default)) (uuid "50b4f235-9760-5403-860f-49b32da56415"))
 (wire (pts (xy 393.7 203.2) (xy 396.24 203.2)) (stroke (width 0) (type default)) (uuid "df3e59b9-6cac-5940-8571-964f11fd43f9"))
 (wire (pts (xy 396.24 213.36) (xy 388.62 213.36)) (stroke (width 0) (type default)) (uuid "a7b08d38-7dbb-5d05-9db1-06fc6f0b5719"))
+	(sheet (at 114.3 86.36) (size 38.1 15.24) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "27e99f4d-0672-54e7-9b4a-36624cce4d6b")
+		(property "Sheetname" "Mic" (at 114.3 85.6484 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "mic.kicad_sch" (at 114.3 102.1846 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (page "4"))))
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
