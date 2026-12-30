@@ -5413,7 +5413,7 @@
 					)
 				)
 			)
-			(property "lcsc_pn" "C42411118"
+			(property "lcsc_pn" "C41378174"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -13778,6 +13778,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 90.17 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
+			(at 90.17 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M1005"
 			(at 92.202 138.43 0)
 			(show_name no)
@@ -14189,6 +14211,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0727RL"
+			(at 269.24 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C138021"
+			(at 269.24 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "power" "63mW"
 			(at 267.208 67.31 0)
 			(show_name no)
@@ -14458,6 +14502,28 @@
 			)
 		)
 		(property "Description" "Resistor, Chip, 27R, M1005, 63mW, 1%"
+			(at 269.24 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0727RL"
+			(at 269.24 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C138021"
 			(at 269.24 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -14824,6 +14890,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 285.75 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
+			(at 285.75 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M1005"
 			(at 287.782 41.91 0)
 			(show_name no)
@@ -15071,6 +15159,28 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
+			(at 297.18 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 297.18 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
 			(at 297.18 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -15338,6 +15448,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 308.61 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
+			(at 308.61 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M1005"
 			(at 310.642 41.91 0)
 			(show_name no)
@@ -15585,6 +15717,28 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
+			(at 320.04 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 320.04 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
 			(at 320.04 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -15852,6 +16006,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 331.47 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
+			(at 331.47 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M1005"
 			(at 333.502 41.91 0)
 			(show_name no)
@@ -16099,6 +16275,28 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
+			(at 342.9 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 342.9 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
 			(at 342.9 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -17007,6 +17205,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM21BR61C106KE15L"
+			(at 93.98 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77075"
+			(at 93.98 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M2012"
 			(at 96.012 57.15 0)
 			(show_name no)
@@ -17419,6 +17639,28 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 10uF, 10%, M2012, 16V, X5R"
+			(at 299.72 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM21BR61C106KE15L"
+			(at 299.72 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77075"
 			(at 299.72 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -17851,6 +18093,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 228.6 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
+			(at 228.6 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M1005"
 			(at 230.632 41.91 0)
 			(show_name no)
@@ -18099,6 +18363,28 @@
 			)
 		)
 		(property "Description" "Resistor, Chip, 1kR, M1005, 63mW, 1%"
+			(at 279.4 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-071KL"
+			(at 279.4 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C106235"
 			(at 279.4 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -18529,7 +18815,7 @@
 				)
 			)
 		)
-		(property "Description" "RP2350A MCU, Dual Cortex M33/Hazard3, QFN-60"
+		(property "Description" "RP2354A MCU with 2 MB internal flash, QFN-60. Order stepping A3 or later"
 			(at 207.01 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -18540,7 +18826,29 @@
 				)
 			)
 		)
-		(property "part_uid" "RP-01HA9H-9K5E8T"
+		(property "MPN" "RP2354A"
+			(at 207.01 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C41378174"
+			(at 207.01 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "part_uid" ""
 			(at 209.55 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -18562,7 +18870,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "RP2350A"
+		(property "manufacturer_pn" "RP2354A"
 			(at 209.55 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -18919,6 +19227,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 354.33 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
+			(at 354.33 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M1005"
 			(at 356.362 41.91 0)
 			(show_name no)
@@ -19253,6 +19583,28 @@
 				)
 			)
 		)
+		(property "MPN" "434133025816"
+			(at 264.16 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5504987"
+			(at 264.16 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "part_uid" "RP-01H0MT-6E9H8F"
 			(at 264.16 215.9 0)
 			(hide yes)
@@ -19429,6 +19781,28 @@
 			)
 		)
 		(property "Description" "Resistor, Chip, 1kR, M1005, 63mW, 1%"
+			(at 27.94 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-071KL"
+			(at 27.94 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C106235"
 			(at 27.94 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -19708,6 +20082,28 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
+			(at 217.17 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 217.17 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -20128,6 +20524,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0733RL"
+			(at 273.05 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C138002"
+			(at 273.05 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "power" "63mW"
 			(at 274.32 111.252 0)
 			(show_name no)
@@ -20475,6 +20893,28 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 4.7uF, 20%, M1005, 6.3V, X5R"
+			(at 246.38 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R60J475ME47D"
+			(at 246.38 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C82453"
 			(at 246.38 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -20975,6 +21415,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM1555C1H150JA01D"
+			(at 106.68 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C76950"
+			(at 106.68 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M1005"
 			(at 101.6 226.822 0)
 			(show_name no)
@@ -21223,6 +21685,28 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 4.7uF, 20%, M1005, 6.3V, X5R"
+			(at 234.95 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R60J475ME47D"
+			(at 234.95 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C82453"
 			(at 234.95 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -21559,6 +22043,28 @@
 			)
 		)
 		(property "Description" "Capacitor, MLCC, 4.7uF, 20%, M1005, 6.3V, X5R"
+			(at 273.05 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R60J475ME47D"
+			(at 273.05 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C82453"
 			(at 273.05 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -21982,6 +22488,28 @@
 				)
 			)
 		)
+		(property "MPN" "SM03B-SRSS-TB(LF)(SN)"
+			(at 345.44 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C160403"
+			(at 345.44 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "part_uid" "RP-01EKJ1-8V9SV1"
 			(at 345.44 203.2 0)
 			(hide yes)
@@ -22161,6 +22689,28 @@
 				)
 			)
 		)
+		(property "MPN" "SM03B-SRSS-TB(LF)(SN)"
+			(at 345.44 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C160403"
+			(at 345.44 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "part_uid" "RP-01EKJ1-8V9SV1"
 			(at 345.44 231.14 0)
 			(hide yes)
@@ -22329,6 +22879,28 @@
 			)
 		)
 		(property "Description" "Resistor, Chip, 1kR, M1005, 63mW, 1%"
+			(at 134.62 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-071KL"
+			(at 134.62 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C106235"
 			(at 134.62 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -22772,6 +23344,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM155R71E104KE14D"
+			(at 205.74 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C77014"
+			(at 205.74 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M1005"
 			(at 207.772 41.91 0)
 			(show_name no)
@@ -23020,6 +23614,28 @@
 			)
 		)
 		(property "Description" "Tactile Pushbutton, SPST, N.O., 4.2x3.2x2.5mm"
+			(at 27.94 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "434133025816"
+			(at 27.94 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5504987"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -23527,6 +24143,28 @@
 				)
 			)
 		)
+		(property "MPN" "AOTA-B201610S3R3-101-T"
+			(at 226.06 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C42411119"
+			(at 226.06 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "rms_current" "2.1A"
 			(at 227.33 104.1399 0)
 			(show_name no)
@@ -23772,6 +24410,28 @@
 			)
 		)
 		(property "Description" "XTAL, SMT, 12 MHz, Fundamental, Ftol=30ppm, Fstab=30ppm, 10pF, 3.2x2.5mm"
+			(at 116.84 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ABM8-272-T3"
+			(at 116.84 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20625731"
 			(at 116.84 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -24202,6 +24862,28 @@
 				)
 			)
 		)
+		(property "MPN" "GRM1555C1H150JA01D"
+			(at 106.68 209.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C76950"
+			(at 106.68 209.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "package" "M1005"
 			(at 101.6 207.518 0)
 			(show_name no)
@@ -24504,25 +25186,25 @@
 (global_label "BMIC_SD" (shape input) (at 259.08 158.75 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5ea2a7b8-aa1e-57eb-959b-76a8a3369452") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 259.08 158.75 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "AMP_IRQ_N" (shape input) (at 259.08 156.21 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0e943f93-0f5b-51b8-bb0e-d7ffe3298e8d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 259.08 156.21 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "Device:R") (at 337.82 124.46 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "6cc9d5b0-c1a8-5094-bc10-dfbddc03cddc")
- (property "Reference" "R65" (at 337.82 121.92 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "33R" (at 337.82 127 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 337.82 124.46 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 337.82 124.46 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 337.82 124.46 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R65" (at 337.82 121.92 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "33R" (at 337.82 127 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 337.82 124.46 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 337.82 124.46 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 337.82 124.46 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF330JT5E" (at 337.82 124.46 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C23140" (at 337.82 124.46 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "c5d30af4-6131-5e5b-bfbb-01a32515f356")) (pin "2" (uuid "409376b3-4d87-5ad3-ada0-1b36247a5eac"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R65") (unit 1)))))
 (label "BCLK_MCU" (at 327.66 124.46 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "93d3fd5c-50e3-5224-9592-02da6435400b"))
 (global_label "TDM_BCLK" (shape output) (at 347.98 124.46 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3450fddf-72f9-5a6f-94a4-4e09d9c073da") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 347.98 124.46 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "Device:R") (at 337.82 134.62 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "e6dcb6c5-e1b2-53c9-81c9-d83b8fabcc14")
- (property "Reference" "R66" (at 337.82 132.08 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "33R" (at 337.82 137.16 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 337.82 134.62 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 337.82 134.62 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 337.82 134.62 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R66" (at 337.82 132.08 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "33R" (at 337.82 137.16 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 337.82 134.62 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 337.82 134.62 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 337.82 134.62 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF330JT5E" (at 337.82 134.62 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C23140" (at 337.82 134.62 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "d99425d6-e536-56d4-8874-39400b8ad3f6")) (pin "2" (uuid "78a732a0-73fc-5ee1-8a92-912169d0ebb8"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R66") (unit 1)))))
 (label "FSYNC_MCU" (at 327.66 134.62 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "911f60bf-1a71-51dd-9d99-50db7ff9e70d"))
 (global_label "TDM_FSYNC" (shape output) (at 347.98 134.62 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "61a6fd30-ba3d-5c99-b2d2-70b10f81551c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 347.98 134.62 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "Device:R") (at 337.82 144.78 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "84f9ad46-4ea2-5005-8005-b12be671f012")
- (property "Reference" "R67" (at 337.82 142.24 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "33R" (at 337.82 147.32 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 337.82 144.78 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 337.82 144.78 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 337.82 144.78 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R67" (at 337.82 142.24 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "33R" (at 337.82 147.32 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 337.82 144.78 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 337.82 144.78 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 337.82 144.78 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF330JT5E" (at 337.82 144.78 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C23140" (at 337.82 144.78 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "6153e9e7-945b-51f9-abcb-6c6512d855f2")) (pin "2" (uuid "4eefcc8f-7df5-5bcf-908e-b9351c1f3cd1"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R67") (unit 1)))))
 (label "SDIN_MCU" (at 327.66 144.78 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "42206768-455d-5c25-be9b-5dec91d61e1c"))
 (global_label "TDM_SDIN" (shape output) (at 347.98 144.78 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1ae9aec6-5b6b-5e1e-b17c-6e117628b4d2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 347.98 144.78 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "Device:R") (at 337.82 154.94 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "4297f429-8b68-53cc-86a8-b4aeee3f985c")
- (property "Reference" "R68" (at 337.82 152.4 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "33R" (at 337.82 157.48 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 337.82 154.94 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 337.82 154.94 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 337.82 154.94 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R68" (at 337.82 152.4 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "33R" (at 337.82 157.48 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 337.82 154.94 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 337.82 154.94 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 337.82 154.94 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF330JT5E" (at 337.82 154.94 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C23140" (at 337.82 154.94 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "c86a9e29-d394-59de-8a09-9bd5eb860c10")) (pin "2" (uuid "de6eab04-97f3-5e89-afac-3c506c8829ca"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R68") (unit 1)))))
 (label "MIC_CLK_MCU" (at 327.66 154.94 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "324c6ea2-9057-55cd-bf59-0ef98b0f7827"))
@@ -24533,12 +25215,12 @@
  (pin "1" (uuid "ea5e03ca-b121-5924-a32b-dbd4471e1165"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR401") (unit 1)))))
 (symbol (lib_id "Device:R") (at 383.54 128.27 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "36b61edd-1f0a-5ccf-ac28-ec89f92b3a3c")
- (property "Reference" "R69" (at 386.08 127 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "150k 1%" (at 386.08 129.54 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 383.54 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 383.54 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 383.54 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R69" (at 386.08 127 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "150k 1%" (at 386.08 129.54 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 383.54 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 383.54 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 383.54 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF1503T5E" (at 383.54 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C22807" (at 383.54 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "5213132f-6e4a-5f3e-928a-ac25c20d6320")) (pin "2" (uuid "cae9d7c4-191f-5a79-bb02-175a9a9668d7"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R69") (unit 1)))))
 (label "V20_SENSE" (at 386.08 134.62 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f6b03e1d-1bd2-5689-a7b3-b0426165f5b1"))
 (symbol (lib_id "Device:C") (at 383.54 140.97 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "68568dfb-bc15-5875-b03a-2c94c0da323a")
- (property "Reference" "C70" (at 386.08 139.7 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "1uF 25V" (at 386.08 142.24 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 383.54 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 383.54 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Unpolarized capacitor" (at 383.54 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "C70" (at 386.08 139.7 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "1uF 25V" (at 386.08 142.24 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 383.54 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 383.54 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Unpolarized capacitor" (at 383.54 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "CL10A105KB8NNNC" (at 383.54 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C15849" (at 383.54 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "0a24d98f-f9a2-5c25-8d8d-0a26c80739b4")) (pin "2" (uuid "80ae5960-ce8f-558e-99b7-35f277f26372"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "C70") (unit 1)))))
 (symbol (lib_id "power:GND") (at 383.54 147.32 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "126bcec7-882d-5261-8580-0398224e7094")
@@ -24546,7 +25228,7 @@
  (pin "1" (uuid "a7df41d1-2697-5cac-a8a8-dfb35ce1c090"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR402") (unit 1)))))
 (symbol (lib_id "Device:R") (at 396.24 140.97 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "1aea92cd-445d-54be-a7cd-fc91689a9715")
- (property "Reference" "R70" (at 398.78 139.7 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10k 1%" (at 398.78 142.24 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 396.24 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 396.24 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 396.24 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R70" (at 398.78 139.7 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10k 1%" (at 398.78 142.24 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 396.24 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 396.24 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 396.24 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF1002T5E" (at 396.24 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C25804" (at 396.24 140.97 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "b5ef38bd-b433-5dba-8e62-8a9101302194")) (pin "2" (uuid "1859cc49-a566-51b8-a0e7-8ea583fbd091"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R70") (unit 1)))))
 (symbol (lib_id "power:GND") (at 396.24 147.32 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "7943e909-200f-5638-8c8d-98337ad2c470")
@@ -24617,25 +25299,25 @@
  (pin "1" (uuid "4dd5d66c-f15f-5633-92e8-2bc97b32ac4d"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR801") (unit 1)))))
 (symbol (lib_id "Device:R") (at 255.27 229.87 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ad0f6e7e-7e1f-5585-b953-52d80a5169a4")
- (property "Reference" "R77" (at 255.27 227.33 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 255.27 232.41 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 255.27 229.87 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 255.27 229.87 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 255.27 229.87 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R77" (at 255.27 227.33 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 255.27 232.41 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 255.27 229.87 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 255.27 229.87 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 255.27 229.87 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF1000T5E" (at 255.27 229.87 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C22775" (at 255.27 229.87 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "f5f039eb-5ae9-58cb-80e9-aed73b4eddda")) (pin "2" (uuid "289ebcd3-92ab-59ac-8792-19eec47edf54"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R77") (unit 1)))))
 (label "SWCLK" (at 245.11 229.87 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "14703964-4933-5773-88fa-c0c60afc715f"))
 (label "DBG_SWCLK" (at 265.43 229.87 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f23d0821-cb3f-5090-8c19-363906493af1"))
 (symbol (lib_id "Device:R") (at 255.27 237.49 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "b0a34944-1ba6-5783-a3e8-1222b5804dad")
- (property "Reference" "R78" (at 255.27 234.95 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 255.27 240.03 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 255.27 237.49 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 255.27 237.49 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 255.27 237.49 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R78" (at 255.27 234.95 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 255.27 240.03 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 255.27 237.49 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 255.27 237.49 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 255.27 237.49 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF1000T5E" (at 255.27 237.49 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C22775" (at 255.27 237.49 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "da6f2ddf-4f3e-5842-9929-ec71e4cb748b")) (pin "2" (uuid "a4eed715-41d9-5a4c-a080-b5d18937e43e"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R78") (unit 1)))))
 (label "SWD" (at 245.11 237.49 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "00f80b6c-ed20-5a31-9f5e-7245772f5f88"))
 (label "DBG_SWD" (at 265.43 237.49 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "71ddf995-9746-5424-afcf-adbad439b683"))
 (symbol (lib_id "Device:R") (at 255.27 245.11 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d099e33d-5f1b-56be-8fd0-93cb1bee1f29")
- (property "Reference" "R79" (at 255.27 242.57 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 255.27 247.65 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 255.27 245.11 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 255.27 245.11 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 255.27 245.11 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R79" (at 255.27 242.57 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 255.27 247.65 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 255.27 245.11 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 255.27 245.11 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 255.27 245.11 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF1000T5E" (at 255.27 245.11 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C22775" (at 255.27 245.11 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "03322bd6-9fb4-504c-a8de-f932100414c0")) (pin "2" (uuid "0272f574-12eb-5a2d-a0d2-62e78d1d474b"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R79") (unit 1)))))
 (label "UART_RX" (at 245.11 245.11 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d2bb0443-42d3-5351-8ee4-ed2c97db9e6d"))
 (label "DBG_UART_RX" (at 265.43 245.11 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "29a0c679-7f2f-5b8d-b6a5-c5ee732ba4bf"))
 (symbol (lib_id "Device:R") (at 255.27 252.73 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "2f98f331-1b65-551d-98da-b0ab4f759af0")
- (property "Reference" "R80" (at 255.27 250.19 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 255.27 255.27 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 255.27 252.73 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 255.27 252.73 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 255.27 252.73 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "R80" (at 255.27 250.19 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Value" "100R" (at 255.27 255.27 90) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 255.27 252.73 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 255.27 252.73 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Resistor" (at 255.27 252.73 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "0603WAF1000T5E" (at 255.27 252.73 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C22775" (at 255.27 252.73 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "2395b7c8-28cb-5e2a-8705-edf90f15ccd1")) (pin "2" (uuid "a4c8ae65-1f7c-5d9d-8694-dfc80e08ded5"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "R80") (unit 1)))))
 (label "UART_TX" (at 245.11 252.73 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d39da356-459f-5cd4-baf5-b9067acb01b8"))
@@ -24716,7 +25398,7 @@
  (pin "1" (uuid "43d04669-ea5f-5957-ab65-62d69eadfe6a"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "#PWR1001") (unit 1)))))
 (symbol (lib_id "Connector_Generic:Conn_02x04_Odd_Even") (at 342.9 180.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "7816087b-9a3f-5818-bba9-80f2198fdb15")
- (property "Reference" "J16" (at 339.09 173.228 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "SPARE GPIO" (at 339.09 188.468 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+ (property "Reference" "J16" (at 339.09 173.228 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "SPARE GPIO" (at 339.09 188.468 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "MPN" "PZ254V-12-8P" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "LCSC" "C492421" (at 342.9 180.34 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
  (pin "1" (uuid "e8664085-90c1-59e8-8fef-7d366a8f164c")) (pin "2" (uuid "7aa2a0be-e020-5492-979a-aa6deeb99bbc")) (pin "3" (uuid "beb5097c-93a7-5cb6-85d9-7727baaeba2c")) (pin "4" (uuid "53d0ddce-1429-5853-8282-ffdbe03cd3dc")) (pin "5" (uuid "7e335a96-d969-5b1a-aedb-28c9c82284c1")) (pin "6" (uuid "baa36c02-b8cc-53e2-8f65-2029226a5833")) (pin "7" (uuid "ffb5c23c-b5c9-5e4a-beb1-22b479d469a9")) (pin "8" (uuid "39ddeeb2-6903-5840-9a9c-95229ccc717c"))
  (instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (reference "J16") (unit 1)))))
 (label "GPIO7" (at 332.74 180.34 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "173caad4-d46b-5ece-816d-0df0740e8760"))

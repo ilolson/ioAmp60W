@@ -21,7 +21,7 @@ A different stackup changes the USB impedance.
 
 | Net | Routing |
 |---|---|
-| USB D+ and D-, U17 to R7 and R8 | 45.1 and 45.3 mm, top layer, no vias, 0.24 mm lines with a 0.16 mm gap, solid ground under the whole length. About 88 ohm differential **[calc]**, target 90 |
+| USB D+ and D-, U17 to R7 and R8 | 45.1 and 45.3 mm, top layer, no vias, 0.24 mm lines with a 0.16 mm gap, solid ground under the whole length. About 90 to 93 ohm differential **[calc]**, target 90 |
 | +5V to R48 and R55 (both not fitted by default, so this path is only used if they are added) | In2 strip and B.Cu copper, 0.78 mm at the narrowest, 3 vias at each resistor |
 | R48 and R55 to the amps' VBAT pins | Up to 0.5 mm, 0.25 mm in tight spots and at the pin |
 | +20V_AMP at each amp | 0.75 mm at the narrowest between C44/C57 and C46/C59, with 5 vias near the pin. The PVDD pin itself is 0.2 mm wide |
@@ -30,31 +30,35 @@ The USB impedance comes from a 2D field calculation, not a JLCPCB result or a me
 
 ## Placement
 
-- USB-C on the left: J10 (power, top) and J17 (audio, bottom), 12.6 mm apart. Speaker terminals on the right, wires entering from the right edge.
+- USB-C on the left: J10 (power, top) and J17 (audio, bottom), 12.85 mm apart, the spacing the USB-C specification recommends. Speaker terminals on the right, wires entering from the right edge.
 - Power runs left to right along the top: J10, U10, U11, U14, then the two amps.
 - The two amp channels use the same placement and pours, 17.7 mm apart. The signal tracks around them differ.
 - LEDs: 3 rows of 12 along the bottom, data running right to left.
-- The Raspberry Pi core (22 parts and their tracks) was turned 180 degrees as one block. Compared with the original board, no core track moved relative to U1. C16 moved 0.01 mm.
+- The Raspberry Pi core (22 parts and their tracks) was turned 180 degrees as one block. Compared with the original board, no core track moved relative to U1.
 - Mounting holes are 3.2 mm in from the sides. The lower pair sits above the LED rows by choice, so the LED spacing stays even.
 
 ## Datasheet layout rules used
 
 | Part | Page | Applied |
 |---|---|---|
-| TAS2780 | 88 | PVDD, VBAT and bootstrap capacitors at the pins, output sense taken after the ferrites, ground pad vias |
+| TAS2780 | 88 | PVDD, VBAT and bootstrap capacitors at the pins, output sense taken after the 0R links, ground pad vias |
 | TPSM53603 | 23 | Capacitors at the VIN and VOUT corners, AGND joined at one point (NT1) |
 | TPS25947 | 62-64 | ILM, ITIMER and dVdt parts next to U14, wide IN and OUT copper |
 | TPS25730A | 45-49 | DRAIN pads on their own copper, top and bottom, joined by 6 vias and connected to nothing else |
 
 ## Checks
 
-KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **10 errors**. All 10 are spacings inside supplied footprints, not tracks:
+KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **0 errors**. A second run with JLCPCB's published limits also gives 0 errors.
 
-| Errors | Where | Actual | Rule |
+The first pass had 10 errors, all inside supplied footprints. The pads were trimmed on the board and in `CustomLibs/ioAmp60W.pretty`:
+
+| Where | Before | Now | Rule |
 |---|---|---|---|
-| 8 | J10 and J17: locating-peg holes to the outer pads | 0.175 and 0.21 mm | 0.25 mm |
-| 1 | U10 pads 20 and 23 (+20V to VBUS) | 0.10 mm | 0.15 mm |
-| 1 | U10 pads 32 and 34 (VBUS to GND) | 0.10 mm | 0.15 mm |
+| J10 and J17: locating-peg holes to the outer pads | 0.175 and 0.21 mm | 0.25 mm or more | 0.25 mm |
+| U10 pads 20 and 23 (+20V to VBUS) | 0.10 mm | 0.20 mm | 0.15 mm |
+| U10 pads 32 and 34 (VBUS to GND) | 0.10 mm | 0.15 mm | 0.15 mm |
+
+Copper on In1, In2 and B.Cu is cut away under L1 and the VREG_LX node (rp2350.pdf figure 27). AMP_IRQ_N, GPIO28 and GPIO29 were rerouted around it.
 
 50 warnings: 34 for the missing `RPI_COMPILED` library, 14 for USB-C outlines crossing the board edge, 2 for track ends in the original Raspberry Pi core.
 
@@ -62,9 +66,10 @@ Passing DRC does not prove the board works.
 
 ## Check before ordering
 
-- Ask the board maker about the 10 spacings above. The USB4105 `PegClearance` footprint would remove the 8 at J10 and J17.
+- Check every rotation in JLCPCB's placement preview, especially ICs, diodes, LEDs and electrolytic capacitors.
 - **+20V_AMP and VBAT** are wider than in the first pass, but heating has not been calculated or measured. Check both amps at full power.
 - TDM lines are 36 to 51 mm with 5 to 7 vias, slightly longer than in the first pass. Look at BCLK on a scope.
 - Bottom-layer signals cross gaps between the In2 power areas. The ground fill beside them is the main return path.
-- 6 test points have no number printed on the board: TP16, 25, 32, 43, 46, 47. Their names are on the F.Fab layer.
+- 7 test points have no number beside them because there is no room: TP15, 16, 25, 32, 42, 43, 47. A map on the back of the board shows where they are.
+- Printed text is 0.8 mm tall with 0.15 mm lines. JLCPCB lists 1.0 mm, so small numbers may print faintly.
 - Speaker polarity is printed on the front beside each terminal (TOP -, BOT +) and on the back at each pin.

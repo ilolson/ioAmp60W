@@ -137,18 +137,18 @@ J14 (backup I2S mic): 1 +3V3, 2 GND, 3 SCK, 4 WS, 5 SD, 6 GND (L/R select). Modu
 
 ## 6. Parts chosen
 
-Each part number is in the MPN field of the symbol. Stock was not checked.
+Every fitted part has its LCSC/JLCPCB number in the `LCSC` field and its maker number in `MPN`, on the symbol and on the board footprint. Numbers were checked against JLCPCB listings on 2026-12-30. Stock changes, so check it again when ordering.
 
 | Parts | Part | Footprint | Basis |
 |---|---|---|---|
-| C29 | Nichicon UUD1V560MCL1GS, 56 uF 35 V | SMD can 6.3 x 7.7 mm | Nichicon CAT.8100M p.3. Keeps +20V inside 47 to 100 uF |
+| C29 | Panasonic EEHZK1V560P, 56 uF 35 V hybrid, 60 mohm | SMD can 6.3 x 6.1 mm, on the 6.3 x 7.7 footprint | JLCPCB listing C542445. Replaces Nichicon UUD1V560MCL1GS, which had no stock. Keeps +20V inside 47 to 100 uF |
 | C40, C41 | Panasonic EEU-FR1V471, 470 uF 35 V, 1.79 A ripple | Through-hole, 10 mm, 5 mm lead spacing | Distributor data, not a Panasonic datasheet. 16 mm tall |
 | C76 | Nichicon UUD1C101MCL1GS, 100 uF 16 V | SMD can 6.3 x 5.8 mm | Nichicon CAT.8100M p.2 |
 | D12, D13 | Diodes Incorporated B340A-13-F, 3 A 40 V, 80 A surge | SMA | DS30891 p.1, p.2, pads p.5 (https://www.diodes.com/assets/Datasheets/ds30891.pdf). Replaces the SMC SS34 to save space. An SS34 in SMA also fits |
-| FB1 to FB4, R35, R36, R43 | KOA TLRZ2BTTD, 0R metal, 50 A | 1206 | KOA TLRZ datasheet p.1, p.2. Do not swap in an ordinary 1206 0R. At FB1 to FB4 a 1206 ferrite fits later, but the 120 ohm ones found are rated 6 A and TI lists 7 A (AMP p.82) |
-| J12, J13 | Phoenix Contact 1715721, 5.08 mm screw terminal | 2 pins, 1.3 mm holes | Search summary of the Phoenix datasheet (24 A). The PDF could not be opened |
+| FB1 to FB4, R35, R36, R43 | Milliohm HoLLR1206-1W-0R-1%, 0R metal, 70 A | 1206 | Maker's datasheet p.2, p.3. Replaces KOA TLRZ2BTTD, which had no stock. Do not swap in an ordinary 1206 0R. At FB1 to FB4 a 1206 ferrite fits later, but the 120 ohm ones found are rated 6 A and TI lists 7 A (AMP p.82) |
+| J12, J13 | Phoenix Contact 1715721, 5.08 mm screw terminal | 2 pins, 1.3 mm holes | JLCPCB listing C480516 (17.5 A) |
 
-Test points are 1.0 mm pads. To keep the number of part types down, every 10k and 100k on the added sheets is 1%, and every 0603 1 uF is 25 V.
+Test points are 1.0 mm pads. To keep the number of part types down, every 10k and 100k on the added sheets is 1%, and every 0603 1 uF is a 50 V part.
 
 ## 7. Clock plan for firmware
 

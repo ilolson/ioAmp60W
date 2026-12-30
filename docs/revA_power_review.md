@@ -62,14 +62,14 @@ The datasheet is inconsistent: p.34 and p.87 allow any supply order while SDZ is
 FUSE p.32: 3334 / 825 = **4.04 A**, about 81 W, on a 3 A brick. The brick would trip first. FUSE p.60 says the supply must be rated above the current limit.
 It matters more here because recovery after an overvoltage or short skips the soft start and charges the output at the current limit (FUSE p.27, p.34).
 *Proposal:* **1.5 kohm = 2.22 A nominal**, roughly 2.0 to 2.45 A. With 0.57 A for the 5V rail, the worst case is about 3.0 A. **[calc]**
-*Updated decision:* R42 = 1.5k plus R45 = 3.01k in parallel. **[calc]**, using the -11% / +9% limits in the FUSE p.9 table plus 1% resistors:
+*Updated decision:* R42 = 1.5k only. R45 = 3.01k in parallel is a DNP option. **[calc]**, using the -11% / +9% limits in the FUSE p.9 table plus 1% resistors:
 
 | Fitted | Resistance | Typical limit | Range |
 |---|---|---|---|
-| R42 + R45 (default) | 1.0k | 3.33 A | 2.9 to 3.7 A |
-| R42 only | 1.5k | 2.2 A | 2.0 to 2.5 A |
+| R42 + R45 (R45 added) | 1.0k | 3.33 A | 2.9 to 3.7 A |
+| R42 only (default) | 1.5k | 2.2 A | 2.0 to 2.5 A |
 
-*Cost of the default:* it is above the brick's 3 A, against the FUSE p.60 advice, so the eFuse no longer protects the brick. An overload can make the brick shut down and reset the board. Firmware must limit total power. Remove R45 for first power-up.
+*Cost of adding R45:* the limit goes above the brick's 3 A, against the FUSE p.60 advice, so the eFuse no longer protects the brick. An overload can make the brick shut down and reset the board.
 
 **C. The power budget does not close at full output.** **[calc]**
 
@@ -316,7 +316,7 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 | 6 | OUT | +20V_EFUSE; 1 uF 50 V + B340A D13 (K to OUT, A to GND) | p.5, p.61, p.63 |
 | 7, 13 | DVDT | 10 nF 50 V to GND | p.5, p.8, p.30 |
 | 8 | GND | GND | p.5, p.63 |
-| 9 | ILM | R42 1.5k 1% and R45 3.01k 1%, both to GND. Optional MCU current reading through a 10k resistor at the pin, keeping stray capacitance under 50 pF | p.6, p.32, p.35 |
+| 9 | ILM | R42 1.5k 1% to GND. R45 3.01k 1% in parallel is not fitted. Optional MCU current reading through a 10k resistor at the pin, keeping stray capacitance under 50 pF | p.6, p.32, p.35 |
 | 10, 14 | ITIMER | 2.2 nF to GND | p.6, p.32 |
 
 ### +20V_AMP
