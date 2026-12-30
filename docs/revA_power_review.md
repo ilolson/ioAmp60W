@@ -274,8 +274,8 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 | Part | From | To | Note |
 |---|---|---|---|
 | R_LINK5 (0 ohm, rated for 3 A) | +5V_BUCK | +5V | Remove before injecting 5V |
-| J11 pin 1 | +5V | | External 5V input, load side of the link |
-| J11 pin 2 | GND | | |
+| J11 pin 1, **DNP** | +5V | | External 5V input for bench testing, load side of the link. Not fitted by default |
+| J11 pin 2, **DNP** | GND | | |
 | R_LINKLED (0 ohm or fuse) | +5V | +5V_LED | Separate LED feed. Total +5V capacitance 1000 uF max |
 | Two 0 ohm links, **DNP** | +5V | VBAT1S_L, VBAT1S_R | Only if you reject proposal A. On the amp sheet |
 
@@ -343,7 +343,7 @@ File: `ioAmp60W/power.kicad_sch`, sheet "Power". Parts come from `CustomLibs/ioA
 
 | Item | State |
 |---|---|
-| Drawn | D10, D11 (DNP), D12, D13, J10, U10, U11, U12, U13, U14, J11, all their passives, 22 test points |
+| Drawn | D10, D11 (DNP), D12, D13, J10, U10, U11, U12, U13, U14, J11 (DNP), all their passives, 22 test points |
 | No footprint yet, left for layout | C29, C40, C41, D12, D13. Vishay's SS34 is in the SMC package (ss34.pdf p.1), but KiCad's SS34 symbol defaults to SMA. Match the part you buy |
 | Main sheet | U2 (NCP1117) removed, replaced by U12. `VBUS` renamed `VBUS_AUDIO`; it now reaches only J1 and C1. C5 stays as the +3V3 output capacitor |
 | PCB | Not updated. It still contains U2 |
