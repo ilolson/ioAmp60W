@@ -142,6 +142,20 @@ static void test_power(void) {
     run(210);   CHECK(f.state == PWR_COOLDOWN && f.fault == FAULT_AMP_INIT);
 }
 
+static void test_weak_port(void) {
+    pd_contract_t none = {0}, w100 = {true, 20000, 5000}, w15 = {true, 5000, 3000}, tiny = {true, 5000, 100};
+    CHECK(typec_ma(0) == 500 && typec_ma(1 << 2) == 500 && typec_ma(2 << 2) == 1500 && typec_ma(3 << 2) == 3000);
+    CHECK(typec_ma(0xFFFFFFF3) == 500);                         // other bits are ignored
+    CHECK(led_budget_ma(none, 500) + BOARD_MA <= 500 && led_budget_ma(none, 500) > 0);
+    CHECK(led_budget_ma(none, 1500) == LED_MAX_MA && led_budget_ma(none, 3000) == LED_MAX_MA);
+    CHECK(led_budget_ma(w15, 500) == LED_MAX_MA && led_budget_ma(w100, 500) == LED_MAX_MA);
+    CHECK(led_budget_ma(tiny, 3000) == 0);
+    rgb_t px[36];
+    memset(px, 255, sizeof px);
+    CHECK(led_limit(px, 36, LED_MA_PER_COLOUR, led_budget_ma(none, 500)) + BOARD_MA <= 500);
+    CHECK(led_limit(px, 36, LED_MA_PER_COLOUR, 0) == 0);        // dark until the charger is known
+}
+
 static void test_leds(void) {
     rgb_t px[36];
     memset(px, 255, sizeof px);
@@ -223,7 +237,7 @@ static void test_mic(void) {
 }
 
 int main(void) {
-    test_contract(); test_budget(); test_bass(); test_current(); test_limiter(); test_power(); test_leds(); test_amp(); test_mic();
+    test_contract(); test_budget(); test_bass(); test_current(); test_limiter(); test_power(); test_weak_port(); test_leds(); test_amp(); test_mic();
     printf("%d checks, %d failed\n", checks, failed);
     return failed != 0;
 }

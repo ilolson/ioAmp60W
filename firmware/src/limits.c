@@ -14,6 +14,20 @@ pd_contract_t pd_decode(uint32_t pdo, uint32_t rdo) {
     return c;
 }
 
+uint32_t typec_ma(uint32_t pd_status) {
+    switch (pd_status >> 2 & 3) {            // CC Pullup, TPS25730A register 0x40
+        case 2:  return 1500;
+        case 3:  return 3000;
+        default: return 500;
+    }
+}
+
+uint32_t led_budget_ma(pd_contract_t c, uint32_t typec) {
+    float watts = c.valid ? (float)c.mv * (float)c.ma * 1e-6f : (float)typec * 5e-3f;
+    float ma = watts * CHARGER_USE * 200 - BOARD_MA;     // 1 W is 200 mA at 5 V
+    return ma <= 0 ? 0 : ma < LED_MAX_MA ? (uint32_t)ma : LED_MAX_MA;
+}
+
 float audio_budget_w(pd_contract_t c, float v20) {
     float input = c.valid ? (float)c.mv * (float)c.ma * 1e-6f : NO_CONTRACT_W;
     float amps  = input * CHARGER_USE - RAIL_5V_RESERVE_W;

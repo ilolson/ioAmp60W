@@ -109,6 +109,9 @@ static void update_limits(void) {
     g.pd_answers = pd_read32(0x34, &pdo) && pd_read32(0x35, &rdo);
     pd_contract_t c = g.pd_answers ? pd_decode(pdo, rdo) : (pd_contract_t){0};
     g.pd_valid = c.valid; g.pd_mv = c.mv; g.pd_ma = c.ma;
+    uint32_t status = 0;
+    g.typec_ma   = typec_ma(g.pd_answers && pd_read32(0x40, &status) ? status : 0);
+    g.led_max_ma = led_budget_ma(c, g.typec_ma);
     float k = fminf(temperature_derate(g.amp_temp[0]), temperature_derate(g.amp_temp[1]));
     budget = audio_budget_w(c, (float)g.v20_mv / 1000.0f);
     allowed_a = amp_current_allowed(c);

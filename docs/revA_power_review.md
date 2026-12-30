@@ -8,10 +8,11 @@ Approved decisions:
 |---|---|---|
 | 1 | VBAT1S is not fed from +5V. Amps use PWR_MODE2; one DNP 0 ohm link per amp stays as the alternative | 2a, A |
 | 2 | eFuse ILM: first approved as 1.5 kohm. Changed the same day to a selectable limit: 1.5k with a removable 3.01k in parallel. **Replaced on 2026-12-30 by decision 6** | 2a, B |
-| 3 | Buck EN = 100k / 23.7k divider instead of a tie to VIN | 2a, D |
+| 3 | Buck EN = 100k / 23.7k divider instead of a tie to VIN. **Replaced on 2026-12-30 by decision 7** | 2a, D |
 | 4 | External 5V header on the load side of the 0 ohm link | 2a, E |
 | 5 | 4-layer board, Raspberry Pi core area unchanged on the outer layers. Applied at layout, not in the schematic | 2f |
 | 6 | 2026-12-30: ask for up to 5 A (100 W), eFuse limit 4.9 A, amp current read by the RP2354A | 2h |
+| 7 | 2026-12-30: buck EN = 100k / 43k, so the board also runs from a 5 V port, without the amps | 2i |
 
 
 Page numbers are PDF page numbers of the files in `Datasheets/`, which is no longer kept in this repository. Short names:
@@ -87,7 +88,7 @@ Woofer impedance does not change these resistors. The amp needs at least 3.2 ohm
 **D. The "+20V" rail starts at 5 V, and the 5V buck is out of range there.**
 The PD chip closes its switch on the first contract, including the implicit 5 V one (PD p.35). PD p.44 fig 9-4 shows the output stepping 5, 9, 15, 20 V. The buck needs at least VOUT + 1 V = 6 V (BUCK p.4).
 *Proposal:* replace EN-to-VIN with **100k / 23.7k**, which turns on at about 6.4 V and off at about 5.9 V (BUCK p.15). The 9 V test mode still works.
-*Cost:* on a 5V-only charger the board stays dark instead of booting.
+*Cost:* on a 5V-only charger the board stays dark instead of booting. **Changed, see 2i.**
 
 **E. External 5V injection must be isolated from the buck.**
 The buck output may not exceed VIN + 0.3 V (BUCK p.4). Injecting 5V with no 20V breaks that and back-feeds the 20V rail.
@@ -144,7 +145,7 @@ The library has one plated 1.16 mm hole and no solder paste on the ground ring. 
 | Step | What happens | State |
 |---|---|---|
 | 1 | Brick attached, VBUS = 5 V | PD chip runs from VBUS. +20V follows at 5 V. Buck held off by EN (proposal D) |
-| 2 | 20 V contract | +20V steps to 20 V. Buck starts at about 6.4 V, with a 4 ms soft start |
+| 2 | 20 V contract | +20V steps to 20 V. The buck has been on since the 5 V stage (from about 4.1 V, 4 ms soft start), so the MCU is already running |
 | 3 | +5V, then +3V3 and +1V8 | MCU still in reset. Before this, eFuse EN and both SDZ are held low by resistors, so the amps are off |
 | 4 | MCU boots | Confirms +20V is really 20 V (ADC divider, or PD over I2C) |
 | 5 | MCU raises eFuse EN | +20V_AMP ramps in about 100 ms, up to 273 ms |
@@ -199,6 +200,17 @@ With a 3 A charger the eFuse does not protect the charger: the firmware does, by
 None of this has been measured.
 
 ---
+
+### 2i. Running from 5 V, 2026-12-30
+
+R31 is now 43k. The buck turns on at about 4.1 V and off at about 3.8 V **[calc]** (BUCK p.5, p.15).
+
+- **+5V rail:** TI promises 5 V only from 6 V in. Below about 5.4 V the output follows the input. Typical curves: 5.0 V in gives about 4.95 V at light load and 4.8 V at 1.5 A (BUCK p.17). Enough for the 3.3 V and 1.8 V regulators and the LEDs. U18 needs 4.5 V, so LEDs may glitch on a weak port or long cable.
+- **PD chip:** passes 5 V through when the source offers nothing better, because auto-disable is off (PD p.37, p.42).
+- **Amps:** stay off. They need more than 7.3 V in PWR_MODE2, and the firmware waits for 18.5 V.
+- **Weak ports:** firmware reads the port's Type-C current level and lowers the LED limit. Unknown counts as 0.5 A.
+- **Side benefit:** +3V3 is up before 20 V arrives, so GPIO26 no longer sees the 20 V step while unpowered.
+- **To measure:** +5V on a scope while the charger steps from 5 V to 20 V. It must stay below 5.3 V, the LEDs' limit.
 
 ## 3. Power section, pin by pin
 
@@ -275,7 +287,7 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 | Pin | Name | Net / parts | Source (BUCK) |
 |---|---|---|---|
 | 1, 14 | VIN | +20V; one 10 uF 50 V at each pin | p.3, p.13 |
-| 2 | EN | BUCK_EN: 100k to +20V, 23.7k to BUCK_AGND | p.3, p.15 |
+| 2 | EN | BUCK_EN: R30 100k to +20V, R31 43k to BUCK_AGND | p.3, p.15 |
 | 3, 10, 11 | NC | GND | p.3 |
 | 4 | DNC | **Isolated pad. No net, no copper, not joined to pin 5** | p.3 |
 | 5 | DNC | **Isolated pad. No net, no copper, not joined to pin 4** | p.3 |

@@ -58,7 +58,7 @@ Both match the Raspberry Pi Debug Probe: horizontal JST-SH, SM03B-SRSS-TB, strai
 
 ### +20V sense
 
-R69 150k and R70 10k divide by 16: 20 V reads 1.25 V. C70 1 uF filters it (about 9 ms). GPIO26 is not a 5 V tolerant pin, and may only see 0.5 V while +3V3 is off (RP p.1336). The ratio keeps it below that up to 8 V. During the step to 20 V the buck and C70 race each other, so a short excess is possible, limited to about 0.13 mA by R69 **[calc]**. Measure this at first power-up.
+R69 150k and R70 10k divide by 16: 20 V reads 1.25 V. C70 1 uF filters it (about 9 ms). GPIO26 is not a 5 V tolerant pin, and may only see 0.5 V while +3V3 is off (RP p.1336). The ratio keeps it below that up to 8 V. Since R31 became 43k the buck starts at the 5 V stage, so +3V3 is up before the step to 20 V. Confirm this at first power-up.
 
 ### Chip version
 
@@ -172,7 +172,7 @@ This replaces the 76.8 MHz idea in the power review, which does not divide evenl
 4. Read the charger contract and limit total power to it: the eFuse setting (4.9 A) does not protect a smaller charger or the 5 A connector. GPIO27 reads the amp current, 0.124 V per amp.
 5. Enter software shutdown before pulling SDZ low (AMP p.87).
 6. Turn off the USB pull-up when VBUS_DET is low.
-7. Limit LED brightness: +5V_LED has no current limit of its own.
+7. Limit LED brightness: +5V_LED has no current limit of its own. On a 5 V port without a PD contract, stay inside the Type-C current level (TPS25730A register 0x40, bits 3-2).
 
 ## 9. Checks
 

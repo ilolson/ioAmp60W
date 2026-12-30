@@ -27,6 +27,7 @@
 // --- LEDs (protects the board) ----------------------------------------------
 #define LED_MAX_MA              400    // all 36 LEDs together. Full white would be 1300 mA
 #define LED_MA_PER_COLOUR       12
+#define BOARD_MA                250    // everything on the 5 V rail except LED light [estimate]
 
 // --- Audio ------------------------------------------------------------------
 #define START_VOLUME_DB         (-20)

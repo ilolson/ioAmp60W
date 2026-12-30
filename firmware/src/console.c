@@ -53,11 +53,14 @@ static void status(void) {
     P("Last fault: %s, %lu in the last minute\n", pwr_fault_name(g.fault), (unsigned long)g.fault_count);
     P("20 V rail: %.2f V\n", (double)g.v20_mv / 1000);
     if (g.pd_valid) P("Charger:  %.1f V, %.2f A\n", (double)g.pd_mv / 1000, (double)g.pd_ma / 1000);
-    else P("Charger:  %s, assuming %.0f W\n", g.pd_answers ? "no USB PD contract" : "PD chip does not answer", (double)NO_CONTRACT_W);
+    else if (g.pd_answers) P("Charger:  no USB PD contract, port offers 5 V %.1f A\n", (double)g.typec_ma / 1000);
+    else P("Charger:  PD chip does not answer, assuming 5 V 0.5 A for the LEDs, %.0f W for the amps\n", (double)NO_CONTRACT_W);
+    if (g.v20_mv < V20_OFF_MV) P("          Too low for the amps. Everything else works\n");
     P("Amps draw: %.2f A, peak %.2f A since the last status (LEDs not included)\n", (double)g.amp_a, (double)g.amp_a_max);
     g.clear_peak = true;
     P("Limits:   %.1f W total, %.1f W per speaker, limiter at %.1f dB\n",
       (double)g.budget_w, (double)g.channel_w, (double)audio_limiter_db());
+    P("LEDs:     up to %lu mA\n", (unsigned long)g.led_max_ma);
     P("Volume:   %.0f dB%s, USB audio %s, %lu late blocks\n", (double)audio_volume(), audio_muted() ? " (muted)" : "",
       !usb_cable() ? "unplugged" : g.streaming ? "playing" : "idle", (unsigned long)audio_underruns());
     for (int i = 0; i < 2; i++) {

@@ -5368,7 +5368,7 @@
 		)
 		(uuid "58e01847-52d0-5d0b-a6fe-ad933aca869b")
 	)
-	(text "Pads 4 and 5 (DNC): isolated, no copper, not joined to each other (tpsm53603 p.3).\nBUCK_V5V is not the +5V rail: R34 only.\nR30/R31: on at about 6.4 V, off at about 5.9 V, so the buck waits for the PD contract.\nNT1: the single AGND to PGND joining point (tpsm53603 p.23)."
+	(text "Pads 4 and 5 (DNC): isolated, no copper, not joined to each other (tpsm53603 p.3).\nBUCK_V5V is not the +5V rail: R34 only.\nR30/R31: on at about 4.1 V, off at about 3.8 V, so the board also runs from a 5 V port (amps stay off).\nBelow about 5.4 V in, +5V sits a little under the input (tpsm53603 p.17).\nNT1: the single AGND to PGND joining point (tpsm53603 p.23)."
 		(exclude_from_sim no)
 		(at 22.86 241.3 0)
 		(effects
@@ -11387,7 +11387,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "23.7k 1%"
+		(property "Value" "43k 1%"
 			(at 88.9 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11431,7 +11431,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2372T5E"
+		(property "MPN" "0603WAF4302T5E"
 			(at 86.36 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -11442,7 +11442,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22912"
+		(property "LCSC" "C23172"
 			(at 86.36 186.69 0)
 			(hide yes)
 			(show_name no)

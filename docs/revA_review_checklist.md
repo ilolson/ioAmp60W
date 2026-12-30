@@ -106,7 +106,7 @@ Rules:
 - PD_SDA and PD_SCL pull-ups (R27, R28) into the unpowered U10. AMP_PWR_EN high with U14 unpowered.
 
 **12. Odd supplies.**
-- 5 V charger: the buck should stay off and the board dark.
+- 5 V charger: the buck should run and the board start, with the amps off (R31 43k since 30 Dec 2026).
 - 9 V test mode: which resistors change (R20, R21), and whether the buck starts.
 - Charger that offers less than 20 V: ADCIN2 does not disable the output. What stops the amps from being enabled? **[firmware]**
 - The 5 to 20 V step: V20_SENSE into GPIO26 while +3V3 is still rising.

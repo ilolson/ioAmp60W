@@ -14,13 +14,13 @@ Turns the board into a USB sound card: stereo speakers, a microphone and a seria
 
 - `install.sh` works on macOS (Apple silicon) and on Linux with apt or dnf. It has only been run on macOS. On macOS it needs [Homebrew](https://brew.sh). It puts the compiler, Pico SDK and picotool in `~/.ioamp60w-tools`.
 - `build.sh` is for 4 ohm speakers. For 8 ohm use `OHMS=8 ./build.sh`. **Never build for 8 ohm and connect 4 ohm:** the power limit would be too high.
-- `flash.sh` needs both USB cables: 20V IN for power and AUDIO for data. Hold BOOT, press RESET, then let go of BOOT. With a Debug Probe on J4, use `./install.sh --debug-probe` once and then `./flash.sh probe`.
+- `flash.sh` needs both USB cables: 20V IN for power (a 5 V port is enough) and AUDIO for data. Hold BOOT, press RESET, then let go of BOOT. With a Debug Probe on J4, use `./install.sh --debug-probe` once and then `./flash.sh probe`.
 
 ## What it does
 
 - **Sound:** 48 kHz, 16 or 24 bit. The computer follows the board's clock. Left is AMP1 (J12), right is AMP2 (J13).
 - **Microphone:** 48 kHz, 16 bit, mono.
-- **LEDs:** top row is the left level, bottom row the right. Pulsing amber means waiting for power, pulsing red means a fault.
+- **LEDs:** top row is the left level, bottom row the right. Pulsing amber means waiting for 20 V, which only the amps need, pulsing red means a fault.
 
 How it protects the board:
 
@@ -31,10 +31,14 @@ How it protects the board:
 | Amps draw more than planned | Measures the amp current through the eFuse and turns the power down within a few ms |
 | Too much heat | Limit of 16 W per speaker averaged over a few seconds, less as the amps pass 95 °C |
 | Amp or eFuse fault | Everything off, retry after 2 s. After 5 faults in a minute it stays off until you type `reset` |
-| LEDs | All together capped at 400 mA |
+| LEDs | All together capped at 400 mA. On a weak 5 V port less, about 200 mA on basic USB |
 | Firmware hangs | Watchdog restarts the chip after 0.5 s, which turns the amps off |
 
 It doesn't know your speakers' power rating. Use speakers that can take 16 W nonstop and bursts of about 30 W. Lowering `AMP_CONTINUOUS_W` lowers the 16 W, not the bursts. That and the other limits are in [settings.h](src/settings.h). The power numbers are calculated, not measured.
+
+## On a 5 V port
+
+Without a 20 V charger the board still starts. USB, console, microphone and LEDs work, the amps stay off. LEDs may glitch on a weak port or long cable.
 
 ## Console
 
@@ -53,7 +57,7 @@ Use the USB serial port, or J15 at 115200 baud.
 
 ## First power-up
 
-1. No speakers. Connect 20V IN and a Debug Probe on J15. Type `status`: the 20 V rail and charger lines should match your charger.
+1. No speakers. Connect 20V IN and a Debug Probe on J15. Start on a 5 V port and type `status`, then use the 20 V charger: the 20 V rail and charger lines should match it. If you have a scope, check that the 5 V rail stays below 5.3 V while the charger steps up to 20 V.
 2. Check the state says "running", and that both amps show about 20 V and a sensible temperature.
 3. Turn off, connect one cheap speaker, set `vol -40`, then `tone 440`. Go up slowly.
 4. In `status`, the measured ohms should be close to your speaker's. If they are far off, stop.

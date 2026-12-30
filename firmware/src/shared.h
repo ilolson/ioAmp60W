@@ -12,6 +12,8 @@ typedef struct {
     volatile uint32_t v20_mv;
     volatile bool     pd_answers, pd_valid;
     volatile uint32_t pd_mv, pd_ma;
+    volatile uint32_t typec_ma;          // offered at 5 V without a contract
+    volatile uint32_t led_max_ma;        // 0 until the charger has been checked
     volatile float    budget_w, channel_w;
     volatile float    amp_a, amp_a_max;  // eFuse current in A, and its peak since the last "status"
     volatile float    amp_temp[2], amp_pvdd[2];

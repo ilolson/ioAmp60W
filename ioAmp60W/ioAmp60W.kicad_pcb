@@ -17481,7 +17481,7 @@
 				)
 			)
 		)
-		(property "Value" "23.7k 1%"
+		(property "Value" "43k 1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17527,7 +17527,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22912"
+		(property "LCSC" "C23172"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17539,7 +17539,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2372T5E"
+		(property "MPN" "0603WAF4302T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

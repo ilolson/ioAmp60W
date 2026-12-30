@@ -59,7 +59,7 @@ void leds_task(uint32_t now) {
     float k = (float)g.led_percent / 100.0f;
     for (int r = 0; r < LED_ROWS; r++)
         for (int i = 0; i < LED_COLS; i++) px[r][i] = dim(px[r][i], k);
-    led_limit(&px[0][0], LED_ROWS * LED_COLS, LED_MA_PER_COLOUR, LED_MAX_MA);
+    led_limit(&px[0][0], LED_ROWS * LED_COLS, LED_MA_PER_COLOUR, g.led_max_ma);
 
     // The first LED on each line is the right-most one
     for (int i = LED_COLS - 1; i >= 0; i--)

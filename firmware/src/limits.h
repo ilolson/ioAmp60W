@@ -12,6 +12,13 @@ typedef struct {
 // Decode the TPS25730A Active PDO and Active RDO registers (4 bytes each, little endian).
 pd_contract_t pd_decode(uint32_t pdo, uint32_t rdo);
 
+// What a USB-C port without a PD contract offers, in mA at 5 V, from the PD Status
+// register. Anything unclear counts as basic USB, 500 mA.
+uint32_t typec_ma(uint32_t pd_status);
+
+// LED current allowed, so that a weak 5 V port is not overloaded. Never above LED_MAX_MA.
+uint32_t led_budget_ma(pd_contract_t contract, uint32_t typec);
+
 // Speaker power allowed for both channels together, in watts.
 float audio_budget_w(pd_contract_t contract, float v20);
 
