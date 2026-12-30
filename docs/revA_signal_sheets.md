@@ -53,7 +53,7 @@ Both match the Raspberry Pi Debug Probe: horizontal JST-SH, SM03B-SRSS-TB, strai
 - Print "SWD" and "UART" beside the connectors: the two plugs are identical (spec p.4).
 - The probe does not power the board.
 - J15 uses `CustomLibs/ioAmp60W.pretty/SM03B-SRSS-TB`, the same pads as J4 already has on the board.
-- J11 (5 V input, DNP), J14 (backup mic) and J16 (spare GPIO) stay 2.54 mm.
+- J11 (5 V input), J14 (backup mic) and J16 (spare GPIO) stay 2.54 mm. All three are DNP: holes on the board, header not fitted.
 
 ### +20V sense
 
