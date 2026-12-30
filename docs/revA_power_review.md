@@ -1,0 +1,320 @@
+# Rev A: steps 1 to 3 (tools, spec review, power connection table)
+
+Status: proposal for review. No KiCad file has been changed.
+
+Page numbers are PDF page numbers of the files in `Datasheets/`. Short names:
+PD = tps25730a.pdf, BUCK = tpsm53603.pdf, FUSE = tps25947.pdf, LDO33 = tlv757p.pdf, AMP = tas2780.pdf,
+TVS = tvs2200.pdf, SMBJ = DS_smbj22a.pdf, MIC = infineon-im72d128-datasheet-en.pdf, RP = RP-008374-DS-1-rp2350-product-brief.pdf.
+
+Marks used below:
+- **[calc]** worked out from datasheet numbers
+- **[judgement]** engineering choice, not a datasheet requirement
+- **[no PDF]** not verified, because the datasheet is missing
+
+---
+
+## 1. Tools and files
+
+| Item | Result |
+|---|---|
+| KiCad / kicad-cli | 10.0.6. Works at `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`, but is not on PATH |
+| Python | System 3.9.6; KiCad also bundles 3.9 |
+| Git baseline | Design files are already committed and unmodified (`b14c400`). Only two `.DS_Store` files differ |
+| Baseline ERC (on a scratch copy) | 132 messages: 3 errors, 129 warnings. The 3 errors come from the Raspberry Pi design: the two joined output pins of U2, and two power pins with no driver |
+| Baseline DRC (on a scratch copy) | 43 messages, all "library RPI_COMPILED not configured". 0 unconnected |
+| Board | 2 copper layers, 1.6 mm |
+| Library tables | Only `ioLogo` is registered. The part libraries in `CustomLibs` are not registered, and there is no `fp-lib-table` |
+
+### Missing documents
+
+| Missing | Needed for |
+|---|---|
+| **LP5912 datasheet** | Power sheet: pinout, input limit, capacitors |
+| **USB4105 datasheet/drawing** | Power sheet: pinout and footprint |
+| **Schottky part number + datasheet** (VBUS to GND, and eFuse output) | Power sheet |
+| **Full RP2350 datasheet** (only the 10-page product brief is here) | MCU sheet: pin functions, GPIO behaviour with 3.3 V off, PLL limits, unused QSPI pins on RP2354A |
+| **SN74AHCT1G125 datasheet** | LED sheet: pinout, input thresholds |
+| **TPS25730A register/host-interface manual** | Firmware only: PD p.34 shows the I2C protocol, but this PDF has no register map |
+
+---
+
+## 2. Spec review
+
+### 2a. Must be resolved before drawing
+
+**A. +5V on VBAT1S while the amp supply is off breaks an amp absolute maximum.**
+AMP p.4 limits (PVDD - VBAT1S) to -0.3 V minimum, 22 V maximum. Your design holds the eFuse off at boot, so PVDD = 0 V while VBAT1S = 5 V, which is -5 V.
+The datasheet is inconsistent: p.34 and p.87 allow any supply order while SDZ is low.
+*Proposal:* use PWR_MODE2 (AMP p.87), where the amp makes VBAT1S from PVDD. Do not feed it +5V; leave a DNP 0 ohm link per amp as the alternative. This also takes up to 1 W per amp off the 5V rail (AMP p.22).
+*Cost:* output power and IV-sense linearity are specified only for PWR_MODE0/1 (AMP p.6, p.8), so both must be measured in PWR_MODE2. Worth asking TI.
+
+**B. The 825 ohm current limit is too high.**
+FUSE p.32: 3334 / 825 = **4.04 A**, about 81 W, on a 3 A brick. The brick would trip first. FUSE p.60 says the supply must be rated above the current limit.
+It matters more here because recovery after an overvoltage or short skips the soft start and charges the output at the current limit (FUSE p.27, p.34).
+*Proposal:* **1.5 kohm = 2.22 A nominal**, roughly 2.0 to 2.45 A. With 0.57 A for the 5V rail, the worst case is about 3.0 A. **[calc]**
+
+**C. The power budget does not close at full output.** **[calc]**
+
+| Load | Power from 20 V |
+|---|---|
+| Two amps at 25 W each (AMP p.6, 4 ohm, 1% THD), about 88% efficient | 57 W |
+| 5V rail: 1.5 A LEDs, 0.4 A VBAT1S if fed externally, about 0.17 A logic, about 90% efficient | 11.5 W |
+| **Total** | **68 W, over the 60 W available** |
+
+With proposal B the amps get about 44 W in, so about 39 W of combined continuous audio. Short peaks come from the 940 uF. Firmware must enforce the limit; the eFuse is only the backstop. Your woofer impedance is needed to finalise this.
+
+**D. The "+20V" rail starts at 5 V, and the 5V buck is out of range there.**
+The PD chip closes its switch on the first contract, including the implicit 5 V one (PD p.35). PD p.44 fig 9-4 shows the output stepping 5, 9, 15, 20 V. The buck needs at least VOUT + 1 V = 6 V (BUCK p.4).
+*Proposal:* replace EN-to-VIN with **100k / 23.7k**, which turns on at about 6.4 V and off at about 5.9 V (BUCK p.15). The 9 V test mode still works.
+*Cost:* on a 5V-only charger the board stays dark instead of booting.
+
+**E. External 5V injection must be isolated from the buck.**
+The buck output may not exceed VIN + 0.3 V (BUCK p.4). Injecting 5V with no 20V breaks that and back-feeds the 20V rail.
+*Proposal:* put the 0 ohm link between the buck and the header, and remove it before injecting. Print this on the silkscreen.
+
+**F. The mic footprint is wrong.**
+The library has one plated 1.16 mm hole and no solder paste on the ground ring. MIC p.12 wants a **0.8 mm sound hole**, a copper ring from 1.16 to 2.08 mm diameter, and six paste segments. As supplied, the ring gets no paste, so neither the ground joint nor the acoustic seal is reliable. I will make a corrected footprint. Pin positions are correct.
+
+### 2b. Missing from the spec
+
+| Item | Needed | Source |
+|---|---|---|
+| PD FAULT_IN, pin 18 | 10k pull-up to LDO_3V3. Low disconnects the port | PD p.5, p.32 |
+| PD VIN_3V3, pin 38 | Tie to GND. Do not feed it from our +3V3, which is derived from VBUS | PD p.6, p.44 |
+| PD CC1, CC2 | 330 pF each to GND. **No 5.1k** on this port, the chip has its own | PD p.10, p.15, p.45 |
+| PD VBUS capacitor | 4.7 uF + 4 x 10 nF (allowed 1 to 10 uF) | PD p.10, p.45 |
+| PD LDO capacitors | 10 uF on LDO_3V3, 10 uF on LDO_1V5 (allowed 4.5 to 12 uF effective) | PD p.10 |
+| PD RESERVED, pins 26 and 36 | GND | PD p.5 |
+| eFuse ITIMER | 2.2 nF, about 1.8 ms of blanking | FUSE p.32, p.45 |
+| eFuse output | 1 uF or more, plus a Schottky to GND, at the pin | FUSE p.61, p.63 |
+| Amp SDZ, both | Pulldown, so SDZ stays low until all rails are stable | AMP p.34, p.87 |
+| +20V_AMP bleeder | 2.2k (0.18 W). The 940 uF otherwise stays charged after unplugging, and the eFuse limits OUT - IN to 21 V absolute, 20 V recommended | FUSE p.7, p.8 **[judgement]** |
+
+### 2c. Your starting values, checked
+
+| Value | Verdict |
+|---|---|
+| ADCIN1 = GND | OK. Minimum 5 V, I2C address 0x20 (PD p.31, p.35, p.36) |
+| ADCIN2 = LDO_3V3 | OK. 20 V maximum, no auto-disable (PD p.31, p.37). A weak source still powers the board, so firmware must confirm 20 V before enabling the amps |
+| ADCIN2 for 9 V | 200k to LDO_3V3, 10k to GND. Ratio 0.048, code 1 = 9 V (PD p.31, p.37) |
+| ADCIN3 43k/10k, ADCIN4 200k/10k | OK. Codes 3 and 1 = 3 A operating, 3 A maximum (PD p.31, p.38) |
+| PD5VMAX = pin 27 = GND | OK (PD p.4, p.5, p.37) |
+| DRAIN floating | OK. Join pins 15, 30 and pad 40 to each other and to nothing else (PD p.45) |
+| 47 to 100 uF on +20V | OK, but these are **effective** values after derating (PD p.10) |
+| Buck 10k/2.49k, 2 x 10 uF in, 2 x 47 uF out | OK (BUCK p.12, p.20). 28 uF effective minimum, 1000 uF maximum **including the LED bulk cap** (BUCK p.4) |
+| Buck DNC 4, 5; V5V not an output | OK (BUCK p.3) |
+| dVdt 10 nF | OK. 0.2 V/ms, 100 ms ramp, 0.2 A inrush; worst case 0.34 A or 273 ms **[calc]**. Use a 50 V part. Above 10 nF it needs a 100 ohm series resistor (FUSE p.8, p.11, p.30) |
+| OVLO 22 to 23 V | OK with a catch: after tripping, it only releases once VIN drops about 9% (FUSE p.9). Set too low, a brick at 20.5 V could stay locked out. Proposed 470k/26.1k, 0.1%: trips at 22.4 to 23.3 V, releases at 20.4 to 21.3 V **[calc]** |
+| EN from GPIO with 10k pulldown | OK. Threshold 1.2 V, pin limit 6.5 V, so never tie it to +20V (FUSE p.7, p.9) |
+| TLV75733 and LP5912 never on +20V | Correct. TLV757 absolute maximum is 6 V (LDO33 p.4) |
+| SMBJ22A as DNP | Harmless, but not a substitute. It clamps at 35.5 V (SMBJ p.3); the PD chip and eFuse are rated 28 V (PD p.8, FUSE p.7). TVS2200 clamps at 28.4 V max at 40 A (TVS p.1) |
+
+### 2d. Signals (affects later sheets)
+
+- **IV sense at 3.072 MHz has no spare room.** 64 bits per frame is 8 slots, and two amps with 16-bit V and I use all 8 (AMP p.20). The default one-bit offset pushes the last bit past the frame, where it is cut off (AMP p.20, register 0x0D). Either set the offset to 0, or run BCLK at 6.144 MHz (supported, AMP p.29). I recommend 6.144 MHz.
+- **Mic clock:** BCLK at 3.072 MHz is allowed (2.9 to 3.3 MHz) if duty is 48 to 52% and edges are 13 ns or faster (MIC p.7). At 6.144 MHz it is not. I recommend a separate synchronous 3.072 MHz GPIO, which also keeps the mic running when the amps stop.
+- **Mic supply must be +3V3**, not +1V8. Its inputs may not exceed VDD + 0.3 V (MIC p.7).
+- **Clock accuracy:** the amps tolerate about 0.5 to 1 ns RMS of BCLK jitter (AMP p.7), so the MCU clock should be an exact multiple. 153.6 MHz fits but is above the rated 150 MHz (RP p.3); 76.8 MHz also fits **[calc]**. To be settled with the full RP2350 datasheet.
+- **Amp addresses:** ADDR shorted to GND = 0x70, 470 ohm to GND = 0x72 (AMP p.17). Those are 8-bit values, so 0x38 and 0x39 in 7-bit form.
+- **I2C:** put the PD chip on the second I2C controller, so an unpowered PD chip cannot disturb the amps while injecting 5V. **[judgement]**
+
+### 2e. Power-up order and pin states before 3.3 V
+
+| Step | What happens | State |
+|---|---|---|
+| 1 | Brick attached, VBUS = 5 V | PD chip runs from VBUS. +20V follows at 5 V. Buck held off by EN (proposal D) |
+| 2 | 20 V contract | +20V steps to 20 V. Buck starts at about 6.4 V, with a 4 ms soft start |
+| 3 | +5V, then +3V3 and +1V8 | MCU still in reset. Before this, eFuse EN and both SDZ are held low by resistors, so the amps are off |
+| 4 | MCU boots | Confirms +20V is really 20 V (ADC divider, or PD over I2C) |
+| 5 | MCU raises eFuse EN | +20V_AMP ramps in about 100 ms, up to 273 ms |
+| 6 | eFuse AUXOFF goes high | Ramp finished (FUSE p.38). MCU raises SDZ, waits 1 ms, configures the amps (AMP p.87) |
+| Unplug | +5V falls while +20V_AMP is still charged | MCU mutes and drops SDZ first. Bleeder empties the bulk caps |
+
+Also at risk with 3.3 V off: the audio-USB VBUS divider can push current into an unpowered GPIO when a PC is connected. High-value resistors limit it; the allowed limit needs the full RP2350 datasheet.
+
+### 2f. Ratings and heat
+
+| Part | Load | Result |
+|---|---|---|
+| PD switch | 3 A (7 A rated, PD p.9) | 0.26 W at 29 mohm. Fine |
+| Buck | about 2.1 A (3 A rated, BUCK p.4) | About 1.2 W, about 25 C rise on 4 layers (BUCK p.24) |
+| eFuse | 2.45 A (5.5 A rated, FUSE p.8) | 0.27 W normally, far more while limiting current |
+| TLV75733 | about 150 mA estimated | 0.26 W, about 26 C rise at 100 C/W (LDO33 p.5). Keep below about 440 mA at 50 C ambient |
+
+**Layers:** the thermal figures above assume 4-layer boards, and this board has 2. I recommend 4 layers, keeping the Raspberry Pi core area identical on the outer layers.
+
+### 2g. Symbols and footprints
+
+| Part | Pin numbers | Land pattern | Action |
+|---|---|---|---|
+| TPS25730ADREFR | Match PD p.4, p.5 | Matches PD p.62 | Pads 20-22, 23-25, 32-33 and 34-35 are merged in both, correctly. Add the solder-mask-defined openings TI shows |
+| TPSM53603RDAR | Match BUCK p.3 | Matches BUCK p.33 | PGND is pads 15, 16 and 17: connect all |
+| TPS259470ARPWR | Match FUSE p.5 | Matches FUSE p.73 | Pads 11-14 are the legs of pins 1, 4, 7 and 10: connect each to its partner. On this variant pin 3 = AUXOFF, pin 4 = FLT |
+| TLV75733PDRVR | Match LDO33 p.3 | Matches LDO33 p.36 | None |
+| TVS2200DRVR | Match TVS p.3 | Matches TVS p.19 | TVS p.3 is drawn as a *bottom view*. The library is correctly not mirrored |
+| TAS2780RYAR | Match AMP p.3 | Matches AMP p.96 | AMP p.3 is also a *bottom view*; library is correct. Pads 31-34 are the legs of pins 1, 9, 16 and 24. Pad 29 is 0.075 mm long, harmless |
+| IM72D128V01 | Match MIC p.11 | **Wrong hole and paste** | Fix, see F |
+| USBLC6-2SC6 | Match datasheet p.1 | Same pad size and pitch as p.13; rows 0.2 mm further apart | None |
+| SMBJ22A | Pad 1 = cathode (library symbol) | Slightly larger than SMBJ p.7 (6.6 mm overall against 5.84 mm) | None, usable |
+| USB4105-GF-A | **[no PDF]** | Same pad geometry as KiCad's own USB4105 footprint | Verify against the drawing |
+| LP5912-1.8 | **[no PDF]** | KiCad stock | Verify |
+
+**ERC warning:** nearly all custom symbols mark every pin "passive", so ERC cannot catch a power pin that is undriven or shorted to another supply. I propose making project copies with correct pin types.
+
+---
+
+## 3. Power section, pin by pin
+
+Reference designators are provisional. "GND" is the main ground plane.
+`VBUS_PWR` is the power port. The old `VBUS` net (audio USB) will be renamed `VBUS_AUDIO` and removed from the old regulator U2.
+
+### J10: power USB-C, USB4105-GF-A **[no PDF: pin names from the symbol]**
+
+| Pin | Name | Net |
+|---|---|---|
+| A4_B9, B4_A9 | VBUS | VBUS_PWR |
+| A1_B12, B1_A12 | GND | GND |
+| A5 | CC1 | PD_CC1 |
+| B5 | CC2 | PD_CC2 |
+| A6, A7, B6, B7 | D+/D- | No connect |
+| A8, B8 | SBU | No connect |
+| SH1 to SH4 | Shell | GND **[judgement]** |
+
+### VBUS_PWR protection
+
+| Part | Pin | Net | Source |
+|---|---|---|---|
+| D10 TVS2200DRVR | 1, 2, 3, 7 (pad) | GND | TVS p.3 |
+| | 4, 5, 6 | VBUS_PWR | TVS p.3 |
+| D11 SMBJ22A, **DNP** | 1 (K) | VBUS_PWR | library symbol |
+| | 2 (A) | GND | library symbol |
+| D12 Schottky (part to be chosen) | K | VBUS_PWR | PD p.40 |
+| | A | GND | PD p.40 |
+
+### U10: TPS25730ADREFR
+
+| Pin | Name | Net / parts | Source (PD) |
+|---|---|---|---|
+| 1 | LDO_3V3 | PD_LDO_3V3; 10 uF to GND. PD chip loads only, 5 mA max | p.6, p.9, p.10 |
+| 2 | ADCIN1 | GND | p.31, p.36 |
+| 3 | ADCIN2 | 0 ohm to PD_LDO_3V3; lower pad DNP. For 9 V: 200k upper, 10k lower | p.31, p.37 |
+| 4 | LDO_1V5 | 10 uF to GND, nothing else | p.6, p.10 |
+| 5 | ADCIN3 | 43k to PD_LDO_3V3, 10k to GND | p.31, p.38 |
+| 6 | CAP_MIS | Test point, 10k to PD_LDO_3V3 | p.5 |
+| 7 | ADCIN4 | 200k to PD_LDO_3V3, 10k to GND | p.31, p.38 |
+| 8 | I2Ct_SDA | PD_SDA, to MCU. 3.3k to +3V3 | p.5, p.45 |
+| 9 | I2Ct_SCL | PD_SCL, to MCU. 3.3k to +3V3 | p.5, p.45 |
+| 10 | DBG_ACC | No connect (open-drain output) | p.5 |
+| 11, 12, 14, 16, 17, 31 | GND | GND | p.5 |
+| 13 | PLUG_FLIP | No connect (open-drain output) | p.5 |
+| 15, 30, 40 (pad) | DRAIN | PD_DRAIN: joined together, connected to **nothing else** | p.4, p.6, p.45 |
+| 18 | FAULT_IN | 10k to PD_LDO_3V3, test point | p.5 |
+| 19 | SINK_EN | No connect (open-drain output) | p.5 |
+| 20 (= 20, 21, 22) | PPHV | +20V | p.6 |
+| 23 (= 23, 24, 25) | VBUS_IN | VBUS_PWR | p.6 |
+| 26, 36 | RESERVED | GND | p.5 |
+| 27 | PD5VMAX | GND | p.5, p.37 |
+| 28 | CC1 | PD_CC1; 330 pF to GND | p.5, p.45 |
+| 29 | CC2 | PD_CC2; 330 pF to GND | p.5, p.45 |
+| 32 (= 32, 33) | VBUS | VBUS_PWR; 4.7 uF 50 V + 4 x 10 nF 50 V to GND | p.6, p.10, p.45 |
+| 34 (= 34, 35) | GND | GND | p.5 |
+| 37 | PLUG_EVENT | No connect (open-drain output) | p.6 |
+| 38 | VIN_3V3 | GND | p.6 |
+| 39 (pad) | GND | GND, with thermal vias | p.4, p.62 |
+
+### +20V capacitance budget **[calc]**
+
+| Part | Nominal | Low estimate | High estimate |
+|---|---|---|---|
+| Bulk polymer or electrolytic, 35 V | 56 uF | 44.8 | 67.2 |
+| Buck input, 2 x 10 uF 50 V X7R | 20 uF | 9 (assumed DC-bias loss) | 22 |
+| eFuse input, 1 uF + 100 nF, 50 V | 1.1 uF | 0.5 | 1.2 |
+| **Total (allowed 47 to 100)** | **77 uF** | **54** | **90** |
+
+The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (BUCK p.13). Recheck the low estimate once real capacitor part numbers are chosen.
+
+### U11: TPSM53603RDAR
+
+| Pin | Name | Net / parts | Source (BUCK) |
+|---|---|---|---|
+| 1, 14 | VIN | +20V; one 10 uF 50 V at each pin | p.3, p.13 |
+| 2 | EN | BUCK_EN: 100k to +20V, 23.7k to BUCK_AGND | p.3, p.15 |
+| 3, 10, 11 | NC | GND | p.3 |
+| 4 | DNC | **Isolated pad. No net, no copper, not joined to pin 5** | p.3 |
+| 5 | DNC | **Isolated pad. No net, no copper, not joined to pin 4** | p.3 |
+| 6 | PGOOD | 100k to BUCK_V5V, test point. Not to +3V3: PGOOD may not exceed VIN + 0.3 V | p.3, p.4, p.20 |
+| 7, 8 | VOUT | +5V_BUCK; 2 x 47 uF 10 V to GND | p.3, p.20 |
+| 9 | FB | 10k to +5V_BUCK, 2.49k to BUCK_AGND | p.3, p.12 |
+| 12 | AGND | BUCK_AGND, joined to GND at one point (net tie) | p.3, p.23 |
+| 13 | V5V | BUCK_V5V: PGOOD pull-up only. **Not the +5V rail** | p.3 |
+| 15, 16, 17 | PGND | GND, with thermal vias | p.3, p.33 |
+
+### +5V distribution
+
+| Part | From | To | Note |
+|---|---|---|---|
+| R_LINK5 (0 ohm, rated for 3 A) | +5V_BUCK | +5V | Remove before injecting 5V |
+| J11 pin 1 | +5V | | External 5V input, load side of the link |
+| J11 pin 2 | GND | | |
+| R_LINKLED (0 ohm or fuse) | +5V | +5V_LED | Separate LED feed. Total +5V capacitance 1000 uF max |
+| Two 0 ohm links, **DNP** | +5V | VBAT1S_L, VBAT1S_R | Only if you reject proposal A. On the amp sheet |
+
+### U12: TLV75733PDRVR
+
+| Pin | Name | Net / parts | Source (LDO33) |
+|---|---|---|---|
+| 1 | OUT | +3V3; existing Raspberry Pi 10 uF (allowed 1 to 200 uF) | p.3, p.4 |
+| 2, 5 | NC | GND (no internal connection; helps heat) | p.3 |
+| 3 | GND | GND | p.3 |
+| 4 | EN | +5V | p.3, p.4 |
+| 6 | IN | +5V; 10 uF to GND | p.3, p.4 |
+| 7 (pad) | GND | GND, with thermal vias | p.3 |
+
+### U13: LP5912-1.8DRVR **[no PDF: every row from KiCad's symbol, not final]**
+
+| Pin | Name | Net / parts |
+|---|---|---|
+| 1 | OUT | +1V8; capacitor value to be confirmed |
+| 2 | NC | No connect |
+| 3 | PG | Test point; pull-up to be confirmed |
+| 4 | EN | +5V, if its rating allows |
+| 5 | GND | GND |
+| 6 | IN | +5V; capacitor value to be confirmed |
+| 7 (pad) | EP | GND |
+
+### U14: TPS259470ARPWR
+
+| Pin | Name | Net / parts | Source (FUSE) |
+|---|---|---|---|
+| 1, 11 | EN/UVLO | AMP_PWR_EN, from MCU; 10k to GND | p.5, p.42 |
+| 2 | OVLO | 470k 0.1% to +20V, 26.1k 0.1% to GND | p.5, p.26 |
+| 3 | AUXOFF | AMP_PWR_OK, to MCU; 10k to +3V3 | p.5, p.38 |
+| 4, 12 | FLT | AMP_PWR_FLT_N, to MCU; 10k to +3V3 | p.5, p.38 |
+| 5 | IN | +20V; 1 uF 50 V + 100 nF 50 V at the pin | p.5, p.61, p.62 |
+| 6 | OUT | +20V_EFUSE; 1 uF 50 V + Schottky D13 (K to OUT, A to GND) | p.5, p.61, p.63 |
+| 7, 13 | DVDT | 10 nF 50 V to GND | p.5, p.8, p.30 |
+| 8 | GND | GND | p.5, p.63 |
+| 9 | ILM | 1.5k 1% to GND. Optional MCU current reading through a 10k resistor at the pin, keeping stray capacitance under 50 pF | p.6, p.32, p.35 |
+| 10, 14 | ITIMER | 2.2 nF to GND | p.6, p.32 |
+
+### +20V_AMP
+
+| Part | From | To | Note |
+|---|---|---|---|
+| R_LINKAMP (0 ohm, rated for 3 A) | +20V_EFUSE | +20V_AMP | Debug and current measurement |
+| 2 x 470 uF 35 V | +20V_AMP | GND | Behind the eFuse, so outside the 100 uF limit |
+| 2.2k, 1206 | +20V_AMP | GND | Bleeder |
+| 22 uF + 100 nF per amp, 30 V or higher | PVDD | GND | At each amp, on the amp sheet (AMP p.81, p.82) |
+
+### Sensing and test points
+
+| Item | Connection |
+|---|---|
+| +20V sense | Divider from +20V to an MCU ADC pin. Values wait for the full RP2350 datasheet |
+| Test points | VBUS_PWR, +20V, +5V_BUCK, +5V, +3V3, +1V8, +20V_EFUSE, +20V_AMP, PD_LDO_3V3, PGOOD, CAP_MIS, FAULT_IN, AMP_PWR_EN, AMP_PWR_OK, AMP_PWR_FLT_N, PD_SDA, PD_SCL, and at least 4 GND |
+
+---
+
+## What this review does not prove
+
+No circuit has been simulated or built. The inrush, thermal and power-budget numbers are hand calculations. Values that need bench checks: current limit and ITIMER with music, behaviour in PWR_MODE2, capacitor derating, and the 5 V to 20 V transition with your actual brick.
