@@ -30644,7 +30644,7 @@
 		(path "/27e99f4d-0672-54e7-9b4a-36624cce4d6b/29132434-0666-599c-a284-1fa474381125")
 		(sheetname "/Mic/")
 		(sheetfile "mic.kicad_sch")
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 -1.38)
@@ -32691,7 +32691,7 @@
 		(path "/7816087b-9a3f-5818-bba9-80f2198fdb15")
 		(sheetname "/")
 		(sheetfile "ioAmp60W.kicad_sch")
-		(attr through_hole)
+		(attr through_hole exclude_from_pos_files exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 3.92 -1.38)

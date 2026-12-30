@@ -1783,7 +1783,7 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board no)
+		(on_board yes)
 		(in_pos_files no)
 		(dnp yes)
 		(uuid "29132434-0666-599c-a284-1fa474381125")
