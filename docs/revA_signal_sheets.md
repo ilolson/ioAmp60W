@@ -10,7 +10,7 @@ Pin numbers: RP p.1333 to 1336. Functions: RP p.18, p.19.
 
 | GPIO | Pin | Net | Goes to |
 |---|---|---|---|
-| 0, 1 | 2, 3 | UART_TX, UART_RX | J15 debug header (UART0) |
+| 0, 1 | 2, 3 | UART_TX, UART_RX | J15 through R80, R79 (UART0) |
 | 2 | 4 | BCLK_MCU, then R65 33R, TDM_BCLK | Both amps |
 | 3 | 5 | FSYNC_MCU, then R66 33R, TDM_FSYNC | Both amps |
 | 4 | 7 | AMP1_SDZ | Amp 1 shutdown, active low |
@@ -37,9 +37,25 @@ Pin numbers: RP p.1333 to 1336. Functions: RP p.18, p.19.
 | C2 | Kept. Place at U1 pin 54: that pin now also feeds the flash (RP p.1329) |
 | QSPI pins 55 to 59 | Marked unconnected. Keep them without tracks (RP p.1329) |
 | BOOTSEL | Unchanged: QSPI_SS, R6 1k, SW1, GND |
-| J2, J3 (36-pin headers) | Removed: they would hang stubs on every audio clock. J15 and J16 replace them |
+| J2, J3 (36-pin headers) | Removed: they would hang stubs on every audio clock. J15 (serial) and J16 (spare GPIO) replace them |
 | J1, C1 | Removed with the micro-USB port. J17 and C74 replace them |
-| Core regulator, L1, crystal, decoupling | Same connections and values as before: 128 pins compared, none changed |
+| Core regulator, L1, crystal, decoupling | Same connections and values as before: 128 pins compared. Only the two SWD lines at J4 changed, through R77 and R78 |
+
+### Debug connectors
+
+Both match the Raspberry Pi Debug Probe: horizontal JST-SH, SM03B-SRSS-TB, straight-through 3-pin cable. Source: Raspberry Pi 3-pin Debug Connector Specification, RP-003139-SP (https://datasheets.raspberrypi.com/debug/debug-connector-specification.pdf), p.1 to p.4.
+
+| Pin | J4 (SWD, probe port D) | J15 (UART, probe port U) |
+|---|---|---|
+| 1 | SWCLK, R77, TP49 | UART_RX, into this board, R79, TP51 |
+| 2 | GND | GND |
+| 3 | SWD, R78, TP50 | UART_TX, out of this board, R80, TP52 |
+
+- R77 to R80 are 100R, placed close to U1 (spec p.2). The test points are on the connector side, with TP53 as ground.
+- Print "SWD" and "UART" beside the connectors: the two plugs are identical (spec p.4).
+- The probe does not power the board.
+- J15 uses `CustomLibs/ioAmp60W.pretty/SM03B-SRSS-TB`, the same pads as J4 already has on the board.
+- J11 (5 V input), J14 (backup mic) and J16 (spare GPIO) stay 2.54 mm.
 
 ### +20V sense
 
@@ -127,10 +143,10 @@ This replaces the 76.8 MHz idea in the power review, which does not divide evenl
 
 | Check | Result |
 |---|---|
-| ERC, KiCad 10.0.6 | No messages on Power, Amps, Mic or Audio USB. Main sheet: 2 errors, 100 warnings |
+| ERC, KiCad 10.0.6 | No messages on Power, Amps, Mic or Audio USB. Main sheet: 2 errors, 101 warnings |
 | The 2 errors | U1 pin 46 and +1V1 "not driven". Both were in the Raspberry Pi design |
-| The 100 warnings | 98 unregistered Raspberry Pi libraries, 2 off-grid wire ends |
-| Netlist against a separately typed table | 303 pins on the new sheets and U1, 216 on the power sheet: no mismatches |
+| The 101 warnings | 99 unregistered Raspberry Pi libraries, 2 off-grid wire ends |
+| Netlist against a separately typed table | 323 pins on the new sheets, U1 and the debug connectors, 216 on the power sheet: no mismatches |
 | Symbols against footprints | Pin numbers match pads for all 10 project parts that have a project symbol |
 
 **ERC and the netlist check prove the drawing matches the plan. They do not prove the circuit works.** Nothing has been simulated or built.
