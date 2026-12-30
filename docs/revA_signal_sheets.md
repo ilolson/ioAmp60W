@@ -108,7 +108,8 @@ J14 (backup I2S mic): 1 +3V3, 2 GND, 3 SCK, 4 WS, 5 SD, 6 GND (L/R select). Modu
 | Part | Connection | Source |
 |---|---|---|
 | J17 A5, B5 | 5.1k 1% to GND each | Your spec |
-| J17 D+, D- | U17 pins 1 and 3, out on 6 and 4, then R7 and R8 (27R) at U1 | ESD p.1, RP p.17 |
+| J17 D+ | U17 pin 3, out on 4, then R7 (27R) at U1 | ESD p.1, RP p.17 |
+| J17 D- | U17 pin 1, out on 6, then R8 (27R) at U1. U17's two channels are identical, so they were swapped to route D+ and D- without crossing | ESD p.1, RP p.17 |
 | VBUS_AUDIO | C74 1 uF, divider, TP45 only. Not joined to any board rail | Your spec |
 | R75 100k, R76 150k | 5.5 V gives 3.30 V, below the 3.63 V limit with the board off. 4.4 V gives 2.6 V, above the 2.0 V high level | RP p.1336, p.1337 |
 | U17 pin 5 | 100 nF to GND. 0R link R74 to VBUS_AUDIO **not fitted** | See below |
