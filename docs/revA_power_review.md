@@ -7,7 +7,7 @@ Approved decisions:
 | # | Decision | Section |
 |---|---|---|
 | 1 | VBAT1S is not fed from +5V. Amps use PWR_MODE2; one DNP 0 ohm link per amp stays as the alternative | 2a, A |
-| 2 | eFuse ILM = 1.5 kohm (about 2.2 A) instead of 825 ohm | 2a, B |
+| 2 | eFuse ILM: first approved as 1.5 kohm. Changed the same day to a selectable limit so the full brick current is available: 1.5k with a removable 3.01k in parallel | 2a, B |
 | 3 | Buck EN = 100k / 23.7k divider instead of a tie to VIN | 2a, D |
 | 4 | External 5V header on the load side of the 0 ohm link | 2a, E |
 | 5 | 4-layer board, Raspberry Pi core area unchanged on the outer layers. Applied at layout, not in the schematic | 2f |
@@ -42,7 +42,7 @@ Marks used below:
 |---|---|
 | **LP5912 datasheet** | Power sheet: pinout, input limit, capacitors |
 | **USB4105 datasheet/drawing** | Power sheet: pinout and footprint |
-| **Schottky part number + datasheet** (VBUS to GND, and eFuse output) | Power sheet |
+| ~~Schottky~~ | Resolved: SS34, Vishay datasheet added as `Datasheets/ss34.pdf` |
 | **Full RP2350 datasheet** (only the 10-page product brief is here) | MCU sheet: pin functions, GPIO behaviour with 3.3 V off, PLL limits, unused QSPI pins on RP2354A |
 | **SN74AHCT1G125 datasheet** | LED sheet: pinout, input thresholds |
 | **TPS25730A register/host-interface manual** | Firmware only: PD p.34 shows the I2C protocol, but this PDF has no register map |
@@ -63,6 +63,14 @@ The datasheet is inconsistent: p.34 and p.87 allow any supply order while SDZ is
 FUSE p.32: 3334 / 825 = **4.04 A**, about 81 W, on a 3 A brick. The brick would trip first. FUSE p.60 says the supply must be rated above the current limit.
 It matters more here because recovery after an overvoltage or short skips the soft start and charges the output at the current limit (FUSE p.27, p.34).
 *Proposal:* **1.5 kohm = 2.22 A nominal**, roughly 2.0 to 2.45 A. With 0.57 A for the 5V rail, the worst case is about 3.0 A. **[calc]**
+*Updated decision:* R42 = 1.5k plus R45 = 3.01k in parallel. **[calc]**, using the -11% / +9% limits in the FUSE p.9 table plus 1% resistors:
+
+| Fitted | Resistance | Typical limit | Range |
+|---|---|---|---|
+| R42 + R45 (default) | 1.0k | 3.33 A | 2.9 to 3.7 A |
+| R42 only | 1.5k | 2.2 A | 2.0 to 2.5 A |
+
+*Cost of the default:* it is above the brick's 3 A, against the FUSE p.60 advice, so the eFuse no longer protects the brick. An overload can make the brick shut down and reset the board. Firmware must limit total power. Remove R45 for first power-up.
 
 **C. The power budget does not close at full output.** **[calc]**
 
@@ -72,7 +80,9 @@ It matters more here because recovery after an overvoltage or short skips the so
 | 5V rail: 1.5 A LEDs, 0.4 A VBAT1S if fed externally, about 0.17 A logic, about 90% efficient | 11.5 W |
 | **Total** | **68 W, over the 60 W available** |
 
-With proposal B the amps get about 44 W in, so about 39 W of combined continuous audio. Short peaks come from the 940 uF. Firmware must enforce the limit; the eFuse is only the backstop. Your woofer impedance is needed to finalise this.
+With 1.5k the amps get about 44 W in, so about 39 W of combined continuous audio. With 1.0k the 60 W brick is the limit: about 44 W of audio with the LEDs at full 1.5 A, about 52 W with them off. Short peaks come from the 940 uF. Firmware must enforce the limit.
+
+Woofer impedance does not change these resistors. The amp needs at least 3.2 ohm and 5 uH per speaker (AMP p.5), so 4 ohm and 8 ohm woofers both fit if their impedance never drops below 3.2 ohm.
 
 **D. The "+20V" rail starts at 5 V, and the 5V buck is out of range there.**
 The PD chip closes its switch on the first contract, including the implicit 5 V one (PD p.35). PD p.44 fig 9-4 shows the output stepping 5, 9, 15, 20 V. The buck needs at least VOUT + 1 V = 6 V (BUCK p.4).
@@ -199,7 +209,7 @@ Reference designators are provisional. "GND" is the main ground plane.
 | | 4, 5, 6 | VBUS_PWR | TVS p.3 |
 | D11 SMBJ22A, **DNP** | 1 (K) | VBUS_PWR | library symbol |
 | | 2 (A) | GND | library symbol |
-| D12 Schottky (part to be chosen) | K | VBUS_PWR | PD p.40 |
+| D12 SS34 (40 V, 3 A, ss34.pdf p.1) | K | VBUS_PWR | PD p.40 |
 | | A | GND | PD p.40 |
 
 ### U10: TPS25730ADREFR
@@ -302,10 +312,10 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 | 3 | AUXOFF | AMP_PWR_OK, to MCU; 10k to +3V3 | p.5, p.38 |
 | 4, 12 | FLT | AMP_PWR_FLT_N, to MCU; 10k to +3V3 | p.5, p.38 |
 | 5 | IN | +20V; 1 uF 50 V + 100 nF 50 V at the pin | p.5, p.61, p.62 |
-| 6 | OUT | +20V_EFUSE; 1 uF 50 V + Schottky D13 (K to OUT, A to GND) | p.5, p.61, p.63 |
+| 6 | OUT | +20V_EFUSE; 1 uF 50 V + SS34 D13 (K to OUT, A to GND) | p.5, p.61, p.63 |
 | 7, 13 | DVDT | 10 nF 50 V to GND | p.5, p.8, p.30 |
 | 8 | GND | GND | p.5, p.63 |
-| 9 | ILM | 1.5k 1% to GND. Optional MCU current reading through a 10k resistor at the pin, keeping stray capacitance under 50 pF | p.6, p.32, p.35 |
+| 9 | ILM | R42 1.5k 1% and R45 3.01k 1%, both to GND. Optional MCU current reading through a 10k resistor at the pin, keeping stray capacitance under 50 pF | p.6, p.32, p.35 |
 | 10, 14 | ITIMER | 2.2 nF to GND | p.6, p.32 |
 
 ### +20V_AMP
@@ -332,9 +342,9 @@ File: `ioAmp60W/power.kicad_sch`, sheet "Power". Parts come from `CustomLibs/ioA
 
 | Item | State |
 |---|---|
-| Drawn | D10, D11 (DNP), U10, U11, U12, U14, J11, all their passives, 20 test points |
-| **Not drawn** | J10, U13, D12, D13: datasheets missing. Marked in red on the sheet |
-| No footprint yet | C29, C40, C41: parts not chosen |
+| Drawn | D10, D11 (DNP), D12, D13, U10, U11, U12, U14, J11, all their passives, 20 test points |
+| **Not drawn** | J10, U13: datasheets missing. Marked in red on the sheet |
+| No footprint yet, left for layout | C29, C40, C41, D12, D13. Vishay's SS34 is in the SMC package (ss34.pdf p.1), but KiCad's SS34 symbol defaults to SMA. Match the part you buy |
 | Main sheet | U2 (NCP1117) removed, replaced by U12. `VBUS` renamed `VBUS_AUDIO`; it now reaches only J1 and C1. C5 stays as the +3V3 output capacitor |
 | PCB | Not updated. It still contains U2 |
 
@@ -346,10 +356,10 @@ ERC, KiCad 10.0.6: 129 messages, 3 errors.
 | U1 pin 46 and +1V1 (#PWR16) not driven | Already in the Raspberry Pi design |
 
 The 126 warnings are all on the main sheet: 124 unregistered Raspberry Pi libraries, 2 off-grid wire ends.
-Netlist compared with the tables in section 3: 183 pins checked, 0 mismatches.
+Netlist compared with the tables in section 3: 189 pins checked, 0 mismatches.
 
 Choices to confirm:
-- The 0 ohm links are 2512 size so a 3 A part fits. Small passives are 0603.
+- The 0 ohm links are 2512 size so a 3 A part fits (R43 now needs 4 A). Small passives are 0603.
 - VOUT pin 8 of U11 is typed passive, because two joined power outputs would raise a false ERC warning.
 - The optional MCU current reading at U14 pin 9 is not included.
 
