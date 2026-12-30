@@ -27911,6 +27911,12 @@
 		(property "Sheetfile" "power.kicad_sch" (at 114.3 56.4646 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left top)))
 		(instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (page "2"))))
 	)
+	(sheet (at 114.3 63.5) (size 38.1 15.24) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "b59f1da4-824b-5e3b-946d-139a607631ee")
+		(property "Sheetname" "Amps" (at 114.3 62.7884 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "amps.kicad_sch" (at 114.3 79.3246 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances (project "ioAmp60W" (path "/94683f5c-9cd9-448e-be96-9792537b5cb8" (page "3"))))
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
