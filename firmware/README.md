@@ -14,7 +14,7 @@ Turns the board into a USB sound card: stereo speakers, a microphone, volume but
 
 - `install.sh` works on macOS (Apple silicon) and on Linux with apt or dnf. It has only been run on macOS. On macOS it needs [Homebrew](https://brew.sh). It puts the compiler, Pico SDK and picotool in `~/.ioamp60w-tools`.
 - `build.sh` is for 4 ohm speakers. For 8 ohm use `OHMS=8 ./build.sh`. **Never build for 8 ohm and connect 4 ohm:** the power limit would be too high.
-- `flash.sh` needs both USB cables: 20V IN for power (a 5 V port is enough) and AUDIO for data. Hold BOOT, press RESET, then let go of BOOT. With a Debug Probe on J4, use `./install.sh --debug-probe` once and then `./flash.sh probe`.
+- `flash.sh` needs both USB cables: POWER (20V IN) for power (a 5 V port is enough) and AUDIO for data. Hold BOOT, press RESET, then let go of BOOT. With a Debug Probe on J4, use `./install.sh --debug-probe` once and then `./flash.sh probe`.
 
 ## What it does
 
@@ -62,7 +62,7 @@ Use the USB serial port, or J15 at 115200 baud.
 
 ## First power-up
 
-1. No speakers. Connect 20V IN and a Debug Probe on J15. Start on a 5 V port and type `status`, then use the 20 V charger: the 20 V rail and charger lines should match it. If you have a scope, check that the 5 V rail stays below 5.3 V while the charger steps up to 20 V.
+1. No speakers. Connect POWER (20V IN) and a Debug Probe on J15. Start on a 5 V port and type `status`, then use the 20 V charger: the 20 V rail and charger lines should match it. If you have a scope, check that the 5 V rail stays below 5.3 V while the charger steps up to 20 V.
 2. Check the state says "running", and that both amps show about 20 V and a sensible temperature.
 3. Turn off, connect one cheap speaker, set `vol -40`, then `tone 440`. Go up slowly.
 4. In `status`, the measured ohms should be close to your speaker's. If they are far off, stop.

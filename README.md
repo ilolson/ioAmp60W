@@ -30,7 +30,7 @@ The board is 93.3 x 44.4 mm with 4 layers. All parts are on the top. The LED str
 
 | Label | Use | Pins |
 |---|---|---|
-| 20V IN (J10) | Power. USB-C PD charger with 20 V, 3 A or more. For full power: 100 W charger and a 5 A cable. On a plain 5 V port everything but the amps runs | |
+| POWER, 20V IN (J10) | Power. USB-C PD charger with 20 V, 3 A or more. For full power: 100 W charger and a 5 A cable. On a plain 5 V port everything but the amps runs | |
 | AUDIO (J17) | USB to the computer. Does not power the board | |
 | AMP1, AMP2 (J12, J13) | Speakers, 4 or 8 ohm (never below 3.2 ohm) | Top -, bottom + |
 | SWD (J4) | Raspberry Pi Debug Probe, port D | SWCLK, GND, SWD |
