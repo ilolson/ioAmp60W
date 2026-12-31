@@ -49,7 +49,7 @@ The USB impedance comes from a 2D field calculation, not a JLCPCB result or a me
 
 ## Checks
 
-KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **0 errors**. A second run with JLCPCB's published limits, read on 30 Dec 2026, finds one spot 0.004 mm too tight: see the log in [revA_verification_checklist.md](revA_verification_checklist.md).
+KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **0 errors**. A second run with JLCPCB's published limits, read on 30 Dec 2026, also gives 0 errors.
 
 The first pass had 10 errors, all inside supplied footprints. The pads were trimmed on the board and in `CustomLibs/ioAmp60W.pretty`:
 
@@ -73,6 +73,6 @@ Passing DRC does not prove the board works.
 - Bottom-layer signals cross gaps between the In2 power areas. The ground fill beside them is the main return path.
 - U12 has no label since 30 Dec 2026: TH1 took its place. U12 is the small chip below U11, to the right of U13.
 - Every test point has its number on the front since 30 Dec 2026, so the map on the back is gone. Where there is no room beside a pad, a thin line joins it to its number: TP16, 25, 32, 34, 36 and 42 among others.
-- Printed text is 0.8 mm tall with 0.15 mm lines. JLCPCB lists 1.0 mm, so small numbers may print faintly.
+- Printed text has 0.15 mm lines and is 1.0 mm tall, JLCPCB's minimum, where there is room. 32 labels are still 0.8 to 0.9 mm and may print faintly.
 - Ground runs unbroken around the whole edge on In1, and around the back except at the screw holes. On the front it is still cut at R44 and at R51/C56, whose pads sit too close to the top edge.
 - Speaker polarity is printed on the front beside each terminal (TOP -, BOT +) and on the back at each pin.

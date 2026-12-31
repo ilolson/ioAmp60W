@@ -14,7 +14,7 @@ Work through it in order. Parts 1 and 2 come before ordering, part 3 when the bo
 
 | | |
 |---|---|
-| Commit checked | 55548e6 (parts 1 and 2, files only) |
+| Commit checked | 39e541a (parts 1 and 2, files only) |
 | Order number and date | |
 | Board number | |
 | Checked by | Parts 1 and 2, files only: Claude, 30 Dec 2026 |
@@ -31,7 +31,7 @@ Work on a copy: opening the project in KiCad can change its files. Compare with 
 |---|---|---|---|
 | 1.1 | DRC after refilling zones, with schematic comparison | 0 errors, 0 unconnected, 0 differences, 62 warnings | PASS. 0, 0, 0, 62. Refilling the zones changes no copper |
 | 1.2 | ERC | 2 errors (U1 pin 46 and +1V1 "not driven", from Raspberry Pi's design), 113 warnings | PASS. 2 errors (the two expected), 113 warnings |
-| 1.3 | DRC again with JLCPCB's limits, **read from their website that day** | 0 errors. The last run used limits from memory | **FAIL**, by 0.004 mm at one via. See log |
+| 1.3 | DRC again with JLCPCB's limits, **read from their website that day** | 0 errors. The last run used limits from memory | PASS. 0 errors. First run was 0.004 mm short at one via, fixed, see log |
 | 1.4 | Every chip's pins against its datasheet, power and ground first | No mismatch. TAS2780 and TVS2200 are drawn from below | PASS. U1, U10 to U18, MK1, D10, J10 and J17. Both bottom views checked against the pads |
 | 1.5 | Every pin on +20V, +20V_EFUSE, +20V_AMP and VBUS_PWR | Rated for the highest voltage it can see | PASS. Lowest limits: 28 V (U10, U14), 26 V (U15, U16, behind the 22.8 V cut-off of U14) |
 | 1.6 | R20 to R25 on U10 | 20 V, 5 A request (R22 10k, R23 10k, R24 43k, R25 10k) | PASS. Codes 0, 7, 5, 3: 20 V, 5 A, 5 A |
@@ -52,7 +52,7 @@ Work on a copy: opening the project in KiCad can change its files. Compare with 
 | 2.3 | Board options | 4 layers, 1.6 mm, stackup JLC04161H-7628, 93.3 x 44.4 mm | Size in the files is 93.3 x 44.4 mm. Options still to choose on the page |
 | 2.4 | BOM after upload | 63 lines, 228 parts, nothing swapped or unselected | Files: 63 lines, 228 parts, BOM and CPL agree. Upload still to do |
 | 2.5 | Stock | Enough for all boards. Lowest on 30 Dec 2026: TAS2780 45 (2 per board), C29 97 | 30 Dec 2026: TAS2780 45, so 22 boards at most. C29 97, TVS2200 278, TLV75733 330 |
-| 2.6 | RP2354A stepping, ask JLCPCB | A3 or later | |
+| 2.6 | RP2354A stepping, ask JLCPCB | A3 or later | Expected A4: the RP2354 was launched together with A4, and [A3 was never sold to customers](https://www.raspberrypi.com/news/rp2350-a4-rp2354-and-a-new-hacking-challenge/). Still ask, and look for the A4 suffix on the chip in 3.1 |
 | 2.7 | **STOP.** Preview, pin 1 of every chip: U1, U10 to U18, D10 | As in the "Pin 1" columns of [revA_rotations.md](revA_rotations.md) | |
 | 2.8 | **STOP.** Preview, polarity: C29, C40, C41, C76, D12, D13, D14 to D49, L1 | As in the same table | |
 | 2.9 | Preview, J12 and J13 | Wires enter from the right edge | |
@@ -209,10 +209,11 @@ Solder the strip only after part 7 passes. Check 5V, DATA and GND against the st
 
 | # | Measured | What was wrong | Fix | Checked again |
 |---|---|---|---|---|
-| 1.3 | 0.296 mm on the inner layers, from the J17 shell slot SH2 (GND) to the VBUS_AUDIO via at (108.15, 108.025) | JLCPCB lists 0.30 mm from a pad hole to inner copper | Open: accept, or move the via and export again | |
-| 1.3 | Printed numbers 0.8 mm tall, 106 texts | JLCPCB lists 1.0 mm. They may print faintly | Accepted before, see [revA_layout.md](revA_layout.md) | |
-| 1.7 | R42 680 ohm | TI's UL 2367 listing of U14 needs 750 ohm or more. Works without it, matters only if you sell it | None for rev A | |
-| 1.12 | C40 and C41: 10 mm +/-0.5, 16 mm +/-1.5, placed 10.5 mm apart | Two cans at the largest size would touch. Height up to 17.5 mm | None for rev A. Look at the gap in 3.1 | |
+| 1.3 | 0.296 mm on the inner layers, from the J17 shell slot SH2 (GND) to the VBUS_AUDIO via at (108.15, 108.025) | JLCPCB lists 0.30 mm from a pad hole to inner copper | Via moved 0.1 mm to (108.25, 108.025), order files exported again | DRC with JLCPCB's limits: 0 errors |
+| 1.3 | Printed text 0.8 to 0.9 mm tall, 106 texts | JLCPCB lists 1.0 mm. They may print faintly | 74 enlarged to 1.0 mm. 32 have no room and stay small | Every label still beside its own pad in the render |
+| 1.3 | Label "50" was partly under J4 and read as "5" | TP50 is the pad that 20 V would destroy the RP2354A through | Moved to the left of TP50, turned 90 degrees | Readable in the render |
+| 1.7 | R42 680 ohm | TI's UL 2367 listing of U14 needs 750 ohm or more. Works without it, matters only if you sell it | Kept: 750 ohm would lower the limit to about 4.4 A and cost loudness. Change it if you sell it | |
+| 1.12 | C40 and C41: 10 mm +/-0.5, 16 mm +/-1.5, placed 10.5 mm apart | Two cans at the largest size would touch. Height up to 17.5 mm | Kept: C41 can move only 0.05 mm before LED tracks need rerouting, and the cans have insulating sleeves. Look at the gap in 3.1 | |
 | 1.12 | L1 pads 0.7 x 1.7 mm, 0.7 mm apart | Abracon suggests 1.0 x 1.6 mm, 1.0 mm apart. Ours are Raspberry Pi's own pads and cover the contacts | None. Look at L1 in 3.1 | |
 
 ## Sign-off
