@@ -49,7 +49,7 @@ The USB impedance comes from a 2D field calculation, not a JLCPCB result or a me
 
 ## Checks
 
-KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **0 errors**. A second run with JLCPCB's published limits also gives 0 errors.
+KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **0 errors**. A second run with JLCPCB's published limits, read on 30 Dec 2026, finds one spot 0.004 mm too tight: see the log in [revA_verification_checklist.md](revA_verification_checklist.md).
 
 The first pass had 10 errors, all inside supplied footprints. The pads were trimmed on the board and in `CustomLibs/ioAmp60W.pretty`:
 

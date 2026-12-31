@@ -121,7 +121,7 @@ Order RP2354A stepping **A3 or later**. On A2, a floating input can leak about 1
 | 4 | SELECT | GND: data driven on the falling edge | MIC p.10 |
 | 5 | GND | GND | MIC p.11 |
 
-The footprint was redrawn from MIC p.12: 0.8 mm unplated hole, ground ring 1.16 to 2.08 mm, six paste segments. The gap from hole edge to copper is 0.18 mm, so check it against the board maker's limit.
+The footprint was redrawn from MIC p.12: 0.8 mm unplated hole, ground ring 1.16 to 2.08 mm, six paste segments. On the board the ring starts at 1.20 mm, so the gap from hole edge to copper is 0.20 mm, exactly JLCPCB's limit.
 
 J14 (backup I2S mic): 1 +3V3, 2 GND, 3 SCK, 4 WS, 5 SD, 6 GND (L/R select). Module pin orders differ.
 

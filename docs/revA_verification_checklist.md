@@ -14,10 +14,10 @@ Work through it in order. Parts 1 and 2 come before ordering, part 3 when the bo
 
 | | |
 |---|---|
-| Commit checked | |
+| Commit checked | 55548e6 (parts 1 and 2, files only) |
 | Order number and date | |
 | Board number | |
-| Checked by | |
+| Checked by | Parts 1 and 2, files only: Claude, 30 Dec 2026 |
 
 **You need:** multimeter, oscilloscope, USB-C power meter, Raspberry Pi Debug Probe, a plain 5 V USB-A port with an A-to-C cable, 20 V chargers (45, 60 and 100 W), a 3 A and a 5 A USB-C cable, two cheap 4 ohm speakers, two 4 ohm power resistors (50 W or more, on a heatsink), a thermometer or thermal camera, a soldering iron.
 
@@ -29,29 +29,29 @@ Work on a copy: opening the project in KiCad can change its files. Compare with 
 
 | # | Check | Expected | Result |
 |---|---|---|---|
-| 1.1 | DRC after refilling zones, with schematic comparison | 0 errors, 0 unconnected, 0 differences, 62 warnings | |
-| 1.2 | ERC | 2 errors (U1 pin 46 and +1V1 "not driven", from Raspberry Pi's design), 113 warnings | |
-| 1.3 | DRC again with JLCPCB's limits, **read from their website that day** | 0 errors. The last run used limits from memory | |
-| 1.4 | Every chip's pins against its datasheet, power and ground first | No mismatch. TAS2780 and TVS2200 are drawn from below | |
-| 1.5 | Every pin on +20V, +20V_EFUSE, +20V_AMP and VBUS_PWR | Rated for the highest voltage it can see | |
-| 1.6 | R20 to R25 on U10 | 20 V, 5 A request (R22 10k, R23 10k, R24 43k, R25 10k) | |
-| 1.7 | R42 on U14 | 680 ohm: 4.3 to 5.4 A **[calc]** | |
-| 1.8 | R32 and R33 on U11 | 5.02 V **[calc]** | |
-| 1.9 | Polarity of C29, C40, C41, C76, D10, D12, D13 and all LEDs | Matches the real part's marking | |
-| 1.10 | Not fitted: C55, C56, C68, C69, D11, J11, J14, R21, R48, R55, R74. J18 is bare pads | Missing from BOM and CPL | |
-| 1.11 | SW1 to SW4 pin pairs against Würth's drawing | Pads 1 and 2 joined, 3 and 4 joined. **Not checked yet** | |
-| 1.12 | J12, J13, C40, C41, L1 and X1 against the makers' drawings | Pads, holes and height fit. **Not checked yet** | |
-| 1.13 | Firmware: `./tests/run.sh`, then a clean build for your speakers | 0 failed, 0 warnings | |
+| 1.1 | DRC after refilling zones, with schematic comparison | 0 errors, 0 unconnected, 0 differences, 62 warnings | PASS. 0, 0, 0, 62. Refilling the zones changes no copper |
+| 1.2 | ERC | 2 errors (U1 pin 46 and +1V1 "not driven", from Raspberry Pi's design), 113 warnings | PASS. 2 errors (the two expected), 113 warnings |
+| 1.3 | DRC again with JLCPCB's limits, **read from their website that day** | 0 errors. The last run used limits from memory | **FAIL**, by 0.004 mm at one via. See log |
+| 1.4 | Every chip's pins against its datasheet, power and ground first | No mismatch. TAS2780 and TVS2200 are drawn from below | PASS. U1, U10 to U18, MK1, D10, J10 and J17. Both bottom views checked against the pads |
+| 1.5 | Every pin on +20V, +20V_EFUSE, +20V_AMP and VBUS_PWR | Rated for the highest voltage it can see | PASS. Lowest limits: 28 V (U10, U14), 26 V (U15, U16, behind the 22.8 V cut-off of U14) |
+| 1.6 | R20 to R25 on U10 | 20 V, 5 A request (R22 10k, R23 10k, R24 43k, R25 10k) | PASS. Codes 0, 7, 5, 3: 20 V, 5 A, 5 A |
+| 1.7 | R42 on U14 | 680 ohm: 4.3 to 5.4 A **[calc]** | PASS. 4.90 A typical, about 4.3 to 5.4 A. Below the 750 ohm of TI's UL listing, see log |
+| 1.8 | R32 and R33 on U11 | 5.02 V **[calc]** | PASS. 5.016 V typical |
+| 1.9 | Polarity of C29, C40, C41, C76, D10, D12, D13 and all LEDs | Matches the real part's marking | PASS in the design files. The placed parts are checked in 2.8 and 3.2 |
+| 1.10 | Not fitted: C55, C56, C68, C69, D11, J11, J14, R21, R48, R55, R74. J18 is bare pads | Missing from BOM and CPL | PASS. None of them in either file |
+| 1.11 | SW1 to SW4 pin pairs against Würth's drawing | Pads 1 and 2 joined, 3 and 4 joined. | PASS. Würth joins 1 with 2 and 3 with 4, same numbering and pads as ours |
+| 1.12 | J12, J13, C40, C41, L1 and X1 against the makers' drawings | Pads, holes and height fit. | PASS, with notes on C40, C41 and L1 in the log |
+| 1.13 | Firmware: `./tests/run.sh`, then a clean build for your speakers | 0 failed, 0 warnings | PASS. 269 checks, 0 failed. 4 and 8 ohm builds: 0 warnings |
 
 ## 2. Order page
 
 | # | Check | Expected | Result |
 |---|---|---|---|
 | 2.1 | Uploaded files come from `production_files/` of the commit above | Same files, nothing newer in KiCad | |
-| 2.2 | Fresh Gerber export against the zip | Same, apart from dates | |
-| 2.3 | Board options | 4 layers, 1.6 mm, stackup JLC04161H-7628, 93.3 x 44.4 mm | |
-| 2.4 | BOM after upload | 63 lines, 228 parts, nothing swapped or unselected | |
-| 2.5 | Stock | Enough for all boards. Lowest on 30 Dec 2026: TAS2780 45 (2 per board), C29 97 | |
+| 2.2 | Fresh Gerber export against the zip | Same, apart from dates | PASS. All 11 layers and both drill files identical |
+| 2.3 | Board options | 4 layers, 1.6 mm, stackup JLC04161H-7628, 93.3 x 44.4 mm | Size in the files is 93.3 x 44.4 mm. Options still to choose on the page |
+| 2.4 | BOM after upload | 63 lines, 228 parts, nothing swapped or unselected | Files: 63 lines, 228 parts, BOM and CPL agree. Upload still to do |
+| 2.5 | Stock | Enough for all boards. Lowest on 30 Dec 2026: TAS2780 45 (2 per board), C29 97 | 30 Dec 2026: TAS2780 45, so 22 boards at most. C29 97, TVS2200 278, TLV75733 330 |
 | 2.6 | RP2354A stepping, ask JLCPCB | A3 or later | |
 | 2.7 | **STOP.** Preview, pin 1 of every chip: U1, U10 to U18, D10 | As in the "Pin 1" columns of [revA_rotations.md](revA_rotations.md) | |
 | 2.8 | **STOP.** Preview, polarity: C29, C40, C41, C76, D12, D13, D14 to D49, L1 | As in the same table | |
@@ -198,7 +198,7 @@ Solder the strip only after part 7 passes. Check 5V, DATA and GND against the st
 | # | Check | Expected | Result |
 |---|---|---|---|
 | 9.1 | Everything in the enclosure, 7.8 repeated | Still no shutdown | |
-| 9.2 | Enclosure | Hole for the mic at the back, room for the 16 mm capacitors, air for the amps | |
+| 9.2 | Enclosure | Hole for the mic at the back, room for the capacitors (16 mm, up to 17.5 mm), air for the amps | |
 | 9.3 | FM radio beside the board and speaker wires | Write down any interference: there is no output filter | |
 | 9.4 | 8 hours of music | No fault, no restart in the console | |
 | 9.5 | Only if you sell it | Own USB ID instead of CAFE:4A60, and radio emission and safety tests by a lab | |
@@ -209,7 +209,11 @@ Solder the strip only after part 7 passes. Check 5V, DATA and GND against the st
 
 | # | Measured | What was wrong | Fix | Checked again |
 |---|---|---|---|---|
-| | | | | |
+| 1.3 | 0.296 mm on the inner layers, from the J17 shell slot SH2 (GND) to the VBUS_AUDIO via at (108.15, 108.025) | JLCPCB lists 0.30 mm from a pad hole to inner copper | Open: accept, or move the via and export again | |
+| 1.3 | Printed numbers 0.8 mm tall, 106 texts | JLCPCB lists 1.0 mm. They may print faintly | Accepted before, see [revA_layout.md](revA_layout.md) | |
+| 1.7 | R42 680 ohm | TI's UL 2367 listing of U14 needs 750 ohm or more. Works without it, matters only if you sell it | None for rev A | |
+| 1.12 | C40 and C41: 10 mm +/-0.5, 16 mm +/-1.5, placed 10.5 mm apart | Two cans at the largest size would touch. Height up to 17.5 mm | None for rev A. Look at the gap in 3.1 | |
+| 1.12 | L1 pads 0.7 x 1.7 mm, 0.7 mm apart | Abracon suggests 1.0 x 1.6 mm, 1.0 mm apart. Ours are Raspberry Pi's own pads and cover the contacts | None. Look at L1 in 3.1 | |
 
 ## Sign-off
 
