@@ -67,6 +67,7 @@ Design notes:
 - [revA_signal_sheets.md](docs/revA_signal_sheets.md): amps, microcontroller pins, microphone, USB and LEDs
 - [revA_layout.md](docs/revA_layout.md): board layout, layers and checks
 - [revA_rotations.md](docs/revA_rotations.md): part rotations and positions for JLCPCB
+- [revA_verification_checklist.md](docs/revA_verification_checklist.md): checks before ordering, on arrival and on the bench
 
 ## Ordering from JLCPCB
 
