@@ -37,6 +37,7 @@ The board is 93.3 x 44.4 mm with 4 layers. All parts are on the top. The LED str
 | UART (J15) | Raspberry Pi Debug Probe, port U | RX (into the board), GND, TX |
 | I2S MIC (J14)* | Backup microphone | 3V3, GND, SCK, WS, SD, GND |
 | LED STRIP (J18, on the back) | Solder pads for a 5 V WS2812B strip, for example a 3-pin JST SM pigtail. **No fuse.** 1.5 A at most, kept by the firmware | 5V, DATA, GND, as printed |
+| GND (J19, J20, both sides) | Bare pads beside the speaker terminals for soldering a ground strap | GND, as printed |
 | 5V IN (J11)* | Bench testing only | 5V, GND |
 
 \* Holes only, no header fitted. Pin 1 has the square pad.

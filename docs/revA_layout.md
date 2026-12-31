@@ -34,6 +34,7 @@ The USB impedance comes from a 2D field calculation, not a JLCPCB result or a me
 - USB-C on the left: J10 (power, top) and J17 (audio, bottom), 12.85 mm apart, the spacing the USB-C specification recommends. Speaker terminals on the right, wires entering from the right edge.
 - Power runs left to right along the top: J10, U10, U11, U14, then the two amps.
 - The two amp channels use the same placement and pours, 17.7 mm apart. The signal tracks around them differ.
+- Ground strap pads J19 (above AMP1) and J20 (below AMP2): 3.0 x 2.1 mm on the front, 4.5 x 2.1 mm on the back, joined by plated holes. They sit solid in the ground copper, without thermal gaps, for a low impedance at radio frequencies, so they need a strong iron. No solder paste, not in the BOM or CPL.
 - LEDs: 3 rows of 12 along the bottom, data running right to left.
 - The Raspberry Pi core (22 parts and their tracks) was turned 180 degrees as one block. Compared with the original board, no core track moved relative to U1.
 - Mounting holes are 3.2 mm in from the sides. The lower pair sits above the LED rows by choice, so the LED spacing stays even.

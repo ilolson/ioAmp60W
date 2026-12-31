@@ -38,7 +38,7 @@ Work on a copy: opening the project in KiCad can change its files. Compare with 
 | 1.7 | R42 on U14 | 680 ohm: 4.3 to 5.4 A **[calc]** | PASS. 4.90 A typical, about 4.3 to 5.4 A. Below the 750 ohm of TI's UL listing, see log |
 | 1.8 | R32 and R33 on U11 | 5.02 V **[calc]** | PASS. 5.016 V typical |
 | 1.9 | Polarity of C29, C40, C41, C76, D10, D12, D13 and all LEDs | Matches the real part's marking | PASS in the design files. The placed parts are checked in 2.8 and 3.2 |
-| 1.10 | Not fitted: C55, C56, C68, C69, D11, J11, J14, R21, R48, R55, R74. J18 is bare pads | Missing from BOM and CPL | PASS. None of them in either file |
+| 1.10 | Not fitted: C55, C56, C68, C69, D11, J11, J14, R21, R48, R55, R74. J18, J19 and J20 are bare pads | Missing from BOM and CPL | PASS. None of them in either file |
 | 1.11 | SW1 to SW4 pin pairs against Würth's drawing | Pads 1 and 2 joined, 3 and 4 joined. | PASS. Würth joins 1 with 2 and 3 with 4, same numbering and pads as ours |
 | 1.12 | J12, J13, C40, C41, L1 and X1 against the makers' drawings | Pads, holes and height fit. | PASS, with notes on C40, C41 and L1 in the log |
 | 1.13 | Firmware: `./tests/run.sh`, then a clean build for your speakers | 0 failed, 0 warnings | PASS. 269 checks, 0 failed. 4 and 8 ohm builds: 0 warnings |
@@ -72,6 +72,7 @@ Work on a copy: opening the project in KiCad can change its files. Compare with 
 | 3.7 | TP7 to ground, settled | 2.2k or a little less (R44) | |
 | 3.8 | Resistance TP1 to TP2, TP2 to TP7, TP3 to TP5, TP5 to TP21 | No short. TP3 to TP4 and TP4 to TP59 do read 0 ohm, through R35 and R36 | |
 | 3.9 | J18: 5V pad to TP3, GND pad to TP17 | 0 ohm each, and matching the printed labels | |
+| 3.9a | J19 and J20 (GND strap pads), both sides, to TP17 | 0 ohm each | |
 | 3.10 | J12 and J13: "+" and "-" to ground, and to each other | No short | |
 
 ## 4. First power
