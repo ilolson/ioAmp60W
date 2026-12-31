@@ -59,7 +59,7 @@ void usb_keys_task(void) {
     static uint32_t done[4];
     static bool down;
     static const uint16_t code[4] = { 0, HID_USAGE_CONSUMER_VOLUME_DECREMENT, HID_USAGE_CONSUMER_VOLUME_INCREMENT, HID_USAGE_CONSUMER_MUTE };
-    bool computer = tud_mounted();
+    bool computer = cable && tud_mounted();            // TinyUSB takes an unplugged cable for sleep
     if (!computer) down = false;
     else if (tud_suspended()) {                        // asleep: forget the presses
         for (int k = KEY_VOL_DOWN; k <= KEY_MUTE; k++) done[k] = g.keys[k];

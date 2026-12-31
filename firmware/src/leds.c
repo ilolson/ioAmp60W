@@ -26,7 +26,7 @@ void leds_init(void) {
         sm_config_set_sideset_pins(&c, pin);
         sm_config_set_out_shift(&c, false, true, 24);
         sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_TX);
-        sm_config_set_clkdiv_int_frac8(&c, 15, 0);
+        sm_config_set_clkdiv_int_frac8(&c, 16, 0);
         pio_gpio_init(p, pin);
         pio_sm_set_consecutive_pindirs(p, sm[r], pin, 1, true);
         pio_sm_init(p, sm[r], off, &c);
@@ -51,7 +51,7 @@ static uint32_t wire(rgb_t c) { return (uint32_t)c.g << 24 | (uint32_t)c.r << 16
 static void strip_task(float pulse) {
     static rgb_t px[STRIP_LEDS_MAX];
     static uint32_t out[STRIP_LEDS_MAX];
-    static uint32_t shown;
+    static uint32_t shown = STRIP_LEDS_MAX;      // LEDs keep their colour through a restart: clear them all once
     uint32_t n = g.strip_leds;
     if (n > STRIP_LEDS_MAX) n = STRIP_LEDS_MAX;
     if (dma_channel_is_busy(dma)) return;

@@ -1,6 +1,6 @@
 # Rev A: amps, MCU, microphones, audio USB and LEDs
 
-Page numbers are PDF pages. AMP = tas2780.pdf, RP = rp2350.pdf, MIC = infineon-im72d128-datasheet-en.pdf, ESD = DS_usblc6-2.pdf, LDO18 = lp5912.pdf, USBC = usb4105.pdf, SHIFT = TI SN74AHCT125 datasheet SCLS264R (https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf), LED = Worldsemi WS2812B-2020 V1.3 (https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf). **[calc]** marks a hand calculation, **[judgement]** a choice no datasheet settles.
+Page numbers are PDF pages. AMP = tas2780.pdf, RP = rp2350.pdf, MIC = infineon-im72d128-datasheet-en.pdf, ESD = DS_usblc6-2.pdf, LDO18 = lp5912.pdf, USBC = usb4105.pdf, SHIFT = TI SN74AHCT125 datasheet SCLS264R (https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf), LED = Worldsemi WS2812B-2020 V1.3 (https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf), LED6 = the V6 version that is ordered, C52917434 (https://datasheet.lcsc.com/datasheet/pdf/8c7f104c99e52e4adb687ae84e594e95.pdf). **[calc]** marks a hand calculation, **[judgement]** a choice no datasheet settles.
 
 ## 1. RP2354A pin map
 
@@ -155,7 +155,7 @@ J14 (backup I2S mic): 1 +3V3, 2 GND, 3 SCK, 4 WS, 5 SD, 6 GND (L/R select). Modu
 - **Strip pads J18:** 2.5 x 3 mm on the back, 3.5 mm apart, for a JST SM pigtail. See section 2j of revA_power_review.md for the current. If R35 is removed the pads have no 5 V but DATA still runs, so type `strip 0` or leave the strip unplugged.
 - **Capacitors:** one 100 nF per three LEDs, at the middle LED (C77 at D15, C78 at D18, and so on). Worldsemi says none are needed (LED p.5); they are there to contain switching noise near the mic and amps. One 100 uF bulk capacitor, C76, where +5V_LED reaches the LEDs **[judgement]**.
 - **+5V capacitance:** about 215 uF nominal in total, limit 1000 uF (tpsm53603.pdf p.4) **[calc]**. The strip counts too: do not add the 1000 uF capacitor that many strip guides suggest. 470 uF is the most.
-- **Data timing:** 0 = high for 220 to 380 ns, 1 = high for 580 ns to 1 us, low for 580 ns to 1 us, reset over 280 us, green first (LED p.4).
+- **Data timing:** 0 = high for 220 to 380 ns, 1 = high for 580 ns to 1 us, low for 580 ns to 1 us, reset over 280 us, whole bit at least 1.25 us (LED6 p.5), green first (LED p.4). The firmware sends 1.30 us bits.
 - **U18 footprint:** supplied pads kept. The centre paste is split into four 0.92 mm squares as in TI's drawing (RGY0014B, 4223385, p.3).
 - **Assembly:** the LEDs are moisture level 5a. Solder within 24 hours of opening the bag, or bake first (LED p.7, p.8).
 

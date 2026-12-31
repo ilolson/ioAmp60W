@@ -15,9 +15,10 @@
 #define CHARGER_USE             0.90f  // use at most this share of what the charger offers
 #define RAIL_5V_RESERVE_W       4.5f   // board LEDs, MCU and losses. The LED strip is added to this
 #define BUCK_EFFICIENCY         0.88f  // of the 5 V converter [estimate]
+#define ISNS_LOST_W             10.0f  // speaker power left if the amp current reading is clearly wrong
 #define NO_CONTRACT_W           20.0f  // assumed input power if the charger contract is unknown
 
-#define V20_ON_MV               18500  // amps may start above this
+#define V20_ON_MV               18000  // amps may start above this. A 20 V charger may give 19 V, which can read as 18.4
 #define V20_OFF_MV              17000  // amps stop below this
 #define V20_MAX_MV              21800
 

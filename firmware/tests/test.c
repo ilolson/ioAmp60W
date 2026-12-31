@@ -83,6 +83,9 @@ static void test_current(void) {
     for (int i = 0; i < 1000; i++) t = current_trim(t, 2.0f, 2.7f);
     CHECK(t == 1);                                              // inside the limit: untouched
     t = current_trim(1, 3.0f, 2.7f);            CHECK(fabsf(t - 0.9f) < 0.001f);
+    CHECK(current_plausible(0, 20, 0) && current_plausible(0, 20, 4));     // too quiet to tell
+    CHECK(current_plausible(1.75f, 20, 30) && current_plausible(1.2f, 20, 30));
+    CHECK(!current_plausible(0, 20, 30) && !current_plausible(0.1f, 20, 10));
     for (int i = 0; i < 100; i++) t = current_trim(t, 5, 2.7f);
     CHECK(fabsf(t - 0.1f) < 0.001f);                            // never fully silent, never zero
     for (int i = 0; i < 5000; i++) t = current_trim(t, 1, 2.7f);

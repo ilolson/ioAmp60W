@@ -1,5 +1,6 @@
-; WS2812B-2020. 12 cycles per bit at sys/15 (102 ns per cycle):
-; 0 = 305 ns high, 916 ns low. 1 = 610 ns high, 610 ns low.
+; WS2812B-2020-V6. 12 cycles per bit at sys/16 (109 ns per cycle):
+; 0 = 326 ns high, 977 ns low. 1 = 651 ns high, 651 ns low.
+; Limits: 0 high 220 to 380 ns, all others 580 to 1000 ns, whole bit at least 1250 ns.
 .program leds
 .side_set 1
 .wrap_target

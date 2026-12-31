@@ -47,7 +47,7 @@ Marks used below:
 | ~~Schottky~~ | Resolved: SS34 first (`Datasheets/ss34.pdf`), later B340A in SMA to save space |
 | ~~Full RP2350 datasheet~~ | Resolved: `Datasheets/rp2350.pdf`, from Raspberry Pi |
 | **SN74AHCT1G125 datasheet** | LED sheet: pinout, input thresholds |
-| **TPS25730A register/host-interface manual** | Firmware only: PD p.34 shows the I2C protocol, but this PDF has no register map |
+| ~~TPS25730A register/host-interface manual~~ | Resolved: TI SPMU380 (https://www.ti.com/lit/pdf/spmu380). Registers 0x34, 0x35 and 0x40 are on p.15 to 20 |
 
 ---
 
@@ -189,7 +189,7 @@ Also at risk with 3.3 V off: the audio-USB VBUS divider can push current into an
 | Item | Now | Source |
 |---|---|---|
 | Charger request | R22 10k, R23 10k, R24 43k, R25 10k: codes 5 and 3 = 5 A operating, 5 A maximum. Lowest accepted power is 25 W, so a 3 A charger still gives 20 V 3 A | PD p.31, p.38 |
-| eFuse limit | R42 680 ohm: 3334 / 680 = **4.9 A**, range about 4.3 to 5.4 A. J10 is rated 5 A, so do not go lower than 680 ohm | FUSE p.9, p.32 |
+| eFuse limit | R42 680 ohm: 3334 / 680 = **4.9 A**, range about 4.3 to 5.4 A. J10 is rated 5 A for all its VBUS pins together, so do not go lower than 680 ohm. The eFuse does not see the buck (up to about 0.65 A), so on its own it does not keep J10 under 5 A. The firmware does: about 4.5 A in all on average, with short bass peaks above that **[calc]** | FUSE p.9, p.32 |
 | R45 | Removed. In parallel it would lift the limit over 5 A. Its place is now R87 | |
 | Current reading | V = I x 680 ohm x 182 uA/A = 0.124 V per amp, about +/-10 %. R87 10k and C89 100 nF filter it (1 ms). GPIO27 (ADC1) | FUSE p.34, p.35 |
 | What it measures | The two amps only. The LEDs, RP2354A and mic run from the 5 V buck, which taps +20V before the eFuse | |
@@ -208,7 +208,7 @@ R31 is now 43k. The buck turns on at about 4.1 V and off at about 3.8 V **[calc]
 
 - **+5V rail:** TI promises 5 V only from 6 V in. Below about 5.4 V the output follows the input. Typical curves: 5.0 V in gives about 4.95 V at light load and 4.8 V at 1.5 A (BUCK p.17). Enough for the 3.3 V and 1.8 V regulators and the LEDs. U18 needs 4.5 V, so LEDs may glitch on a weak port or long cable.
 - **PD chip:** passes 5 V through when the source offers nothing better, because auto-disable is off (PD p.37, p.42).
-- **Amps:** stay off. They need more than 7.3 V in PWR_MODE2, and the firmware waits for 18.5 V.
+- **Amps:** stay off. They need more than 7.3 V in PWR_MODE2, and the firmware waits for 18 V.
 - **Weak ports:** firmware reads the port's Type-C current level and lowers the LED limit. Unknown counts as 0.5 A.
 - **Side benefit:** +3V3 is up before 20 V arrives, so GPIO26 no longer sees the 20 V step while unpowered.
 - **To measure:** +5V on a scope while the charger steps from 5 V to 20 V. It must stay below 5.3 V, the LEDs' limit.

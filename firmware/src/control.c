@@ -4,6 +4,7 @@
 #include "hardware/adc.h"
 #include "hardware/i2c.h"
 #include "pico/stdlib.h"
+#include "audio.h"
 #include "board.h"
 #include "buttons.h"
 #include "leds.h"
@@ -143,7 +144,8 @@ void control_core1(void) {
     int init_result = 0;
     bool amp_fault = false;
     button_state_t buttons = {0};
-    float strip_ma = 0;
+    float strip_ma = 0, amp_avg = 0;
+    uint32_t isns_ok_ms = 0;
 
     for (;;) {
         uint32_t now = to_ms_since_boot(get_absolute_time());
@@ -157,12 +159,19 @@ void control_core1(void) {
         strip_ma = fmaxf((float)g.strip_ma, strip_ma - strip_ma * 0.0005f);
         float rail = rail_5v_w((uint32_t)strip_ma);
         trim = current_trim(trim, g.amp_a, amp_current_allowed(contract, rail));
-        g.budget_w = audio_budget_w(contract, (float)g.v20_mv / 1000.0f, rail) * trim;
+        float budget = audio_budget_w(contract, (float)g.v20_mv / 1000.0f, rail) * trim;
+        // A dead current sensor reads low, which would switch the check above off unnoticed
+        amp_avg += (g.amp_a - amp_avg) * 0.01f;
+        if (current_plausible(amp_avg, (float)g.v20_mv / 1000.0f, audio_speaker(0).watts + audio_speaker(1).watts)) isns_ok_ms = now;
+        else if (now - isns_ok_ms > 500) g.isns_bad = true;
+        g.budget_w = g.isns_bad ? fminf(budget, ISNS_LOST_W) : budget;
         vol_key_t key = buttons_step(&buttons, read_volts(PIN_BTN_ADC) / 3.3f, now);
         if (key != KEY_NOTHING) g.keys[key]++;
 
         if (g.reset_faults) {
             pwr_init(&fsm, now);
+            g.isns_bad = false;
+            isns_ok_ms = now;
             g.reset_faults = false;
         }
         pwr_in_t in = {

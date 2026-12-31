@@ -28,15 +28,15 @@ How it protects the board:
 
 | Risk | What the firmware does |
 |---|---|
-| Charger doesn't give 20 V | Amps stay off outside 18.5 to 21.8 V. Once running they stop below 17 V |
+| Charger doesn't give 20 V | Amps stay off outside 18 to 21.8 V. Once running they stop below 17 V |
 | Charger too weak | Reads what the charger agreed to (up to 20 V 5 A) and keeps total power inside it, bass peaks included. If it can't tell, it assumes 20 W |
-| Amps draw more than planned | Measures the amp current through the eFuse and turns the power down within a few ms |
+| Amps draw more than planned | Measures the amp current through the eFuse and turns the power down within a few ms. If the reading is far too low for the speaker power, it limits the speakers to 10 W in all until you type `reset` |
 | Too much heat | Limit of 16 W per speaker averaged over a few seconds, less as the amps pass 95 °C |
 | Amp or eFuse fault | Everything off, retry after 2 s. After 5 faults in a minute it stays off until you type `reset` |
-| LEDs | All together capped at 400 mA. On a weak 5 V port less, about 200 mA on basic USB |
+| LEDs | All together capped at 400 mA. On a weak 5 V port less: on basic USB 140 mA with the strip set to 60 LEDs, 200 mA with `strip 0` |
 | LED strip, which has no fuse | Capped at 1.5 A, worked out from the colours, not measured. Its power comes off the amps' share of the charger. Dark on basic USB |
 | 5 V converter gets hot | Dims the strip from 75 °C, dark at 95 °C, measured beside the converter |
-| Firmware hangs | Watchdog restarts the chip after 0.5 s, which turns the amps off |
+| Firmware hangs | Watchdog restarts the chip within about 0.5 s, which turns the amps off. LEDs hold their last colour until then |
 
 It doesn't know your speakers' power rating. Use speakers that can take 16 W nonstop and bursts of about 30 W. Lowering `AMP_CONTINUOUS_W` lowers the 16 W, not the bursts. That and the other limits are in [settings.h](src/settings.h). The power numbers are calculated, not measured.
 
@@ -62,12 +62,17 @@ Use the USB serial port, or J15 at 115200 baud.
 
 ## First power-up
 
-1. No speakers. Connect POWER (20V IN) and a Debug Probe on J15. Start on a 5 V port and type `status`, then use the 20 V charger: the 20 V rail and charger lines should match it. If you have a scope, check that the 5 V rail stays below 5.3 V while the charger steps up to 20 V.
-2. Check the state says "running", and that both amps show about 20 V and a sensible temperature.
-3. Turn off, connect one cheap speaker, set `vol -40`, then `tone 440`. Go up slowly.
-4. In `status`, the measured ohms should be close to your speaker's. If they are far off, stop.
-5. LED strip: start with a short one and `led 20`. Measure its current while you go up, and compare it with `status`. It must stay under 1.5 A.
-6. Before long loud use, check the amp temperatures with both speakers playing.
+Use a USB meter in the POWER cable. Unplug and wait 10 s before you solder: C40 and C41 stay charged.
+
+1. No speakers, no strip. Remove the links R43 (20 V to the amps), R35 (5 V to the chips) and R36 (5 V to the LEDs). On a plain 5 V port, TP1 and TP2 should read about 5 V, TP3 about 4.9 V and TP4 0 V.
+2. Fit R35. TP5 should read 3.3 V, TP21 1.8 V and TP48 1.1 V. TP12, TP25 and TP28 must stay at 0 V.
+3. Fit R36, load the firmware, and connect a Debug Probe on J15. The LEDs pulse amber. Type `strip 0`, then `status`.
+4. Use a 20 V charger, 45 W or less, with R43 still out. TP2 should read 19 to 21 V and TP4 5.0 V. If you have a scope, check that the 5 V rail stays below 5.3 V during the step to 20 V. The amps report faults and lock, because they have no supply yet.
+5. Fit R43. The state should say "running", and both amps should show about 20 V and a sensible temperature.
+6. Turn off, connect one cheap speaker, set `vol -40`, then `tone 440`. Go up slowly.
+7. In `status`, the measured ohms should be close to your speaker's. If they are far off, stop.
+8. LED strip: start with a short one and `led 20`. Measure its current while you go up, and compare it with `status`. It must stay under 1.5 A.
+9. Before long loud use, check the amp temperatures with both speakers playing.
 
 Pulling the 20 V plug while playing may cause a pop. The supply is gone too fast for the firmware to react.
 

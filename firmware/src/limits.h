@@ -34,6 +34,9 @@ float audio_budget_w(pd_contract_t contract, float v20, float rail_w);
 // result. Below 1.0 the budget is turned down because the amps draw more than allowed.
 float amp_current_allowed(pd_contract_t contract, float rail_w);
 float current_trim(float trim, float amps, float allowed);
+// False if the measured current is far too low for the power the amps say they put out.
+// Both values are averages over about 100 ms.
+bool current_plausible(float amps, float v20, float speaker_w);
 
 // 1.0 when cool, falling to 0.25 when hot. Unknown (NaN) counts as hot.
 float temperature_derate(float celsius);

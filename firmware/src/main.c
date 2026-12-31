@@ -22,13 +22,13 @@ int main(void) {
     audio_init();               // the amps need BCLK and FSYNC before they start
     usb_init();
     multicore_launch_core1(control_core1);
-    watchdog_enable(500, true); // resets the chip, which turns the amps off
+    watchdog_enable(250, true); // resets the chip, which turns the amps off
 
     console_printf("\nioAmp60W firmware, built %s\n", __DATE__);
     if (crashed) console_printf("Restarted by the watchdog\n");
     console_printf("Type help for commands\n> ");
 
-    uint32_t seen = 0, seen_ms = 0;
+    uint32_t seen = 0, seen_ms = to_ms_since_boot(get_absolute_time());
     for (;;) {
         uint32_t now = to_ms_since_boot(get_absolute_time());
         usb_poll(now);
@@ -36,6 +36,6 @@ int main(void) {
         audio_task();
         console_task();
         if (g.beat1 != seen) { seen = g.beat1; seen_ms = now; }
-        if (now - seen_ms < 400) watchdog_update();   // only while core 1 is alive too
+        if (now - seen_ms < 250) watchdog_update();   // only while core 1 is alive too. It never needs over about 100 ms
     }
 }

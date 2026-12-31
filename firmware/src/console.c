@@ -57,6 +57,7 @@ static void status(void) {
     else P("Charger:  PD chip does not answer, assuming 5 V 0.5 A for the LEDs, %.0f W for the amps\n", (double)NO_CONTRACT_W);
     if (g.v20_mv < V20_OFF_MV) P("          Too low for the amps. Everything else works\n");
     P("Amps draw: %.2f A, peak %.2f A since the last status (LEDs not included)\n", (double)g.amp_a, (double)g.amp_a_max);
+    if (g.isns_bad) P("          This reading is far too low for the speaker power. Power is limited until reset\n");
     g.clear_peak = true;
     P("Limits:   %.1f W total, %.1f W per speaker, limiter at %.1f dB\n",
       (double)g.budget_w, (double)g.channel_w, (double)audio_limiter_db());
@@ -111,6 +112,7 @@ static void command(char *line) {
     else if (!strcmp(line, "reset")) { g.reset_faults = true; P("Faults cleared, starting again\n"); }
     else if (!strcmp(line, "bootsel")) {
         g.want_off = true;                      // let core 1 shut the amps down properly
+        g.led_percent = 0;                      // LEDs keep their last colour, so make it black
         uint32_t until = to_ms_since_boot(get_absolute_time()) + 100;
         while ((int32_t)(to_ms_since_boot(get_absolute_time()) - until) < 0) { watchdog_update(); audio_task(); tud_task(); }
         rom_reset_usb_boot(0, 0);

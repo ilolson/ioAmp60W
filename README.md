@@ -73,7 +73,8 @@ Design notes:
 1. Upload the three files from `production_files/`.
 2. Choose 4 layers, 1.6 mm, stackup **JLC04161H-7628**. The USB lines depend on it.
 3. Check the placement preview against [revA_rotations.md](docs/revA_rotations.md).
-4. Check that the crystal (X1) is in stock.
+4. Check stock first, above all TAS2780 (2 per board) and C29: JLCPCB had only 45 and 97 on 30 Dec 2026. Also check the crystal (X1).
+5. Ask JLCPCB which RP2354A stepping they ship. It must be A3 or later.
 
 If you change the board, export again with the [KiCad JLCPCB tools](https://github.com/Bouni/kicad-jlcpcb-tools) plugin. Leave "Use global corrections" off, because it deletes this project's rotation rules.
 

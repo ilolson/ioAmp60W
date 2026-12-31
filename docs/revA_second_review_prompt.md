@@ -1,5 +1,7 @@
 # ioAmp60W rev A: second independent board review
 
+> **History, do not use its values.** Since this review the eFuse limit went from 2.2 to 4.9 A (R42 is 680 ohm, R45 is gone), the board asks for up to 5 A, and LED strip pads, volume buttons and a thermistor were added. Current values: [revA_power_review.md](revA_power_review.md), [revA_signal_sheets.md](revA_signal_sheets.md) and [revA_layout.md](revA_layout.md).
+
 You are reviewing a PCB you did not design. Assume it has mistakes and find them. This is the last check before it is ordered from JLCPCB, assembled.
 
 Don't edit anything in the project. Report only. Don't commit or push.

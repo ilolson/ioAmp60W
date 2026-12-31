@@ -1,5 +1,7 @@
 # Rev A: independent board review checklist
 
+> **History, do not use its values.** It describes the board before the changes of 29 and 30 Dec 2026. Since then the eFuse limit, charger request, DRC results, order files and test pad numbers have all changed. Current values: [revA_power_review.md](revA_power_review.md), [revA_signal_sheets.md](revA_signal_sheets.md) and [revA_layout.md](revA_layout.md).
+
 You are reviewing a PCB you did not design. Assume it has mistakes and find them. Don't edit anything in the project.
 
 The designer wrote this version of the checklist, so its expected values are **claims to disprove, not evidence**. If the list itself is wrong or misses something, say so.

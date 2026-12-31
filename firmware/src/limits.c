@@ -71,6 +71,10 @@ float current_trim(float trim, float amps, float allowed) {
     return fmaxf(trim, 0.1f);
 }
 
+bool current_plausible(float amps, float v20, float speaker_w) {
+    return !(speaker_w > 5) || amps * v20 > speaker_w * 0.5f;   // really at least 1.1 times
+}
+
 float temperature_derate(float t) {
     if (t <= TEMP_START_C) return 1.0f;
     if (!(t < TEMP_END_C)) return 0.25f;     // also catches NaN

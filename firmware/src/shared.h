@@ -20,6 +20,7 @@ typedef struct {
     volatile uint32_t keys[4];           // volume key presses so far, by vol_key_t
     volatile float    budget_w, channel_w;
     volatile float    amp_a, amp_a_max;  // eFuse current in A, and its peak since the last "status"
+    volatile bool     isns_bad;          // current reading does not fit, until "reset"
     volatile float    amp_temp[2], amp_pvdd[2];
     volatile uint32_t amp_faults[2];     // from the last problem
     // written by core 0
