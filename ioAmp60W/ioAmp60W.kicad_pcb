@@ -71853,87 +71853,10 @@
 			(justify left bottom mirror)
 		)
 	)
-	(gr_text "47"
-		(at 105.53 109.86 0)
-		(layer "F.SilkS")
-		(uuid "0953073c-f918-4bce-93fc-493f57c6eb58")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "5"
-		(at 107.28 115.59 0)
-		(layer "F.SilkS")
-		(uuid "0fcd2634-6b9d-43cc-9744-5b7f6e37ea33")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "46"
-		(at 107.61 111.9 0)
-		(layer "F.SilkS")
-		(uuid "bae2eb88-3000-45ee-a447-6e1fc6c18bbc")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "20"
 		(at 108.86 115.59 0)
 		(layer "F.SilkS")
 		(uuid "32a743ad-9b37-44e1-850e-e45878de611c")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "59"
-		(at 108.99 121.04 0)
-		(layer "F.SilkS")
-		(uuid "38c75ffe-003f-4057-9f33-437cd66e615f")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "16"
-		(at 109.1 117.05 0)
-		(layer "F.SilkS")
-		(uuid "5805f684-7c4a-4da2-a36f-c99fb1251f55")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "D10"
-		(at 109.97 91.61 0)
-		(layer "F.SilkS")
-		(uuid "2ecfafc0-b712-4616-9ab5-7f830a5bedf4")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "1"
-		(at 110.58 87.59 0)
-		(layer "F.SilkS")
-		(uuid "179a4edb-8de8-4074-9e96-614d05294b75")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -71963,43 +71886,10 @@
 			)
 		)
 	)
-	(gr_text "17"
-		(at 113.41 85.49 0)
-		(layer "F.SilkS")
-		(uuid "9d28f6f1-a9d9-45b9-801f-6a08415a2cb6")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "44"
 		(at 114.24 115.76 0)
 		(layer "F.SilkS")
 		(uuid "84459fe0-5530-4b75-9320-c2a62d2fef0a")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "42"
-		(at 114.83 107.15 0)
-		(layer "F.SilkS")
-		(uuid "f5715535-f58b-476b-b9c6-4730637c060f")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "8"
-		(at 115.98 96.59 0)
-		(layer "F.SilkS")
-		(uuid "b9cd93a3-7a97-4312-aab6-1d90db9794ea")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -72029,142 +71919,10 @@
 			)
 		)
 	)
-	(gr_text "U10"
-		(at 120.2 88.64 0)
-		(layer "F.SilkS")
-		(uuid "06465773-ff20-4178-b390-00ed199a5480")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "U13"
-		(at 120.77 102.77 0)
-		(layer "F.SilkS")
-		(uuid "2aa14cb2-44a3-4a45-a139-b70ff33060af")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "9"
-		(at 124.28 102.69 0)
-		(layer "F.SilkS")
-		(uuid "356ca7a1-2988-4e43-a35f-1b2857f56536")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "11"
-		(at 124.399999 105.899999 0)
-		(layer "F.SilkS")
-		(uuid "99f28f71-e0b7-4d88-a8d7-44c5832be93a")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "40"
-		(at 128.81 108.14 0)
-		(layer "F.SilkS")
-		(uuid "758e0f9c-8f82-4bfb-8ae9-98d8fde9bbe6")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "2"
-		(at 129.6 84.65 0)
-		(layer "F.SilkS")
-		(uuid "11161384-60be-49e4-8d6c-30d97c30e385")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "U11"
-		(at 130.77 99.04 0)
-		(layer "F.SilkS")
-		(uuid "11fb09f3-2123-4243-8129-a66e6467164e")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "18"
-		(at 133.21 87.39 0)
-		(layer "F.SilkS")
-		(uuid "0cb7a0ae-b93b-4dc5-bf5e-8cbd23405683")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "R36"
-		(at 133.59 108.94 0)
-		(layer "F.SilkS")
-		(uuid "acbe3840-9378-41d3-8b82-204ea4531c40")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "R35"
 		(at 136.24 103.19 0)
 		(layer "F.SilkS")
 		(uuid "977c0eb2-cf17-4886-b026-a7818e0333f1")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "3"
-		(at 137.98 101.99 0)
-		(layer "F.SilkS")
-		(uuid "68787dba-fc05-40b1-8e3b-91343068ecaa")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "41"
-		(at 139.06 108.34 0)
-		(layer "F.SilkS")
-		(uuid "afdfe468-bfd2-4638-ad26-08a0862fadf7")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "48"
-		(at 141.3 100.9 0)
-		(layer "F.SilkS")
-		(uuid "5f84ae77-08ce-49b0-bae9-a8813df3fc71")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -72194,17 +71952,6 @@
 			)
 		)
 	)
-	(gr_text "14"
-		(at 143.6 96.7 0)
-		(layer "F.SilkS")
-		(uuid "6e32adb9-02fd-451e-84d3-fa36072d5585")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "U1"
 		(at 146.06 108.94 0)
 		(layer "F.SilkS")
@@ -72227,98 +71974,10 @@
 			)
 		)
 	)
-	(gr_text "L1"
-		(at 146.26 112.34 0)
-		(layer "F.SilkS")
-		(uuid "3cdb225e-952f-498a-838a-9a7cbe7577c0")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "19"
-		(at 146.66 121.24 0)
-		(layer "F.SilkS")
-		(uuid "a89516e4-e40c-4b70-af54-4c0b93a1b7bf")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "U18"
-		(at 148.08 96.49 0)
-		(layer "F.SilkS")
-		(uuid "9cd4c97d-fe6c-4d37-8534-ba7a1d0bff0c")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "6"
-		(at 150.08 86.49 0)
-		(layer "F.SilkS")
-		(uuid "fcd77e1c-eaf0-4f69-9916-f6a6019231cf")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "39"
-		(at 151.01 104.14 0)
-		(layer "F.SilkS")
-		(uuid "ca07d22d-9401-4897-b347-c6c7b322bc78")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "R43"
 		(at 151.79 86.98 0)
 		(layer "F.SilkS")
 		(uuid "dcff6926-6e1a-49b8-906e-a8e6a6fbab96")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "54"
-		(at 153.06 104.14 0)
-		(layer "F.SilkS")
-		(uuid "c6f2ef54-c008-40e8-a42d-a785fa0739ad")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "50"
-		(at 156.2 83.44 0)
-		(layer "F.SilkS")
-		(uuid "e40fab04-4001-418b-8562-9b731184c73d")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "7"
-		(at 153.58 86.99 0)
-		(layer "F.SilkS")
-		(uuid "0cd6ff75-b33e-4210-b3c3-41f2ca181d54")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -72341,28 +72000,6 @@
 		(at 166.31 99.09 0)
 		(layer "F.SilkS")
 		(uuid "9847accd-e4e2-470c-a75f-ee6262dcf381")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "31"
-		(at 167.41 106.84 0)
-		(layer "F.SilkS")
-		(uuid "5f5cf298-9a2b-473f-b592-3e4330b0f0d4")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "23"
-		(at 167.86 101.74 0)
-		(layer "F.SilkS")
-		(uuid "3d37fe81-717b-4a3e-8ffe-d44da6b95c54")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -72414,17 +72051,6 @@
 			)
 		)
 	)
-	(gr_text "36"
-		(at 170.05 103.36 0)
-		(layer "F.SilkS")
-		(uuid "2721c4ad-a282-47f8-a3d0-566615d5b36f")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "33"
 		(at 170.86 97.19 0)
 		(layer "F.SilkS")
@@ -72440,39 +72066,6 @@
 		(at 171.36 83.44 0)
 		(layer "F.SilkS")
 		(uuid "38f70dda-8b7d-46b0-a265-c59813b6cad5")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "U15"
-		(at 171.74 91.09 0)
-		(layer "F.SilkS")
-		(uuid "eaeb4022-8574-4af2-b28f-3dbbf9e507b7")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "U16"
-		(at 171.74 108.79 0)
-		(layer "F.SilkS")
-		(uuid "eeac148f-88b9-434a-b657-716983aed116")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "51"
-		(at 172.899999 82.9 0)
-		(layer "F.SilkS")
-		(uuid "f76a63ad-fb12-4524-b583-4b7e6833c601")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -72502,72 +72095,6 @@
 			)
 		)
 	)
-	(gr_text "52"
-		(at 176 82.8 0)
-		(layer "F.SilkS")
-		(uuid "3e8c79b8-3c61-4af3-ac92-1034c2ebb82c")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "37"
-		(at 176.81 101.74 0)
-		(layer "F.SilkS")
-		(uuid "e720714c-0537-4de1-a22c-3806f4570a5a")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "35"
-		(at 177.16 97.49 0)
-		(layer "F.SilkS")
-		(uuid "e78adb90-2c6d-4ce9-a677-2930cc29444d")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "26"
-		(at 178.51 115.69 0)
-		(layer "F.SilkS")
-		(uuid "981e6278-6718-4ca1-82b3-609f49ed694c")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "58"
-		(at 184.05 122.74 90)
-		(layer "F.SilkS")
-		(uuid "324ba5d0-d7cd-438a-81aa-0fe4d095cf61")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "AMP1"
-		(at 185 83.55 0)
-		(layer "F.SilkS")
-		(uuid "a3e81e87-ef4a-406e-8960-b079f45c8a72")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "TOP -"
 		(at 185 84.7 0)
 		(layer "F.SilkS")
@@ -72583,17 +72110,6 @@
 		(at 185 85.85 0)
 		(layer "F.SilkS")
 		(uuid "2decd43d-d53b-454d-a0a5-e1af4e57ecc6")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "AMP2"
-		(at 185 109.6 0)
-		(layer "F.SilkS")
-		(uuid "9a19f890-379d-4c01-8aa6-5c8cef3b73da")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -72623,164 +72139,10 @@
 			)
 		)
 	)
-	(gr_text "56"
-		(at 186.74 118.19 0)
-		(layer "F.SilkS")
-		(uuid "e6fafe8e-eebd-4db0-846f-5ba7064fd309")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "57"
-		(at 186.74 121.04 0)
-		(layer "F.SilkS")
-		(uuid "264e20d0-4d0f-47b7-83ab-0243eb52a88e")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "D11"
-		(at 110.06 82.7 90)
-		(layer "F.SilkS")
-		(uuid "5f1c7df7-1ff2-4739-b630-2551c0efb1c3")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "45"
 		(at 110.79 101.46 90)
 		(layer "F.SilkS")
 		(uuid "887e24cb-1ce0-4eb9-ba9e-2cf9b1415968")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "15"
-		(at 111.68 110.36 90)
-		(layer "F.SilkS")
-		(uuid "f30dd729-eec6-442f-abc8-63d7e5c0becc")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "D12"
-		(at 111.92 94.97 90)
-		(layer "F.SilkS")
-		(uuid "62f1a109-ef21-4dfb-9c3b-e9087113e135")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "43"
-		(at 114.73 112.46 90)
-		(layer "F.SilkS")
-		(uuid "26a58a42-071e-4ac3-bb89-aadead793962")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "10"
-		(at 115.9 95.2 90)
-		(layer "F.SilkS")
-		(uuid "db3491b5-4b7d-4455-933f-a0199c1acbb7")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "4"
-		(at 126.6 108.5 90)
-		(layer "F.SilkS")
-		(uuid "7b472acc-5281-4231-96d0-e1a87230daa2")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "13"
-		(at 143.4 94.5 90)
-		(layer "F.SilkS")
-		(uuid "1ed76577-547e-49c3-9c82-79c40e1c936f")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "D13"
-		(at 149.17 82.2 90)
-		(layer "F.SilkS")
-		(uuid "d6870168-d4c0-49a6-95dc-b9422e57c621")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "49"
-		(at 153.14 81.34 90)
-		(layer "F.SilkS")
-		(uuid "3a3d8dd1-9c53-4670-81cf-fbd89ab094b3")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "55"
-		(at 153.94 91.11 90)
-		(layer "F.SilkS")
-		(uuid "fbdaa607-4135-44e1-a5f0-35e36fb55667")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "29"
-		(at 154.7 109.65 90)
-		(layer "F.SilkS")
-		(uuid "083f5819-9bb1-4b9e-a9d7-a0224e8ae819")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "SWD"
-		(at 155.59 87.6 90)
-		(layer "F.SilkS")
-		(uuid "a05548f1-f0c1-4354-900e-c741994eb5dc")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -72799,28 +72161,6 @@
 			)
 		)
 	)
-	(gr_text "20V IN"
-		(at 114.08 88.69 0)
-		(layer "F.SilkS")
-		(uuid "9728e07d-5d4c-4433-b889-5c34213720fe")
-		(effects
-			(font
-				(size 0.9 0.9)
-				(thickness 0.15)
-			)
-		)
-	)
-	(gr_text "I2S MIC"
-		(at 133.759999 84.42 0)
-		(layer "F.SilkS")
-		(uuid "914a7377-718d-4fe0-9fe1-88c91f5355d6")
-		(effects
-			(font
-				(size 0.9 0.9)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "-  VOL  +"
 		(at 159.15 109.45 0)
 		(layer "F.SilkS")
@@ -72832,13 +72172,574 @@
 			)
 		)
 	)
+	(gr_text "47"
+		(at 105.53 109.86 0)
+		(layer "F.SilkS")
+		(uuid "0953073c-f918-4bce-93fc-493f57c6eb58")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "5"
+		(at 107.18 115.69 0)
+		(layer "F.SilkS")
+		(uuid "0fcd2634-6b9d-43cc-9744-5b7f6e37ea33")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "46"
+		(at 107.51 111.9 0)
+		(layer "F.SilkS")
+		(uuid "bae2eb88-3000-45ee-a447-6e1fc6c18bbc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "59"
+		(at 108.99 121.14 0)
+		(layer "F.SilkS")
+		(uuid "38c75ffe-003f-4057-9f33-437cd66e615f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "16"
+		(at 109 117.15 0)
+		(layer "F.SilkS")
+		(uuid "5805f684-7c4a-4da2-a36f-c99fb1251f55")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "D10"
+		(at 109.97 91.61 0)
+		(layer "F.SilkS")
+		(uuid "2ecfafc0-b712-4616-9ab5-7f830a5bedf4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 110.58 87.59 0)
+		(layer "F.SilkS")
+		(uuid "179a4edb-8de8-4074-9e96-614d05294b75")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "17"
+		(at 113.51 85.69 0)
+		(layer "F.SilkS")
+		(uuid "9d28f6f1-a9d9-45b9-801f-6a08415a2cb6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "20V IN"
+		(at 114.18 88.69 0)
+		(layer "F.SilkS")
+		(uuid "9728e07d-5d4c-4433-b889-5c34213720fe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "42"
+		(at 115.03 107.05 0)
+		(layer "F.SilkS")
+		(uuid "f5715535-f58b-476b-b9c6-4730637c060f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "8"
+		(at 115.98 96.69 0)
+		(layer "F.SilkS")
+		(uuid "b9cd93a3-7a97-4312-aab6-1d90db9794ea")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "U10"
+		(at 120.2 88.64 0)
+		(layer "F.SilkS")
+		(uuid "06465773-ff20-4178-b390-00ed199a5480")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "U13"
+		(at 120.87 102.77 0)
+		(layer "F.SilkS")
+		(uuid "2aa14cb2-44a3-4a45-a139-b70ff33060af")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "9"
+		(at 124.28 102.69 0)
+		(layer "F.SilkS")
+		(uuid "356ca7a1-2988-4e43-a35f-1b2857f56536")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "11"
+		(at 124.499999 105.899999 0)
+		(layer "F.SilkS")
+		(uuid "99f28f71-e0b7-4d88-a8d7-44c5832be93a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "40"
+		(at 128.81 108.14 0)
+		(layer "F.SilkS")
+		(uuid "758e0f9c-8f82-4bfb-8ae9-98d8fde9bbe6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "2"
+		(at 129.6 84.65 0)
+		(layer "F.SilkS")
+		(uuid "11161384-60be-49e4-8d6c-30d97c30e385")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "U11"
+		(at 130.77 99.14 0)
+		(layer "F.SilkS")
+		(uuid "11fb09f3-2123-4243-8129-a66e6467164e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "18"
+		(at 133.21 87.39 0)
+		(layer "F.SilkS")
+		(uuid "0cb7a0ae-b93b-4dc5-bf5e-8cbd23405683")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "R36"
+		(at 133.59 109.04 0)
+		(layer "F.SilkS")
+		(uuid "acbe3840-9378-41d3-8b82-204ea4531c40")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "I2S MIC"
+		(at 133.759999 84.42 0)
+		(layer "F.SilkS")
+		(uuid "914a7377-718d-4fe0-9fe1-88c91f5355d6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "3"
+		(at 138.08 101.99 0)
+		(layer "F.SilkS")
+		(uuid "68787dba-fc05-40b1-8e3b-91343068ecaa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "41"
+		(at 139.06 108.34 0)
+		(layer "F.SilkS")
+		(uuid "afdfe468-bfd2-4638-ad26-08a0862fadf7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "48"
+		(at 141.3 101 0)
+		(layer "F.SilkS")
+		(uuid "5f84ae77-08ce-49b0-bae9-a8813df3fc71")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "14"
+		(at 143.7 96.6 0)
+		(layer "F.SilkS")
+		(uuid "6e32adb9-02fd-451e-84d3-fa36072d5585")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "L1"
+		(at 146.26 112.34 0)
+		(layer "F.SilkS")
+		(uuid "3cdb225e-952f-498a-838a-9a7cbe7577c0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "19"
+		(at 146.66 121.24 0)
+		(layer "F.SilkS")
+		(uuid "a89516e4-e40c-4b70-af54-4c0b93a1b7bf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "U18"
+		(at 147.98 96.49 0)
+		(layer "F.SilkS")
+		(uuid "9cd4c97d-fe6c-4d37-8534-ba7a1d0bff0c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "6"
+		(at 150.08 86.49 0)
+		(layer "F.SilkS")
+		(uuid "fcd77e1c-eaf0-4f69-9916-f6a6019231cf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "39"
+		(at 150.91 104.14 0)
+		(layer "F.SilkS")
+		(uuid "ca07d22d-9401-4897-b347-c6c7b322bc78")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "54"
+		(at 153.26 104.24 0)
+		(layer "F.SilkS")
+		(uuid "c6f2ef54-c008-40e8-a42d-a785fa0739ad")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "7"
+		(at 153.58 86.89 0)
+		(layer "F.SilkS")
+		(uuid "0cd6ff75-b33e-4210-b3c3-41f2ca181d54")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "31"
+		(at 167.51 106.84 0)
+		(layer "F.SilkS")
+		(uuid "5f5cf298-9a2b-473f-b592-3e4330b0f0d4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "23"
+		(at 167.86 101.74 0)
+		(layer "F.SilkS")
+		(uuid "3d37fe81-717b-4a3e-8ffe-d44da6b95c54")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "36"
+		(at 169.95 103.46 0)
+		(layer "F.SilkS")
+		(uuid "2721c4ad-a282-47f8-a3d0-566615d5b36f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "U16"
+		(at 171.74 108.89 0)
+		(layer "F.SilkS")
+		(uuid "eeac148f-88b9-434a-b657-716983aed116")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "U15"
+		(at 171.94 91.19 0)
+		(layer "F.SilkS")
+		(uuid "eaeb4022-8574-4af2-b28f-3dbbf9e507b7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "51"
+		(at 173.099999 83 0)
+		(layer "F.SilkS")
+		(uuid "f76a63ad-fb12-4524-b583-4b7e6833c601")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "52"
+		(at 175.9 82.9 0)
+		(layer "F.SilkS")
+		(uuid "3e8c79b8-3c61-4af3-ac92-1034c2ebb82c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "37"
+		(at 176.81 101.84 0)
+		(layer "F.SilkS")
+		(uuid "e720714c-0537-4de1-a22c-3806f4570a5a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "35"
+		(at 177.26 97.49 0)
+		(layer "F.SilkS")
+		(uuid "e78adb90-2c6d-4ce9-a677-2930cc29444d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "26"
+		(at 178.51 115.69 0)
+		(layer "F.SilkS")
+		(uuid "981e6278-6718-4ca1-82b3-609f49ed694c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AMP1"
+		(at 185 83.45 0)
+		(layer "F.SilkS")
+		(uuid "a3e81e87-ef4a-406e-8960-b079f45c8a72")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "AMP2"
+		(at 185 109.5 0)
+		(layer "F.SilkS")
+		(uuid "9a19f890-379d-4c01-8aa6-5c8cef3b73da")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "56"
+		(at 186.74 118.29 0)
+		(layer "F.SilkS")
+		(uuid "e6fafe8e-eebd-4db0-846f-5ba7064fd309")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "57"
+		(at 186.74 121.14 0)
+		(layer "F.SilkS")
+		(uuid "264e20d0-4d0f-47b7-83ab-0243eb52a88e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "D11"
+		(at 110.06 82.7 90)
+		(layer "F.SilkS")
+		(uuid "5f1c7df7-1ff2-4739-b630-2551c0efb1c3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "15"
+		(at 111.78 110.36 90)
+		(layer "F.SilkS")
+		(uuid "f30dd729-eec6-442f-abc8-63d7e5c0becc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "D12"
+		(at 112.02 94.97 90)
+		(layer "F.SilkS")
+		(uuid "62f1a109-ef21-4dfb-9c3b-e9087113e135")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "43"
+		(at 114.73 112.46 90)
+		(layer "F.SilkS")
+		(uuid "26a58a42-071e-4ac3-bb89-aadead793962")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "10"
+		(at 116 95 90)
+		(layer "F.SilkS")
+		(uuid "db3491b5-4b7d-4455-933f-a0199c1acbb7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "RESET"
-		(at 122.28 117.25 90)
+		(at 122.38 117.25 90)
 		(layer "F.SilkS")
 		(uuid "384462e1-c96f-467c-a825-ca72b7ac19f1")
 		(effects
 			(font
-				(size 0.9 0.9)
+				(size 1 1)
 				(thickness 0.15)
 			)
 		)
@@ -72849,18 +72750,117 @@
 		(uuid "83ac5472-03e3-439e-a6c0-834ac6450c39")
 		(effects
 			(font
-				(size 0.9 0.9)
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "4"
+		(at 126.6 108.5 90)
+		(layer "F.SilkS")
+		(uuid "7b472acc-5281-4231-96d0-e1a87230daa2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "13"
+		(at 143.4 94.4 90)
+		(layer "F.SilkS")
+		(uuid "1ed76577-547e-49c3-9c82-79c40e1c936f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "D13"
+		(at 149.27 82.2 90)
+		(layer "F.SilkS")
+		(uuid "d6870168-d4c0-49a6-95dc-b9422e57c621")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "49"
+		(at 153.14 81.24 90)
+		(layer "F.SilkS")
+		(uuid "3a3d8dd1-9c53-4670-81cf-fbd89ab094b3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "50"
+		(at 153.24 83.54 90)
+		(layer "F.SilkS")
+		(uuid "e40fab04-4001-418b-8562-9b731184c73d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "55"
+		(at 153.94 91.11 90)
+		(layer "F.SilkS")
+		(uuid "fbdaa607-4135-44e1-a5f0-35e36fb55667")
+		(effects
+			(font
+				(size 1 1)
 				(thickness 0.15)
 			)
 		)
 	)
 	(gr_text "BOOT"
-		(at 154.1 114.4 90)
+		(at 154.2 114.4 90)
 		(layer "F.SilkS")
 		(uuid "135a7745-cdd9-4f06-b21a-28149cf3648b")
 		(effects
 			(font
-				(size 0.9 0.9)
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "29"
+		(at 154.5 109.75 90)
+		(layer "F.SilkS")
+		(uuid "083f5819-9bb1-4b9e-a9d7-a0224e8ae819")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "SWD"
+		(at 155.59 87.8 90)
+		(layer "F.SilkS")
+		(uuid "a05548f1-f0c1-4354-900e-c741994eb5dc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "58"
+		(at 184.05 122.74 90)
+		(layer "F.SilkS")
+		(uuid "324ba5d0-d7cd-438a-81aa-0fe4d095cf61")
+		(effects
+			(font
+				(size 1 1)
 				(thickness 0.15)
 			)
 		)
@@ -72988,121 +72988,6 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "POWER"
-		(at 104.02 91.24 0)
-		(layer "B.SilkS")
-		(uuid "8380ce02-4010-436c-857f-cfef04c71198")
-		(effects
-			(font
-				(face "Press Start 2P")
-				(size 0.914 0.914)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-		(render_cache "POWER" 0
-			(polygon
-				(pts
-					(xy 107.219 91.45936) (xy 106.8991 91.45936) (xy 106.8991 91.13946) (xy 106.2593 91.13946) (xy 106.2593 90.97951)
-					(xy 106.41925 90.97951) (xy 106.8991 90.97951) (xy 106.8991 90.49966) (xy 106.41925 90.49966) (xy 106.41925 90.97951)
-					(xy 106.2593 90.97951) (xy 106.09935 90.97951) (xy 106.09935 90.49966) (xy 106.2593 90.49966) (xy 106.2593 90.33971)
-					(xy 107.219 90.33971)
-				)
-			)
-			(polygon
-				(pts
-					(xy 105.77945 90.49966) (xy 105.9394 90.49966) (xy 105.9394 91.29941) (xy 105.77945 91.29941) (xy 105.77945 91.45936)
-					(xy 104.9797 91.45936) (xy 104.9797 91.29941) (xy 105.13965 91.29941) (xy 105.6195 91.29941) (xy 105.6195 90.49966)
-					(xy 105.13965 90.49966) (xy 105.13965 91.29941) (xy 104.9797 91.29941) (xy 104.81975 91.29941)
-					(xy 104.81975 90.49966) (xy 104.9797 90.49966) (xy 104.9797 90.33971) (xy 105.77945 90.33971)
-				)
-			)
-			(polygon
-				(pts
-					(xy 104.49985 91.45936) (xy 104.49985 91.29941) (xy 104.6598 91.29941) (xy 104.6598 90.33971) (xy 104.3399 90.33971)
-					(xy 104.3399 90.97951) (xy 104.17995 90.97951) (xy 104.17995 90.33971) (xy 104.02 90.33971) (xy 104.02 90.97951)
-					(xy 103.86005 90.97951) (xy 103.86005 90.33971) (xy 103.54015 90.33971) (xy 103.54015 91.29941)
-					(xy 103.7001 91.29941) (xy 103.7001 91.45936) (xy 103.86005 91.45936) (xy 103.86005 91.29941) (xy 104.02 91.29941)
-					(xy 104.02 91.13946) (xy 104.17995 91.13946) (xy 104.17995 91.29941) (xy 104.3399 91.29941) (xy 104.3399 91.45936)
-				)
-			)
-			(polygon
-				(pts
-					(xy 103.3802 91.45936) (xy 103.3802 90.33971) (xy 102.26055 90.33971) (xy 102.26055 90.49966) (xy 103.0603 90.49966)
-					(xy 103.0603 90.81956) (xy 102.4205 90.81956) (xy 102.4205 90.97951) (xy 103.0603 90.97951) (xy 103.0603 91.29941)
-					(xy 102.26055 91.29941) (xy 102.26055 91.45936)
-				)
-			)
-			(polygon
-				(pts
-					(xy 102.1006 91.45936) (xy 101.7807 91.45936) (xy 101.7807 91.13946) (xy 101.62075 91.13946) (xy 101.62075 91.29941)
-					(xy 101.4608 91.29941) (xy 101.4608 91.45936) (xy 100.98095 91.45936) (xy 100.98095 91.29941) (xy 101.1409 91.29941)
-					(xy 101.1409 91.13946) (xy 101.30085 91.13946) (xy 101.30085 90.97951) (xy 100.98095 90.97951)
-					(xy 100.98095 90.81956) (xy 101.30085 90.81956) (xy 101.4608 90.81956) (xy 101.4608 90.97951) (xy 101.7807 90.97951)
-					(xy 101.7807 90.49966) (xy 101.30085 90.49966) (xy 101.30085 90.81956) (xy 100.98095 90.81956)
-					(xy 100.98095 90.49966) (xy 101.1409 90.49966) (xy 101.1409 90.33971) (xy 102.1006 90.33971)
-				)
-			)
-		)
-	)
-	(gr_text "AUDIO"
-		(at 104.02 104.46 0)
-		(layer "B.SilkS")
-		(uuid "8d0e8878-341e-400f-a9af-a14955f8fb63")
-		(effects
-			(font
-				(face "Press Start 2P")
-				(size 0.914 0.914)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-		(render_cache "AUDIO" 0
-			(polygon
-				(pts
-					(xy 106.8991 103.71966) (xy 107.05905 103.71966) (xy 107.05905 103.87961) (xy 107.219 103.87961)
-					(xy 107.219 104.67936) (xy 106.8991 104.67936) (xy 106.8991 104.35946) (xy 106.41925 104.35946)
-					(xy 106.41925 104.67936) (xy 106.09935 104.67936) (xy 106.09935 103.87961) (xy 106.2593 103.87961)
-					(xy 106.41925 103.87961) (xy 106.41925 104.19951) (xy 106.8991 104.19951) (xy 106.8991 103.87961)
-					(xy 106.73915 103.87961) (xy 106.73915 103.71966) (xy 106.5792 103.71966) (xy 106.5792 103.87961)
-					(xy 106.41925 103.87961) (xy 106.2593 103.87961) (xy 106.2593 103.71966) (xy 106.41925 103.71966)
-					(xy 106.41925 103.55971) (xy 106.8991 103.55971)
-				)
-			)
-			(polygon
-				(pts
-					(xy 105.77945 104.67936) (xy 105.77945 104.51941) (xy 105.9394 104.51941) (xy 105.9394 103.55971)
-					(xy 105.6195 103.55971) (xy 105.6195 104.51941) (xy 105.13965 104.51941) (xy 105.13965 103.55971)
-					(xy 104.81975 103.55971) (xy 104.81975 104.51941) (xy 104.9797 104.51941) (xy 104.9797 104.67936)
-				)
-			)
-			(polygon
-				(pts
-					(xy 104.6598 104.67936) (xy 103.86005 104.67936) (xy 103.86005 104.51941) (xy 103.7001 104.51941)
-					(xy 103.7001 104.35946) (xy 103.54015 104.35946) (xy 103.54015 103.87961) (xy 103.7001 103.87961)
-					(xy 103.86005 103.87961) (xy 103.86005 104.35946) (xy 104.02 104.35946) (xy 104.02 104.51941) (xy 104.3399 104.51941)
-					(xy 104.3399 103.71966) (xy 104.02 103.71966) (xy 104.02 103.87961) (xy 103.86005 103.87961) (xy 103.7001 103.87961)
-					(xy 103.7001 103.71966) (xy 103.86005 103.71966) (xy 103.86005 103.55971) (xy 104.6598 103.55971)
-				)
-			)
-			(polygon
-				(pts
-					(xy 103.22025 104.67936) (xy 103.22025 104.51941) (xy 102.90035 104.51941) (xy 102.90035 103.71966)
-					(xy 103.22025 103.71966) (xy 103.22025 103.55971) (xy 102.26055 103.55971) (xy 102.26055 103.71966)
-					(xy 102.58045 103.71966) (xy 102.58045 104.51941) (xy 102.26055 104.51941) (xy 102.26055 104.67936)
-				)
-			)
-			(polygon
-				(pts
-					(xy 101.94065 103.71966) (xy 102.1006 103.71966) (xy 102.1006 104.51941) (xy 101.94065 104.51941)
-					(xy 101.94065 104.67936) (xy 101.1409 104.67936) (xy 101.1409 104.51941) (xy 101.30085 104.51941)
-					(xy 101.7807 104.51941) (xy 101.7807 103.71966) (xy 101.30085 103.71966) (xy 101.30085 104.51941)
-					(xy 101.1409 104.51941) (xy 100.98095 104.51941) (xy 100.98095 103.71966) (xy 101.1409 103.71966)
-					(xy 101.1409 103.55971) (xy 101.94065 103.55971)
-				)
-			)
-		)
-	)
 	(gr_text "Designed by"
 		(at 108.48 120.7 0)
 		(layer "B.SilkS")
@@ -73212,14 +73097,125 @@
 			)
 		)
 	)
+	(gr_text "POWER"
+		(at 104.02 91.24 0)
+		(layer "B.SilkS")
+		(uuid "8380ce02-4010-436c-857f-cfef04c71198")
+		(effects
+			(font
+				(face "Press Start 2P")
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+		(render_cache "POWER" 0
+			(polygon
+				(pts
+					(xy 107.52 91.48) (xy 107.17 91.48) (xy 107.17 91.13) (xy 106.47 91.13) (xy 106.47 90.955) (xy 106.645 90.955)
+					(xy 107.17 90.955) (xy 107.17 90.43) (xy 106.645 90.43) (xy 106.645 90.955) (xy 106.47 90.955)
+					(xy 106.295 90.955) (xy 106.295 90.43) (xy 106.47 90.43) (xy 106.47 90.255) (xy 107.52 90.255)
+				)
+			)
+			(polygon
+				(pts
+					(xy 105.945 90.43) (xy 106.12 90.43) (xy 106.12 91.305) (xy 105.945 91.305) (xy 105.945 91.48)
+					(xy 105.07 91.48) (xy 105.07 91.305) (xy 105.245 91.305) (xy 105.77 91.305) (xy 105.77 90.43) (xy 105.245 90.43)
+					(xy 105.245 91.305) (xy 105.07 91.305) (xy 104.895 91.305) (xy 104.895 90.43) (xy 105.07 90.43)
+					(xy 105.07 90.255) (xy 105.945 90.255)
+				)
+			)
+			(polygon
+				(pts
+					(xy 104.545 91.48) (xy 104.545 91.305) (xy 104.72 91.305) (xy 104.72 90.255) (xy 104.37 90.255)
+					(xy 104.37 90.955) (xy 104.195 90.955) (xy 104.195 90.255) (xy 104.02 90.255) (xy 104.02 90.955)
+					(xy 103.845 90.955) (xy 103.845 90.255) (xy 103.495 90.255) (xy 103.495 91.305) (xy 103.67 91.305)
+					(xy 103.67 91.48) (xy 103.845 91.48) (xy 103.845 91.305) (xy 104.02 91.305) (xy 104.02 91.13) (xy 104.195 91.13)
+					(xy 104.195 91.305) (xy 104.37 91.305) (xy 104.37 91.48)
+				)
+			)
+			(polygon
+				(pts
+					(xy 103.32 91.48) (xy 103.32 90.255) (xy 102.095 90.255) (xy 102.095 90.43) (xy 102.97 90.43) (xy 102.97 90.78)
+					(xy 102.27 90.78) (xy 102.27 90.955) (xy 102.97 90.955) (xy 102.97 91.305) (xy 102.095 91.305)
+					(xy 102.095 91.48)
+				)
+			)
+			(polygon
+				(pts
+					(xy 101.92 91.48) (xy 101.57 91.48) (xy 101.57 91.13) (xy 101.395 91.13) (xy 101.395 91.305) (xy 101.22 91.305)
+					(xy 101.22 91.48) (xy 100.695 91.48) (xy 100.695 91.305) (xy 100.87 91.305) (xy 100.87 91.13) (xy 101.045 91.13)
+					(xy 101.045 90.955) (xy 100.695 90.955) (xy 100.695 90.78) (xy 101.045 90.78) (xy 101.22 90.78)
+					(xy 101.22 90.955) (xy 101.57 90.955) (xy 101.57 90.43) (xy 101.045 90.43) (xy 101.045 90.78) (xy 100.695 90.78)
+					(xy 100.695 90.43) (xy 100.87 90.43) (xy 100.87 90.255) (xy 101.92 90.255)
+				)
+			)
+		)
+	)
+	(gr_text "AUDIO"
+		(at 104.02 104.46 0)
+		(layer "B.SilkS")
+		(uuid "8d0e8878-341e-400f-a9af-a14955f8fb63")
+		(effects
+			(font
+				(face "Press Start 2P")
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+		(render_cache "AUDIO" 0
+			(polygon
+				(pts
+					(xy 107.17 103.65) (xy 107.345 103.65) (xy 107.345 103.825) (xy 107.52 103.825) (xy 107.52 104.7)
+					(xy 107.17 104.7) (xy 107.17 104.35) (xy 106.645 104.35) (xy 106.645 104.7) (xy 106.295 104.7)
+					(xy 106.295 103.825) (xy 106.47 103.825) (xy 106.645 103.825) (xy 106.645 104.175) (xy 107.17 104.175)
+					(xy 107.17 103.825) (xy 106.995 103.825) (xy 106.995 103.65) (xy 106.82 103.65) (xy 106.82 103.825)
+					(xy 106.645 103.825) (xy 106.47 103.825) (xy 106.47 103.65) (xy 106.645 103.65) (xy 106.645 103.475)
+					(xy 107.17 103.475)
+				)
+			)
+			(polygon
+				(pts
+					(xy 105.945 104.7) (xy 105.945 104.525) (xy 106.12 104.525) (xy 106.12 103.475) (xy 105.77 103.475)
+					(xy 105.77 104.525) (xy 105.245 104.525) (xy 105.245 103.475) (xy 104.895 103.475) (xy 104.895 104.525)
+					(xy 105.07 104.525) (xy 105.07 104.7)
+				)
+			)
+			(polygon
+				(pts
+					(xy 104.72 104.7) (xy 103.845 104.7) (xy 103.845 104.525) (xy 103.67 104.525) (xy 103.67 104.35)
+					(xy 103.495 104.35) (xy 103.495 103.825) (xy 103.67 103.825) (xy 103.845 103.825) (xy 103.845 104.35)
+					(xy 104.02 104.35) (xy 104.02 104.525) (xy 104.37 104.525) (xy 104.37 103.65) (xy 104.02 103.65)
+					(xy 104.02 103.825) (xy 103.845 103.825) (xy 103.67 103.825) (xy 103.67 103.65) (xy 103.845 103.65)
+					(xy 103.845 103.475) (xy 104.72 103.475)
+				)
+			)
+			(polygon
+				(pts
+					(xy 103.145 104.7) (xy 103.145 104.525) (xy 102.795 104.525) (xy 102.795 103.65) (xy 103.145 103.65)
+					(xy 103.145 103.475) (xy 102.095 103.475) (xy 102.095 103.65) (xy 102.445 103.65) (xy 102.445 104.525)
+					(xy 102.095 104.525) (xy 102.095 104.7)
+				)
+			)
+			(polygon
+				(pts
+					(xy 101.745 103.65) (xy 101.92 103.65) (xy 101.92 104.525) (xy 101.745 104.525) (xy 101.745 104.7)
+					(xy 100.87 104.7) (xy 100.87 104.525) (xy 101.045 104.525) (xy 101.57 104.525) (xy 101.57 103.65)
+					(xy 101.045 103.65) (xy 101.045 104.525) (xy 100.87 104.525) (xy 100.695 104.525) (xy 100.695 103.65)
+					(xy 100.87 103.65) (xy 100.87 103.475) (xy 101.745 103.475)
+				)
+			)
+		)
+	)
 	(gr_text "Isaac Olson 2027"
-		(at 111.68 122.6 0)
+		(at 111.68 122.7 0)
 		(layer "B.SilkS")
 		(uuid "9e6f5679-4acf-4bb5-8d9c-0a2823bebe9e")
 		(effects
 			(font
 				(face "Press Start 2P")
-				(size 0.914 0.914)
+				(size 1 1)
 				(thickness 0.15)
 			)
 			(justify mirror)
@@ -73227,128 +73223,116 @@
 		(render_cache "Isaac Olson 2027" 0
 			(polygon
 				(pts
-					(xy 121.75685 122.81936) (xy 121.75685 122.65941) (xy 121.43695 122.65941) (xy 121.43695 121.85966)
-					(xy 121.75685 121.85966) (xy 121.75685 121.69971) (xy 120.79715 121.69971) (xy 120.79715 121.85966)
-					(xy 121.11705 121.85966) (xy 121.11705 122.65941) (xy 120.79715 122.65941) (xy 120.79715 122.81936)
+					(xy 122.705 122.94) (xy 122.705 122.765) (xy 122.355 122.765) (xy 122.355 121.89) (xy 122.705 121.89)
+					(xy 122.705 121.715) (xy 121.655 121.715) (xy 121.655 121.89) (xy 122.005 121.89) (xy 122.005 122.765)
+					(xy 121.655 122.765) (xy 121.655 122.94)
 				)
 			)
 			(polygon
 				(pts
-					(xy 120.6372 122.81936) (xy 120.6372 122.65941) (xy 119.83745 122.65941) (xy 119.83745 122.49946)
-					(xy 120.47725 122.49946) (xy 120.47725 122.33951) (xy 120.6372 122.33951) (xy 120.6372 122.17956)
-					(xy 120.47725 122.17956) (xy 120.47725 122.01961) (xy 119.6775 122.01961) (xy 119.6775 122.17956)
-					(xy 120.3173 122.17956) (xy 120.3173 122.33951) (xy 119.6775 122.33951) (xy 119.6775 122.49946)
-					(xy 119.51755 122.49946) (xy 119.51755 122.65941) (xy 119.6775 122.65941) (xy 119.6775 122.81936)
+					(xy 121.48 122.94) (xy 121.48 122.765) (xy 120.605 122.765) (xy 120.605 122.59) (xy 121.305 122.59)
+					(xy 121.305 122.415) (xy 121.48 122.415) (xy 121.48 122.24) (xy 121.305 122.24) (xy 121.305 122.065)
+					(xy 120.43 122.065) (xy 120.43 122.24) (xy 121.13 122.24) (xy 121.13 122.415) (xy 120.43 122.415)
+					(xy 120.43 122.59) (xy 120.255 122.59) (xy 120.255 122.765) (xy 120.43 122.765) (xy 120.43 122.94)
 				)
 			)
 			(polygon
 				(pts
-					(xy 119.19765 122.17956) (xy 118.55785 122.17956) (xy 118.55785 122.33951) (xy 119.19765 122.33951)
-					(xy 119.19765 122.49946) (xy 119.3576 122.49946) (xy 119.3576 122.65941) (xy 119.19765 122.65941)
-					(xy 119.19765 122.81936) (xy 118.23795 122.81936) (xy 118.23795 122.65941) (xy 118.55785 122.65941)
-					(xy 119.0377 122.65941) (xy 119.0377 122.49946) (xy 118.55785 122.49946) (xy 118.55785 122.65941)
-					(xy 118.23795 122.65941) (xy 118.23795 122.17956) (xy 118.3979 122.17956) (xy 118.3979 122.01961)
-					(xy 119.19765 122.01961)
+					(xy 119.905 122.24) (xy 119.205 122.24) (xy 119.205 122.415) (xy 119.905 122.415) (xy 119.905 122.59)
+					(xy 120.08 122.59) (xy 120.08 122.765) (xy 119.905 122.765) (xy 119.905 122.94) (xy 118.855 122.94)
+					(xy 118.855 122.765) (xy 119.205 122.765) (xy 119.73 122.765) (xy 119.73 122.59) (xy 119.205 122.59)
+					(xy 119.205 122.765) (xy 118.855 122.765) (xy 118.855 122.24) (xy 119.03 122.24) (xy 119.03 122.065)
+					(xy 119.905 122.065)
 				)
 			)
 			(polygon
 				(pts
-					(xy 117.91805 122.17956) (xy 117.27825 122.17956) (xy 117.27825 122.33951) (xy 117.91805 122.33951)
-					(xy 117.91805 122.49946) (xy 118.078 122.49946) (xy 118.078 122.65941) (xy 117.91805 122.65941)
-					(xy 117.91805 122.81936) (xy 116.95835 122.81936) (xy 116.95835 122.65941) (xy 117.27825 122.65941)
-					(xy 117.7581 122.65941) (xy 117.7581 122.49946) (xy 117.27825 122.49946) (xy 117.27825 122.65941)
-					(xy 116.95835 122.65941) (xy 116.95835 122.17956) (xy 117.1183 122.17956) (xy 117.1183 122.01961)
-					(xy 117.91805 122.01961)
+					(xy 118.505 122.24) (xy 117.805 122.24) (xy 117.805 122.415) (xy 118.505 122.415) (xy 118.505 122.59)
+					(xy 118.68 122.59) (xy 118.68 122.765) (xy 118.505 122.765) (xy 118.505 122.94) (xy 117.455 122.94)
+					(xy 117.455 122.765) (xy 117.805 122.765) (xy 118.33 122.765) (xy 118.33 122.59) (xy 117.805 122.59)
+					(xy 117.805 122.765) (xy 117.455 122.765) (xy 117.455 122.24) (xy 117.63 122.24) (xy 117.63 122.065)
+					(xy 118.505 122.065)
 				)
 			)
 			(polygon
 				(pts
-					(xy 116.63845 122.81936) (xy 116.63845 122.65941) (xy 116.7984 122.65941) (xy 116.7984 122.17956)
-					(xy 116.63845 122.17956) (xy 116.63845 122.01961) (xy 115.67875 122.01961) (xy 115.67875 122.17956)
-					(xy 116.4785 122.17956) (xy 116.4785 122.65941) (xy 115.67875 122.65941) (xy 115.67875 122.81936)
+					(xy 117.105 122.94) (xy 117.105 122.765) (xy 117.28 122.765) (xy 117.28 122.24) (xy 117.105 122.24)
+					(xy 117.105 122.065) (xy 116.055 122.065) (xy 116.055 122.24) (xy 116.93 122.24) (xy 116.93 122.765)
+					(xy 116.055 122.765) (xy 116.055 122.94)
 				)
 			)
 			(polygon
 				(pts
-					(xy 114.07925 121.85966) (xy 114.2392 121.85966) (xy 114.2392 122.65941) (xy 114.07925 122.65941)
-					(xy 114.07925 122.81936) (xy 113.2795 122.81936) (xy 113.2795 122.65941) (xy 113.43945 122.65941)
-					(xy 113.9193 122.65941) (xy 113.9193 121.85966) (xy 113.43945 121.85966) (xy 113.43945 122.65941)
-					(xy 113.2795 122.65941) (xy 113.11955 122.65941) (xy 113.11955 121.85966) (xy 113.2795 121.85966)
-					(xy 113.2795 121.69971) (xy 114.07925 121.69971)
+					(xy 114.305 121.89) (xy 114.48 121.89) (xy 114.48 122.765) (xy 114.305 122.765) (xy 114.305 122.94)
+					(xy 113.43 122.94) (xy 113.43 122.765) (xy 113.605 122.765) (xy 114.13 122.765) (xy 114.13 121.89)
+					(xy 113.605 121.89) (xy 113.605 122.765) (xy 113.43 122.765) (xy 113.255 122.765) (xy 113.255 121.89)
+					(xy 113.43 121.89) (xy 113.43 121.715) (xy 114.305 121.715)
 				)
 			)
 			(polygon
 				(pts
-					(xy 112.79965 122.81936) (xy 112.79965 122.65941) (xy 112.47975 122.65941) (xy 112.47975 121.85966)
-					(xy 112.6397 121.85966) (xy 112.6397 121.69971) (xy 112.15985 121.69971) (xy 112.15985 122.65941)
-					(xy 111.83995 122.65941) (xy 111.83995 122.81936)
+					(xy 112.905 122.94) (xy 112.905 122.765) (xy 112.555 122.765) (xy 112.555 121.89) (xy 112.73 121.89)
+					(xy 112.73 121.715) (xy 112.205 121.715) (xy 112.205 122.765) (xy 111.855 122.765) (xy 111.855 122.94)
 				)
 			)
 			(polygon
 				(pts
-					(xy 111.68 122.81936) (xy 111.68 122.65941) (xy 110.88025 122.65941) (xy 110.88025 122.49946) (xy 111.52005 122.49946)
-					(xy 111.52005 122.33951) (xy 111.68 122.33951) (xy 111.68 122.17956) (xy 111.52005 122.17956) (xy 111.52005 122.01961)
-					(xy 110.7203 122.01961) (xy 110.7203 122.17956) (xy 111.3601 122.17956) (xy 111.3601 122.33951)
-					(xy 110.7203 122.33951) (xy 110.7203 122.49946) (xy 110.56035 122.49946) (xy 110.56035 122.65941)
-					(xy 110.7203 122.65941) (xy 110.7203 122.81936)
+					(xy 111.68 122.94) (xy 111.68 122.765) (xy 110.805 122.765) (xy 110.805 122.59) (xy 111.505 122.59)
+					(xy 111.505 122.415) (xy 111.68 122.415) (xy 111.68 122.24) (xy 111.505 122.24) (xy 111.505 122.065)
+					(xy 110.63 122.065) (xy 110.63 122.24) (xy 111.33 122.24) (xy 111.33 122.415) (xy 110.63 122.415)
+					(xy 110.63 122.59) (xy 110.455 122.59) (xy 110.455 122.765) (xy 110.63 122.765) (xy 110.63 122.94)
 				)
 			)
 			(polygon
 				(pts
-					(xy 110.24045 122.17956) (xy 110.4004 122.17956) (xy 110.4004 122.65941) (xy 110.24045 122.65941)
-					(xy 110.24045 122.81936) (xy 109.4407 122.81936) (xy 109.4407 122.65941) (xy 109.60065 122.65941)
-					(xy 110.0805 122.65941) (xy 110.0805 122.17956) (xy 109.60065 122.17956) (xy 109.60065 122.65941)
-					(xy 109.4407 122.65941) (xy 109.28075 122.65941) (xy 109.28075 122.17956) (xy 109.4407 122.17956)
-					(xy 109.4407 122.01961) (xy 110.24045 122.01961)
+					(xy 110.105 122.24) (xy 110.28 122.24) (xy 110.28 122.765) (xy 110.105 122.765) (xy 110.105 122.94)
+					(xy 109.23 122.94) (xy 109.23 122.765) (xy 109.405 122.765) (xy 109.93 122.765) (xy 109.93 122.24)
+					(xy 109.405 122.24) (xy 109.405 122.765) (xy 109.23 122.765) (xy 109.055 122.765) (xy 109.055 122.24)
+					(xy 109.23 122.24) (xy 109.23 122.065) (xy 110.105 122.065)
 				)
 			)
 			(polygon
 				(pts
-					(xy 109.1208 122.81936) (xy 109.1208 122.01961) (xy 108.1611 122.01961) (xy 108.1611 122.17956)
-					(xy 108.00115 122.17956) (xy 108.00115 122.81936) (xy 108.32105 122.81936) (xy 108.32105 122.17956)
-					(xy 108.8009 122.17956) (xy 108.8009 122.81936)
+					(xy 108.88 122.94) (xy 108.88 122.065) (xy 107.83 122.065) (xy 107.83 122.24) (xy 107.655 122.24)
+					(xy 107.655 122.94) (xy 108.005 122.94) (xy 108.005 122.24) (xy 108.53 122.24) (xy 108.53 122.94)
 				)
 			)
 			(polygon
 				(pts
-					(xy 106.5616 122.81936) (xy 106.5616 122.49946) (xy 106.40165 122.49946) (xy 106.40165 122.33951)
-					(xy 106.2417 122.33951) (xy 106.2417 122.17956) (xy 105.9218 122.17956) (xy 105.9218 122.01961)
-					(xy 105.76185 122.01961) (xy 105.76185 121.85966) (xy 106.2417 121.85966) (xy 106.2417 122.01961)
-					(xy 106.5616 122.01961) (xy 106.5616 121.85966) (xy 106.40165 121.85966) (xy 106.40165 121.69971)
-					(xy 105.6019 121.69971) (xy 105.6019 121.85966) (xy 105.44195 121.85966) (xy 105.44195 122.17956)
-					(xy 105.6019 122.17956) (xy 105.6019 122.33951) (xy 105.76185 122.33951) (xy 105.76185 122.49946)
-					(xy 106.08175 122.49946) (xy 106.08175 122.65941) (xy 105.44195 122.65941) (xy 105.44195 122.81936)
+					(xy 106.08 122.94) (xy 106.08 122.59) (xy 105.905 122.59) (xy 105.905 122.415) (xy 105.73 122.415)
+					(xy 105.73 122.24) (xy 105.38 122.24) (xy 105.38 122.065) (xy 105.205 122.065) (xy 105.205 121.89)
+					(xy 105.73 121.89) (xy 105.73 122.065) (xy 106.08 122.065) (xy 106.08 121.89) (xy 105.905 121.89)
+					(xy 105.905 121.715) (xy 105.03 121.715) (xy 105.03 121.89) (xy 104.855 121.89) (xy 104.855 122.24)
+					(xy 105.03 122.24) (xy 105.03 122.415) (xy 105.205 122.415) (xy 105.205 122.59) (xy 105.555 122.59)
+					(xy 105.555 122.765) (xy 104.855 122.765) (xy 104.855 122.94)
 				)
 			)
 			(polygon
 				(pts
-					(xy 104.9621 121.85966) (xy 104.6422 121.85966) (xy 104.6422 122.01961) (xy 104.48225 122.01961)
-					(xy 104.48225 122.65941) (xy 104.80215 122.65941) (xy 104.80215 122.49946) (xy 104.9621 122.49946)
-					(xy 104.9621 121.85966) (xy 105.12205 121.85966) (xy 105.12205 122.01961) (xy 105.282 122.01961)
-					(xy 105.282 122.49946) (xy 105.12205 122.49946) (xy 105.12205 122.65941) (xy 104.9621 122.65941)
-					(xy 104.9621 122.81936) (xy 104.48225 122.81936) (xy 104.48225 122.65941) (xy 104.3223 122.65941)
-					(xy 104.3223 122.49946) (xy 104.16235 122.49946) (xy 104.16235 122.01961) (xy 104.3223 122.01961)
-					(xy 104.3223 121.85966) (xy 104.48225 121.85966) (xy 104.48225 121.69971) (xy 104.9621 121.69971)
+					(xy 104.33 121.89) (xy 103.98 121.89) (xy 103.98 122.065) (xy 103.805 122.065) (xy 103.805 122.765)
+					(xy 104.155 122.765) (xy 104.155 122.59) (xy 104.33 122.59) (xy 104.33 121.89) (xy 104.505 121.89)
+					(xy 104.505 122.065) (xy 104.68 122.065) (xy 104.68 122.59) (xy 104.505 122.59) (xy 104.505 122.765)
+					(xy 104.33 122.765) (xy 104.33 122.94) (xy 103.805 122.94) (xy 103.805 122.765) (xy 103.63 122.765)
+					(xy 103.63 122.59) (xy 103.455 122.59) (xy 103.455 122.065) (xy 103.63 122.065) (xy 103.63 121.89)
+					(xy 103.805 121.89) (xy 103.805 121.715) (xy 104.33 121.715)
 				)
 			)
 			(polygon
 				(pts
-					(xy 104.0024 122.81936) (xy 104.0024 122.49946) (xy 103.84245 122.49946) (xy 103.84245 122.33951)
-					(xy 103.6825 122.33951) (xy 103.6825 122.17956) (xy 103.3626 122.17956) (xy 103.3626 122.01961)
-					(xy 103.20265 122.01961) (xy 103.20265 121.85966) (xy 103.6825 121.85966) (xy 103.6825 122.01961)
-					(xy 104.0024 122.01961) (xy 104.0024 121.85966) (xy 103.84245 121.85966) (xy 103.84245 121.69971)
-					(xy 103.0427 121.69971) (xy 103.0427 121.85966) (xy 102.88275 121.85966) (xy 102.88275 122.17956)
-					(xy 103.0427 122.17956) (xy 103.0427 122.33951) (xy 103.20265 122.33951) (xy 103.20265 122.49946)
-					(xy 103.52255 122.49946) (xy 103.52255 122.65941) (xy 102.88275 122.65941) (xy 102.88275 122.81936)
+					(xy 103.28 122.94) (xy 103.28 122.59) (xy 103.105 122.59) (xy 103.105 122.415) (xy 102.93 122.415)
+					(xy 102.93 122.24) (xy 102.58 122.24) (xy 102.58 122.065) (xy 102.405 122.065) (xy 102.405 121.89)
+					(xy 102.93 121.89) (xy 102.93 122.065) (xy 103.28 122.065) (xy 103.28 121.89) (xy 103.105 121.89)
+					(xy 103.105 121.715) (xy 102.23 121.715) (xy 102.23 121.89) (xy 102.055 121.89) (xy 102.055 122.24)
+					(xy 102.23 122.24) (xy 102.23 122.415) (xy 102.405 122.415) (xy 102.405 122.59) (xy 102.755 122.59)
+					(xy 102.755 122.765) (xy 102.055 122.765) (xy 102.055 122.94)
 				)
 			)
 			(polygon
 				(pts
-					(xy 102.4029 122.81936) (xy 102.4029 122.33951) (xy 102.24295 122.33951) (xy 102.24295 122.17956)
-					(xy 102.083 122.17956) (xy 102.083 122.01961) (xy 101.92305 122.01961) (xy 101.92305 121.85966)
-					(xy 102.4029 121.85966) (xy 102.4029 122.01961) (xy 102.7228 122.01961) (xy 102.7228 121.69971)
-					(xy 101.60315 121.69971) (xy 101.60315 122.01961) (xy 101.7631 122.01961) (xy 101.7631 122.17956)
-					(xy 101.92305 122.17956) (xy 101.92305 122.33951) (xy 102.083 122.33951) (xy 102.083 122.81936)
+					(xy 101.53 122.94) (xy 101.53 122.415) (xy 101.355 122.415) (xy 101.355 122.24) (xy 101.18 122.24)
+					(xy 101.18 122.065) (xy 101.005 122.065) (xy 101.005 121.89) (xy 101.53 121.89) (xy 101.53 122.065)
+					(xy 101.88 122.065) (xy 101.88 121.715) (xy 100.655 121.715) (xy 100.655 122.065) (xy 100.83 122.065)
+					(xy 100.83 122.24) (xy 101.005 122.24) (xy 101.005 122.415) (xy 101.18 122.415) (xy 101.18 122.94)
 				)
 			)
 		)
@@ -73360,7 +73344,7 @@
 		(effects
 			(font
 				(face "Press Start 2P")
-				(size 0.914 0.914)
+				(size 1 1)
 				(thickness 0.15)
 			)
 			(justify mirror)
@@ -73368,29 +73352,27 @@
 		(render_cache "GND" 0
 			(polygon
 				(pts
-					(xy 124.2795 86.35936) (xy 124.2795 86.19941) (xy 124.43945 86.19941) (xy 124.43945 86.03946) (xy 124.5994 86.03946)
-					(xy 124.5994 85.55961) (xy 124.43945 85.55961) (xy 124.43945 85.39966) (xy 124.2795 85.39966) (xy 124.2795 85.23971)
-					(xy 123.47975 85.23971) (xy 123.47975 85.39966) (xy 124.11955 85.39966) (xy 124.11955 85.55961)
-					(xy 124.2795 85.55961) (xy 124.2795 86.03946) (xy 124.11955 86.03946) (xy 124.11955 86.19941) (xy 123.79965 86.19941)
-					(xy 123.79965 85.87951) (xy 123.9596 85.87951) (xy 123.9596 85.71956) (xy 123.47975 85.71956) (xy 123.47975 86.35936)
+					(xy 124.43 86.38) (xy 124.43 86.205) (xy 124.605 86.205) (xy 124.605 86.03) (xy 124.78 86.03) (xy 124.78 85.505)
+					(xy 124.605 85.505) (xy 124.605 85.33) (xy 124.43 85.33) (xy 124.43 85.155) (xy 123.555 85.155)
+					(xy 123.555 85.33) (xy 124.255 85.33) (xy 124.255 85.505) (xy 124.43 85.505) (xy 124.43 86.03)
+					(xy 124.255 86.03) (xy 124.255 86.205) (xy 123.905 86.205) (xy 123.905 85.855) (xy 124.08 85.855)
+					(xy 124.08 85.68) (xy 123.555 85.68) (xy 123.555 86.38)
 				)
 			)
 			(polygon
 				(pts
-					(xy 123.3198 86.35936) (xy 123.3198 85.23971) (xy 122.9999 85.23971) (xy 122.9999 85.39966) (xy 122.83995 85.39966)
-					(xy 122.83995 85.55961) (xy 122.68 85.55961) (xy 122.68 85.71956) (xy 122.52005 85.71956) (xy 122.52005 85.23971)
-					(xy 122.20015 85.23971) (xy 122.20015 86.35936) (xy 122.52005 86.35936) (xy 122.52005 86.03946)
-					(xy 122.68 86.03946) (xy 122.68 85.87951) (xy 122.83995 85.87951) (xy 122.83995 85.71956) (xy 122.9999 85.71956)
-					(xy 122.9999 86.35936)
+					(xy 123.38 86.38) (xy 123.38 85.155) (xy 123.03 85.155) (xy 123.03 85.33) (xy 122.855 85.33) (xy 122.855 85.505)
+					(xy 122.68 85.505) (xy 122.68 85.68) (xy 122.505 85.68) (xy 122.505 85.155) (xy 122.155 85.155)
+					(xy 122.155 86.38) (xy 122.505 86.38) (xy 122.505 86.03) (xy 122.68 86.03) (xy 122.68 85.855) (xy 122.855 85.855)
+					(xy 122.855 85.68) (xy 123.03 85.68) (xy 123.03 86.38)
 				)
 			)
 			(polygon
 				(pts
-					(xy 122.0402 86.35936) (xy 121.24045 86.35936) (xy 121.24045 86.19941) (xy 121.0805 86.19941) (xy 121.0805 86.03946)
-					(xy 120.92055 86.03946) (xy 120.92055 85.55961) (xy 121.0805 85.55961) (xy 121.24045 85.55961)
-					(xy 121.24045 86.03946) (xy 121.4004 86.03946) (xy 121.4004 86.19941) (xy 121.7203 86.19941) (xy 121.7203 85.39966)
-					(xy 121.4004 85.39966) (xy 121.4004 85.55961) (xy 121.24045 85.55961) (xy 121.0805 85.55961) (xy 121.0805 85.39966)
-					(xy 121.24045 85.39966) (xy 121.24045 85.23971) (xy 122.0402 85.23971)
+					(xy 121.98 86.38) (xy 121.105 86.38) (xy 121.105 86.205) (xy 120.93 86.205) (xy 120.93 86.03) (xy 120.755 86.03)
+					(xy 120.755 85.505) (xy 120.93 85.505) (xy 121.105 85.505) (xy 121.105 86.03) (xy 121.28 86.03)
+					(xy 121.28 86.205) (xy 121.63 86.205) (xy 121.63 85.33) (xy 121.28 85.33) (xy 121.28 85.505) (xy 121.105 85.505)
+					(xy 120.93 85.505) (xy 120.93 85.33) (xy 121.105 85.33) (xy 121.105 85.155) (xy 121.98 85.155)
 				)
 			)
 		)
@@ -73402,7 +73384,7 @@
 		(effects
 			(font
 				(face "Press Start 2P")
-				(size 0.914 0.914)
+				(size 1 1)
 				(thickness 0.15)
 			)
 			(justify mirror)
@@ -73410,37 +73392,34 @@
 		(render_cache "DATA" 0
 			(polygon
 				(pts
-					(xy 132.5292 89.15936) (xy 131.72945 89.15936) (xy 131.72945 88.99941) (xy 131.5695 88.99941) (xy 131.5695 88.83946)
-					(xy 131.40955 88.83946) (xy 131.40955 88.35961) (xy 131.5695 88.35961) (xy 131.72945 88.35961)
-					(xy 131.72945 88.83946) (xy 131.8894 88.83946) (xy 131.8894 88.99941) (xy 132.2093 88.99941) (xy 132.2093 88.19966)
-					(xy 131.8894 88.19966) (xy 131.8894 88.35961) (xy 131.72945 88.35961) (xy 131.5695 88.35961) (xy 131.5695 88.19966)
-					(xy 131.72945 88.19966) (xy 131.72945 88.03971) (xy 132.5292 88.03971)
+					(xy 132.77 89.18) (xy 131.895 89.18) (xy 131.895 89.005) (xy 131.72 89.005) (xy 131.72 88.83) (xy 131.545 88.83)
+					(xy 131.545 88.305) (xy 131.72 88.305) (xy 131.895 88.305) (xy 131.895 88.83) (xy 132.07 88.83)
+					(xy 132.07 89.005) (xy 132.42 89.005) (xy 132.42 88.13) (xy 132.07 88.13) (xy 132.07 88.305) (xy 131.895 88.305)
+					(xy 131.72 88.305) (xy 131.72 88.13) (xy 131.895 88.13) (xy 131.895 87.955) (xy 132.77 87.955)
 				)
 			)
 			(polygon
 				(pts
-					(xy 130.9297 88.19966) (xy 131.08965 88.19966) (xy 131.08965 88.35961) (xy 131.2496 88.35961) (xy 131.2496 89.15936)
-					(xy 130.9297 89.15936) (xy 130.9297 88.83946) (xy 130.44985 88.83946) (xy 130.44985 89.15936) (xy 130.12995 89.15936)
-					(xy 130.12995 88.35961) (xy 130.2899 88.35961) (xy 130.44985 88.35961) (xy 130.44985 88.67951)
-					(xy 130.9297 88.67951) (xy 130.9297 88.35961) (xy 130.76975 88.35961) (xy 130.76975 88.19966) (xy 130.6098 88.19966)
-					(xy 130.6098 88.35961) (xy 130.44985 88.35961) (xy 130.2899 88.35961) (xy 130.2899 88.19966) (xy 130.44985 88.19966)
-					(xy 130.44985 88.03971) (xy 130.9297 88.03971)
+					(xy 131.02 88.13) (xy 131.195 88.13) (xy 131.195 88.305) (xy 131.37 88.305) (xy 131.37 89.18) (xy 131.02 89.18)
+					(xy 131.02 88.83) (xy 130.495 88.83) (xy 130.495 89.18) (xy 130.145 89.18) (xy 130.145 88.305)
+					(xy 130.32 88.305) (xy 130.495 88.305) (xy 130.495 88.655) (xy 131.02 88.655) (xy 131.02 88.305)
+					(xy 130.845 88.305) (xy 130.845 88.13) (xy 130.67 88.13) (xy 130.67 88.305) (xy 130.495 88.305)
+					(xy 130.32 88.305) (xy 130.32 88.13) (xy 130.495 88.13) (xy 130.495 87.955) (xy 131.02 87.955)
 				)
 			)
 			(polygon
 				(pts
-					(xy 129.49015 89.15936) (xy 129.49015 88.19966) (xy 129.81005 88.19966) (xy 129.81005 88.03971)
-					(xy 128.85035 88.03971) (xy 128.85035 88.19966) (xy 129.17025 88.19966) (xy 129.17025 89.15936)
+					(xy 129.445 89.18) (xy 129.445 88.13) (xy 129.795 88.13) (xy 129.795 87.955) (xy 128.745 87.955)
+					(xy 128.745 88.13) (xy 129.095 88.13) (xy 129.095 89.18)
 				)
 			)
 			(polygon
 				(pts
-					(xy 128.3705 88.19966) (xy 128.53045 88.19966) (xy 128.53045 88.35961) (xy 128.6904 88.35961) (xy 128.6904 89.15936)
-					(xy 128.3705 89.15936) (xy 128.3705 88.83946) (xy 127.89065 88.83946) (xy 127.89065 89.15936) (xy 127.57075 89.15936)
-					(xy 127.57075 88.35961) (xy 127.7307 88.35961) (xy 127.89065 88.35961) (xy 127.89065 88.67951)
-					(xy 128.3705 88.67951) (xy 128.3705 88.35961) (xy 128.21055 88.35961) (xy 128.21055 88.19966) (xy 128.0506 88.19966)
-					(xy 128.0506 88.35961) (xy 127.89065 88.35961) (xy 127.7307 88.35961) (xy 127.7307 88.19966) (xy 127.89065 88.19966)
-					(xy 127.89065 88.03971) (xy 128.3705 88.03971)
+					(xy 128.22 88.13) (xy 128.395 88.13) (xy 128.395 88.305) (xy 128.57 88.305) (xy 128.57 89.18) (xy 128.22 89.18)
+					(xy 128.22 88.83) (xy 127.695 88.83) (xy 127.695 89.18) (xy 127.345 89.18) (xy 127.345 88.305)
+					(xy 127.52 88.305) (xy 127.695 88.305) (xy 127.695 88.655) (xy 128.22 88.655) (xy 128.22 88.305)
+					(xy 128.045 88.305) (xy 128.045 88.13) (xy 127.87 88.13) (xy 127.87 88.305) (xy 127.695 88.305)
+					(xy 127.52 88.305) (xy 127.52 88.13) (xy 127.695 88.13) (xy 127.695 87.955) (xy 128.22 87.955)
 				)
 			)
 		)
@@ -73452,7 +73431,7 @@
 		(effects
 			(font
 				(face "Press Start 2P")
-				(size 0.914 0.914)
+				(size 1 1)
 				(thickness 0.15)
 			)
 			(justify mirror)
@@ -73460,19 +73439,19 @@
 		(render_cache "5V" 0
 			(polygon
 				(pts
-					(xy 137.73965 86.35936) (xy 137.73965 86.19941) (xy 137.8996 86.19941) (xy 137.8996 86.03946) (xy 137.5797 86.03946)
-					(xy 137.5797 86.19941) (xy 137.09985 86.19941) (xy 137.09985 85.71956) (xy 137.8996 85.71956) (xy 137.8996 85.23971)
-					(xy 136.9399 85.23971) (xy 136.9399 85.39966) (xy 137.5797 85.39966) (xy 137.5797 85.55961) (xy 136.9399 85.55961)
-					(xy 136.9399 85.71956) (xy 136.77995 85.71956) (xy 136.77995 86.19941) (xy 136.9399 86.19941) (xy 136.9399 86.35936)
+					(xy 137.845 86.38) (xy 137.845 86.205) (xy 138.02 86.205) (xy 138.02 86.03) (xy 137.67 86.03) (xy 137.67 86.205)
+					(xy 137.145 86.205) (xy 137.145 85.68) (xy 138.02 85.68) (xy 138.02 85.155) (xy 136.97 85.155)
+					(xy 136.97 85.33) (xy 137.67 85.33) (xy 137.67 85.505) (xy 136.97 85.505) (xy 136.97 85.68) (xy 136.795 85.68)
+					(xy 136.795 86.205) (xy 136.97 86.205) (xy 136.97 86.38)
 				)
 			)
 			(polygon
 				(pts
-					(xy 136.14015 86.35936) (xy 136.14015 86.19941) (xy 136.3001 86.19941) (xy 136.3001 86.03946) (xy 136.46005 86.03946)
-					(xy 136.46005 85.87951) (xy 136.62 85.87951) (xy 136.62 85.23971) (xy 136.3001 85.23971) (xy 136.3001 85.71956)
-					(xy 136.14015 85.71956) (xy 136.14015 85.87951) (xy 135.9802 85.87951) (xy 135.9802 85.71956) (xy 135.82025 85.71956)
-					(xy 135.82025 85.23971) (xy 135.50035 85.23971) (xy 135.50035 85.87951) (xy 135.6603 85.87951)
-					(xy 135.6603 86.03946) (xy 135.82025 86.03946) (xy 135.82025 86.19941) (xy 135.9802 86.19941) (xy 135.9802 86.35936)
+					(xy 136.095 86.38) (xy 136.095 86.205) (xy 136.27 86.205) (xy 136.27 86.03) (xy 136.445 86.03)
+					(xy 136.445 85.855) (xy 136.62 85.855) (xy 136.62 85.155) (xy 136.27 85.155) (xy 136.27 85.68)
+					(xy 136.095 85.68) (xy 136.095 85.855) (xy 135.92 85.855) (xy 135.92 85.68) (xy 135.745 85.68)
+					(xy 135.745 85.155) (xy 135.395 85.155) (xy 135.395 85.855) (xy 135.57 85.855) (xy 135.57 86.03)
+					(xy 135.745 86.03) (xy 135.745 86.205) (xy 135.92 86.205) (xy 135.92 86.38)
 				)
 			)
 		)
@@ -73484,7 +73463,7 @@
 		(effects
 			(font
 				(face "Press Start 2P")
-				(size 0.914 0.914)
+				(size 1 1)
 				(thickness 0.15)
 			)
 			(justify mirror)
@@ -73492,179 +73471,168 @@
 		(render_cache "USB-C PD 20 V, 3 A / 5 A" 0
 			(polygon
 				(pts
-					(xy 161.76525 122.25936) (xy 161.76525 122.09941) (xy 161.9252 122.09941) (xy 161.9252 121.13971)
-					(xy 161.6053 121.13971) (xy 161.6053 122.09941) (xy 161.12545 122.09941) (xy 161.12545 121.13971)
-					(xy 160.80555 121.13971) (xy 160.80555 122.09941) (xy 160.9655 122.09941) (xy 160.9655 122.25936)
+					(xy 163.195 122.28) (xy 163.195 122.105) (xy 163.37 122.105) (xy 163.37 121.055) (xy 163.02 121.055)
+					(xy 163.02 122.105) (xy 162.495 122.105) (xy 162.495 121.055) (xy 162.145 121.055) (xy 162.145 122.105)
+					(xy 162.32 122.105) (xy 162.32 122.28)
 				)
 			)
 			(polygon
 				(pts
-					(xy 160.48565 122.25936) (xy 160.48565 122.09941) (xy 160.6456 122.09941) (xy 160.6456 121.93946)
-					(xy 160.3257 121.93946) (xy 160.3257 122.09941) (xy 159.84585 122.09941) (xy 159.84585 121.77951)
-					(xy 160.48565 121.77951) (xy 160.48565 121.61956) (xy 160.6456 121.61956) (xy 160.6456 121.29966)
-					(xy 160.48565 121.29966) (xy 160.48565 121.13971) (xy 159.6859 121.13971) (xy 159.6859 121.29966)
-					(xy 159.52595 121.29966) (xy 159.52595 121.45961) (xy 159.84585 121.45961) (xy 159.84585 121.29966)
-					(xy 160.3257 121.29966) (xy 160.3257 121.61956) (xy 159.6859 121.61956) (xy 159.6859 121.77951)
-					(xy 159.52595 121.77951) (xy 159.52595 122.09941) (xy 159.6859 122.09941) (xy 159.6859 122.25936)
+					(xy 161.795 122.28) (xy 161.795 122.105) (xy 161.97 122.105) (xy 161.97 121.93) (xy 161.62 121.93)
+					(xy 161.62 122.105) (xy 161.095 122.105) (xy 161.095 121.755) (xy 161.795 121.755) (xy 161.795 121.58)
+					(xy 161.97 121.58) (xy 161.97 121.23) (xy 161.795 121.23) (xy 161.795 121.055) (xy 160.92 121.055)
+					(xy 160.92 121.23) (xy 160.745 121.23) (xy 160.745 121.405) (xy 161.095 121.405) (xy 161.095 121.23)
+					(xy 161.62 121.23) (xy 161.62 121.58) (xy 160.92 121.58) (xy 160.92 121.755) (xy 160.745 121.755)
+					(xy 160.745 122.105) (xy 160.92 122.105) (xy 160.92 122.28)
 				)
 			)
 			(polygon
 				(pts
-					(xy 159.366 122.25936) (xy 158.4063 122.25936) (xy 158.4063 122.09941) (xy 158.56625 122.09941)
-					(xy 159.0461 122.09941) (xy 159.0461 121.77951) (xy 158.56625 121.77951) (xy 158.56625 122.09941)
-					(xy 158.4063 122.09941) (xy 158.24635 122.09941) (xy 158.24635 121.77951) (xy 158.4063 121.77951)
-					(xy 158.4063 121.61956) (xy 158.56625 121.61956) (xy 159.0461 121.61956) (xy 159.0461 121.29966)
-					(xy 158.56625 121.29966) (xy 158.56625 121.61956) (xy 158.4063 121.61956) (xy 158.24635 121.61956)
-					(xy 158.24635 121.29966) (xy 158.4063 121.29966) (xy 158.4063 121.13971) (xy 159.366 121.13971)
+					(xy 160.57 122.28) (xy 159.52 122.28) (xy 159.52 122.105) (xy 159.695 122.105) (xy 160.22 122.105)
+					(xy 160.22 121.755) (xy 159.695 121.755) (xy 159.695 122.105) (xy 159.52 122.105) (xy 159.345 122.105)
+					(xy 159.345 121.755) (xy 159.52 121.755) (xy 159.52 121.58) (xy 159.695 121.58) (xy 160.22 121.58)
+					(xy 160.22 121.23) (xy 159.695 121.23) (xy 159.695 121.58) (xy 159.52 121.58) (xy 159.345 121.58)
+					(xy 159.345 121.23) (xy 159.52 121.23) (xy 159.52 121.055) (xy 160.57 121.055)
 				)
 			)
 			(polygon
 				(pts
-					(xy 157.92645 121.77951) (xy 157.92645 121.61956) (xy 156.96675 121.61956) (xy 156.96675 121.77951)
+					(xy 158.995 121.755) (xy 158.995 121.58) (xy 157.945 121.58) (xy 157.945 121.755)
 				)
 			)
 			(polygon
 				(pts
-					(xy 156.4869 122.25936) (xy 156.4869 122.09941) (xy 156.64685 122.09941) (xy 156.64685 121.93946)
-					(xy 156.8068 121.93946) (xy 156.8068 121.45961) (xy 156.64685 121.45961) (xy 156.64685 121.29966)
-					(xy 156.4869 121.29966) (xy 156.4869 121.13971) (xy 155.8471 121.13971) (xy 155.8471 121.29966)
-					(xy 155.68715 121.29966) (xy 155.68715 121.45961) (xy 156.00705 121.45961) (xy 156.00705 121.29966)
-					(xy 156.32695 121.29966) (xy 156.32695 121.45961) (xy 156.4869 121.45961) (xy 156.4869 121.93946)
-					(xy 156.32695 121.93946) (xy 156.32695 122.09941) (xy 156.00705 122.09941) (xy 156.00705 121.93946)
-					(xy 155.68715 121.93946) (xy 155.68715 122.09941) (xy 155.8471 122.09941) (xy 155.8471 122.25936)
+					(xy 157.42 122.28) (xy 157.42 122.105) (xy 157.595 122.105) (xy 157.595 121.93) (xy 157.77 121.93)
+					(xy 157.77 121.405) (xy 157.595 121.405) (xy 157.595 121.23) (xy 157.42 121.23) (xy 157.42 121.055)
+					(xy 156.72 121.055) (xy 156.72 121.23) (xy 156.545 121.23) (xy 156.545 121.405) (xy 156.895 121.405)
+					(xy 156.895 121.23) (xy 157.245 121.23) (xy 157.245 121.405) (xy 157.42 121.405) (xy 157.42 121.93)
+					(xy 157.245 121.93) (xy 157.245 122.105) (xy 156.895 122.105) (xy 156.895 121.93) (xy 156.545 121.93)
+					(xy 156.545 122.105) (xy 156.72 122.105) (xy 156.72 122.28)
 				)
 			)
 			(polygon
 				(pts
-					(xy 154.2476 122.25936) (xy 153.9277 122.25936) (xy 153.9277 121.93946) (xy 153.2879 121.93946)
-					(xy 153.2879 121.77951) (xy 153.44785 121.77951) (xy 153.9277 121.77951) (xy 153.9277 121.29966)
-					(xy 153.44785 121.29966) (xy 153.44785 121.77951) (xy 153.2879 121.77951) (xy 153.12795 121.77951)
-					(xy 153.12795 121.29966) (xy 153.2879 121.29966) (xy 153.2879 121.13971) (xy 154.2476 121.13971)
+					(xy 154.97 122.28) (xy 154.62 122.28) (xy 154.62 121.93) (xy 153.92 121.93) (xy 153.92 121.755)
+					(xy 154.095 121.755) (xy 154.62 121.755) (xy 154.62 121.23) (xy 154.095 121.23) (xy 154.095 121.755)
+					(xy 153.92 121.755) (xy 153.745 121.755) (xy 153.745 121.23) (xy 153.92 121.23) (xy 153.92 121.055)
+					(xy 154.97 121.055)
 				)
 			)
 			(polygon
 				(pts
-					(xy 152.968 122.25936) (xy 152.16825 122.25936) (xy 152.16825 122.09941) (xy 152.0083 122.09941)
-					(xy 152.0083 121.93946) (xy 151.84835 121.93946) (xy 151.84835 121.45961) (xy 152.0083 121.45961)
-					(xy 152.16825 121.45961) (xy 152.16825 121.93946) (xy 152.3282 121.93946) (xy 152.3282 122.09941)
-					(xy 152.6481 122.09941) (xy 152.6481 121.29966) (xy 152.3282 121.29966) (xy 152.3282 121.45961)
-					(xy 152.16825 121.45961) (xy 152.0083 121.45961) (xy 152.0083 121.29966) (xy 152.16825 121.29966)
-					(xy 152.16825 121.13971) (xy 152.968 121.13971)
+					(xy 153.57 122.28) (xy 152.695 122.28) (xy 152.695 122.105) (xy 152.52 122.105) (xy 152.52 121.93)
+					(xy 152.345 121.93) (xy 152.345 121.405) (xy 152.52 121.405) (xy 152.695 121.405) (xy 152.695 121.93)
+					(xy 152.87 121.93) (xy 152.87 122.105) (xy 153.22 122.105) (xy 153.22 121.23) (xy 152.87 121.23)
+					(xy 152.87 121.405) (xy 152.695 121.405) (xy 152.52 121.405) (xy 152.52 121.23) (xy 152.695 121.23)
+					(xy 152.695 121.055) (xy 153.57 121.055)
 				)
 			)
 			(polygon
 				(pts
-					(xy 150.4088 122.25936) (xy 150.4088 121.93946) (xy 150.24885 121.93946) (xy 150.24885 121.77951)
-					(xy 150.0889 121.77951) (xy 150.0889 121.61956) (xy 149.769 121.61956) (xy 149.769 121.45961) (xy 149.60905 121.45961)
-					(xy 149.60905 121.29966) (xy 150.0889 121.29966) (xy 150.0889 121.45961) (xy 150.4088 121.45961)
-					(xy 150.4088 121.29966) (xy 150.24885 121.29966) (xy 150.24885 121.13971) (xy 149.4491 121.13971)
-					(xy 149.4491 121.29966) (xy 149.28915 121.29966) (xy 149.28915 121.61956) (xy 149.4491 121.61956)
-					(xy 149.4491 121.77951) (xy 149.60905 121.77951) (xy 149.60905 121.93946) (xy 149.92895 121.93946)
-					(xy 149.92895 122.09941) (xy 149.28915 122.09941) (xy 149.28915 122.25936)
+					(xy 150.77 122.28) (xy 150.77 121.93) (xy 150.595 121.93) (xy 150.595 121.755) (xy 150.42 121.755)
+					(xy 150.42 121.58) (xy 150.07 121.58) (xy 150.07 121.405) (xy 149.895 121.405) (xy 149.895 121.23)
+					(xy 150.42 121.23) (xy 150.42 121.405) (xy 150.77 121.405) (xy 150.77 121.23) (xy 150.595 121.23)
+					(xy 150.595 121.055) (xy 149.72 121.055) (xy 149.72 121.23) (xy 149.545 121.23) (xy 149.545 121.58)
+					(xy 149.72 121.58) (xy 149.72 121.755) (xy 149.895 121.755) (xy 149.895 121.93) (xy 150.245 121.93)
+					(xy 150.245 122.105) (xy 149.545 122.105) (xy 149.545 122.28)
 				)
 			)
 			(polygon
 				(pts
-					(xy 148.8093 121.29966) (xy 148.4894 121.29966) (xy 148.4894 121.45961) (xy 148.32945 121.45961)
-					(xy 148.32945 122.09941) (xy 148.64935 122.09941) (xy 148.64935 121.93946) (xy 148.8093 121.93946)
-					(xy 148.8093 121.29966) (xy 148.96925 121.29966) (xy 148.96925 121.45961) (xy 149.1292 121.45961)
-					(xy 149.1292 121.93946) (xy 148.96925 121.93946) (xy 148.96925 122.09941) (xy 148.8093 122.09941)
-					(xy 148.8093 122.25936) (xy 148.32945 122.25936) (xy 148.32945 122.09941) (xy 148.1695 122.09941)
-					(xy 148.1695 121.93946) (xy 148.00955 121.93946) (xy 148.00955 121.45961) (xy 148.1695 121.45961)
-					(xy 148.1695 121.29966) (xy 148.32945 121.29966) (xy 148.32945 121.13971) (xy 148.8093 121.13971)
+					(xy 149.02 121.23) (xy 148.67 121.23) (xy 148.67 121.405) (xy 148.495 121.405) (xy 148.495 122.105)
+					(xy 148.845 122.105) (xy 148.845 121.93) (xy 149.02 121.93) (xy 149.02 121.23) (xy 149.195 121.23)
+					(xy 149.195 121.405) (xy 149.37 121.405) (xy 149.37 121.93) (xy 149.195 121.93) (xy 149.195 122.105)
+					(xy 149.02 122.105) (xy 149.02 122.28) (xy 148.495 122.28) (xy 148.495 122.105) (xy 148.32 122.105)
+					(xy 148.32 121.93) (xy 148.145 121.93) (xy 148.145 121.405) (xy 148.32 121.405) (xy 148.32 121.23)
+					(xy 148.495 121.23) (xy 148.495 121.055) (xy 149.02 121.055)
 				)
 			)
 			(polygon
 				(pts
-					(xy 146.09015 122.25936) (xy 146.09015 122.09941) (xy 146.2501 122.09941) (xy 146.2501 121.93946)
-					(xy 146.41005 121.93946) (xy 146.41005 121.77951) (xy 146.57 121.77951) (xy 146.57 121.13971) (xy 146.2501 121.13971)
-					(xy 146.2501 121.61956) (xy 146.09015 121.61956) (xy 146.09015 121.77951) (xy 145.9302 121.77951)
-					(xy 145.9302 121.61956) (xy 145.77025 121.61956) (xy 145.77025 121.13971) (xy 145.45035 121.13971)
-					(xy 145.45035 121.77951) (xy 145.6103 121.77951) (xy 145.6103 121.93946) (xy 145.77025 121.93946)
-					(xy 145.77025 122.09941) (xy 145.9302 122.09941) (xy 145.9302 122.25936)
+					(xy 146.045 122.28) (xy 146.045 122.105) (xy 146.22 122.105) (xy 146.22 121.93) (xy 146.395 121.93)
+					(xy 146.395 121.755) (xy 146.57 121.755) (xy 146.57 121.055) (xy 146.22 121.055) (xy 146.22 121.58)
+					(xy 146.045 121.58) (xy 146.045 121.755) (xy 145.87 121.755) (xy 145.87 121.58) (xy 145.695 121.58)
+					(xy 145.695 121.055) (xy 145.345 121.055) (xy 145.345 121.755) (xy 145.52 121.755) (xy 145.52 121.93)
+					(xy 145.695 121.93) (xy 145.695 122.105) (xy 145.87 122.105) (xy 145.87 122.28)
 				)
 			)
 			(polygon
 				(pts
-					(xy 145.13045 122.41931) (xy 145.13045 122.25936) (xy 144.9705 122.25936) (xy 144.9705 121.93946)
-					(xy 144.6506 121.93946) (xy 144.6506 122.25936) (xy 144.81055 122.25936) (xy 144.81055 122.41931)
+					(xy 144.995 122.455) (xy 144.995 122.28) (xy 144.82 122.28) (xy 144.82 121.93) (xy 144.47 121.93)
+					(xy 144.47 122.28) (xy 144.645 122.28) (xy 144.645 122.455)
 				)
 			)
 			(polygon
 				(pts
-					(xy 142.57125 122.25936) (xy 142.57125 122.09941) (xy 142.7312 122.09941) (xy 142.7312 121.93946)
-					(xy 142.4113 121.93946) (xy 142.4113 122.09941) (xy 141.93145 122.09941) (xy 141.93145 121.77951)
-					(xy 142.4113 121.77951) (xy 142.4113 121.61956) (xy 142.25135 121.61956) (xy 142.25135 121.45961)
-					(xy 142.0914 121.45961) (xy 142.0914 121.29966) (xy 142.57125 121.29966) (xy 142.57125 121.13971)
-					(xy 141.61155 121.13971) (xy 141.61155 121.29966) (xy 141.7715 121.29966) (xy 141.7715 121.45961)
-					(xy 141.93145 121.45961) (xy 141.93145 121.61956) (xy 141.7715 121.61956) (xy 141.7715 121.77951)
-					(xy 141.61155 121.77951) (xy 141.61155 122.09941) (xy 141.7715 122.09941) (xy 141.7715 122.25936)
+					(xy 142.195 122.28) (xy 142.195 122.105) (xy 142.37 122.105) (xy 142.37 121.93) (xy 142.02 121.93)
+					(xy 142.02 122.105) (xy 141.495 122.105) (xy 141.495 121.755) (xy 142.02 121.755) (xy 142.02 121.58)
+					(xy 141.845 121.58) (xy 141.845 121.405) (xy 141.67 121.405) (xy 141.67 121.23) (xy 142.195 121.23)
+					(xy 142.195 121.055) (xy 141.145 121.055) (xy 141.145 121.23) (xy 141.32 121.23) (xy 141.32 121.405)
+					(xy 141.495 121.405) (xy 141.495 121.58) (xy 141.32 121.58) (xy 141.32 121.755) (xy 141.145 121.755)
+					(xy 141.145 122.105) (xy 141.32 122.105) (xy 141.32 122.28)
 				)
 			)
 			(polygon
 				(pts
-					(xy 139.8521 121.29966) (xy 140.01205 121.29966) (xy 140.01205 121.45961) (xy 140.172 121.45961)
-					(xy 140.172 122.25936) (xy 139.8521 122.25936) (xy 139.8521 121.93946) (xy 139.37225 121.93946)
-					(xy 139.37225 122.25936) (xy 139.05235 122.25936) (xy 139.05235 121.45961) (xy 139.2123 121.45961)
-					(xy 139.37225 121.45961) (xy 139.37225 121.77951) (xy 139.8521 121.77951) (xy 139.8521 121.45961)
-					(xy 139.69215 121.45961) (xy 139.69215 121.29966) (xy 139.5322 121.29966) (xy 139.5322 121.45961)
-					(xy 139.37225 121.45961) (xy 139.2123 121.45961) (xy 139.2123 121.29966) (xy 139.37225 121.29966)
-					(xy 139.37225 121.13971) (xy 139.8521 121.13971)
+					(xy 139.22 121.23) (xy 139.395 121.23) (xy 139.395 121.405) (xy 139.57 121.405) (xy 139.57 122.28)
+					(xy 139.22 122.28) (xy 139.22 121.93) (xy 138.695 121.93) (xy 138.695 122.28) (xy 138.345 122.28)
+					(xy 138.345 121.405) (xy 138.52 121.405) (xy 138.695 121.405) (xy 138.695 121.755) (xy 139.22 121.755)
+					(xy 139.22 121.405) (xy 139.045 121.405) (xy 139.045 121.23) (xy 138.87 121.23) (xy 138.87 121.405)
+					(xy 138.695 121.405) (xy 138.52 121.405) (xy 138.52 121.23) (xy 138.695 121.23) (xy 138.695 121.055)
+					(xy 139.22 121.055)
 				)
 			)
 			(polygon
 				(pts
-					(xy 136.49315 121.13971) (xy 136.49315 121.29966) (xy 136.6531 121.29966) (xy 136.6531 121.13971)
+					(xy 135.545 121.055) (xy 135.545 121.23) (xy 135.72 121.23) (xy 135.72 121.055)
 				)
 			)
 			(polygon
 				(pts
-					(xy 136.81305 121.29966) (xy 136.6531 121.29966) (xy 136.6531 121.45961) (xy 136.81305 121.45961)
+					(xy 135.895 121.23) (xy 135.72 121.23) (xy 135.72 121.405) (xy 135.895 121.405)
 				)
 			)
 			(polygon
 				(pts
-					(xy 136.973 121.45961) (xy 136.81305 121.45961) (xy 136.81305 121.61956) (xy 136.973 121.61956)
+					(xy 136.07 121.405) (xy 135.895 121.405) (xy 135.895 121.58) (xy 136.07 121.58)
 				)
 			)
 			(polygon
 				(pts
-					(xy 137.13295 121.61956) (xy 136.973 121.61956) (xy 136.973 121.77951) (xy 137.13295 121.77951)
+					(xy 136.245 121.58) (xy 136.07 121.58) (xy 136.07 121.755) (xy 136.245 121.755)
 				)
 			)
 			(polygon
 				(pts
-					(xy 137.2929 121.77951) (xy 137.13295 121.77951) (xy 137.13295 121.93946) (xy 137.2929 121.93946)
+					(xy 136.42 121.755) (xy 136.245 121.755) (xy 136.245 121.93) (xy 136.42 121.93)
 				)
 			)
 			(polygon
 				(pts
-					(xy 137.45285 121.93946) (xy 137.2929 121.93946) (xy 137.2929 122.09941) (xy 137.45285 122.09941)
+					(xy 136.595 121.93) (xy 136.42 121.93) (xy 136.42 122.105) (xy 136.595 122.105)
 				)
 			)
 			(polygon
 				(pts
-					(xy 137.6128 122.09941) (xy 137.45285 122.09941) (xy 137.45285 122.25936) (xy 137.6128 122.25936)
+					(xy 136.77 122.105) (xy 136.595 122.105) (xy 136.595 122.28) (xy 136.77 122.28)
 				)
 			)
 			(polygon
 				(pts
-					(xy 134.89365 122.25936) (xy 134.89365 122.09941) (xy 135.0536 122.09941) (xy 135.0536 121.93946)
-					(xy 134.7337 121.93946) (xy 134.7337 122.09941) (xy 134.25385 122.09941) (xy 134.25385 121.61956)
-					(xy 135.0536 121.61956) (xy 135.0536 121.13971) (xy 134.0939 121.13971) (xy 134.0939 121.29966)
-					(xy 134.7337 121.29966) (xy 134.7337 121.45961) (xy 134.0939 121.45961) (xy 134.0939 121.61956)
-					(xy 133.93395 121.61956) (xy 133.93395 122.09941) (xy 134.0939 122.09941) (xy 134.0939 122.25936)
+					(xy 133.795 122.28) (xy 133.795 122.105) (xy 133.97 122.105) (xy 133.97 121.93) (xy 133.62 121.93)
+					(xy 133.62 122.105) (xy 133.095 122.105) (xy 133.095 121.58) (xy 133.97 121.58) (xy 133.97 121.055)
+					(xy 132.92 121.055) (xy 132.92 121.23) (xy 133.62 121.23) (xy 133.62 121.405) (xy 132.92 121.405)
+					(xy 132.92 121.58) (xy 132.745 121.58) (xy 132.745 122.105) (xy 132.92 122.105) (xy 132.92 122.28)
 				)
 			)
 			(polygon
 				(pts
-					(xy 132.1745 121.29966) (xy 132.33445 121.29966) (xy 132.33445 121.45961) (xy 132.4944 121.45961)
-					(xy 132.4944 122.25936) (xy 132.1745 122.25936) (xy 132.1745 121.93946) (xy 131.69465 121.93946)
-					(xy 131.69465 122.25936) (xy 131.37475 122.25936) (xy 131.37475 121.45961) (xy 131.5347 121.45961)
-					(xy 131.69465 121.45961) (xy 131.69465 121.77951) (xy 132.1745 121.77951) (xy 132.1745 121.45961)
-					(xy 132.01455 121.45961) (xy 132.01455 121.29966) (xy 131.8546 121.29966) (xy 131.8546 121.45961)
-					(xy 131.69465 121.45961) (xy 131.5347 121.45961) (xy 131.5347 121.29966) (xy 131.69465 121.29966)
-					(xy 131.69465 121.13971) (xy 132.1745 121.13971)
+					(xy 130.82 121.23) (xy 130.995 121.23) (xy 130.995 121.405) (xy 131.17 121.405) (xy 131.17 122.28)
+					(xy 130.82 122.28) (xy 130.82 121.93) (xy 130.295 121.93) (xy 130.295 122.28) (xy 129.945 122.28)
+					(xy 129.945 121.405) (xy 130.12 121.405) (xy 130.295 121.405) (xy 130.295 121.755) (xy 130.82 121.755)
+					(xy 130.82 121.405) (xy 130.645 121.405) (xy 130.645 121.23) (xy 130.47 121.23) (xy 130.47 121.405)
+					(xy 130.295 121.405) (xy 130.12 121.405) (xy 130.12 121.23) (xy 130.295 121.23) (xy 130.295 121.055)
+					(xy 130.82 121.055)
 				)
 			)
 		)
@@ -73676,7 +73644,7 @@
 		(effects
 			(font
 				(face "Press Start 2P")
-				(size 0.914 0.914)
+				(size 1 1)
 				(thickness 0.15)
 			)
 			(justify mirror)
@@ -73684,41 +73652,38 @@
 		(render_cache "AMP1 -" 0
 			(polygon
 				(pts
-					(xy 186.0789 89.13966) (xy 186.23885 89.13966) (xy 186.23885 89.29961) (xy 186.3988 89.29961) (xy 186.3988 90.09936)
-					(xy 186.0789 90.09936) (xy 186.0789 89.77946) (xy 185.59905 89.77946) (xy 185.59905 90.09936) (xy 185.27915 90.09936)
-					(xy 185.27915 89.29961) (xy 185.4391 89.29961) (xy 185.59905 89.29961) (xy 185.59905 89.61951)
-					(xy 186.0789 89.61951) (xy 186.0789 89.29961) (xy 185.91895 89.29961) (xy 185.91895 89.13966) (xy 185.759 89.13966)
-					(xy 185.759 89.29961) (xy 185.59905 89.29961) (xy 185.4391 89.29961) (xy 185.4391 89.13966) (xy 185.59905 89.13966)
-					(xy 185.59905 88.97971) (xy 186.0789 88.97971)
+					(xy 186.41 89.07) (xy 186.585 89.07) (xy 186.585 89.245) (xy 186.76 89.245) (xy 186.76 90.12) (xy 186.41 90.12)
+					(xy 186.41 89.77) (xy 185.885 89.77) (xy 185.885 90.12) (xy 185.535 90.12) (xy 185.535 89.245)
+					(xy 185.71 89.245) (xy 185.885 89.245) (xy 185.885 89.595) (xy 186.41 89.595) (xy 186.41 89.245)
+					(xy 186.235 89.245) (xy 186.235 89.07) (xy 186.06 89.07) (xy 186.06 89.245) (xy 185.885 89.245)
+					(xy 185.71 89.245) (xy 185.71 89.07) (xy 185.885 89.07) (xy 185.885 88.895) (xy 186.41 88.895)
 				)
 			)
 			(polygon
 				(pts
-					(xy 185.1192 90.09936) (xy 185.1192 88.97971) (xy 184.7993 88.97971) (xy 184.7993 89.13966) (xy 184.63935 89.13966)
-					(xy 184.63935 89.29961) (xy 184.4794 89.29961) (xy 184.4794 89.13966) (xy 184.31945 89.13966) (xy 184.31945 88.97971)
-					(xy 183.99955 88.97971) (xy 183.99955 90.09936) (xy 184.31945 90.09936) (xy 184.31945 89.45956)
-					(xy 184.4794 89.45956) (xy 184.4794 89.77946) (xy 184.63935 89.77946) (xy 184.63935 89.45956) (xy 184.7993 89.45956)
-					(xy 184.7993 90.09936)
+					(xy 185.36 90.12) (xy 185.36 88.895) (xy 185.01 88.895) (xy 185.01 89.07) (xy 184.835 89.07) (xy 184.835 89.245)
+					(xy 184.66 89.245) (xy 184.66 89.07) (xy 184.485 89.07) (xy 184.485 88.895) (xy 184.135 88.895)
+					(xy 184.135 90.12) (xy 184.485 90.12) (xy 184.485 89.42) (xy 184.66 89.42) (xy 184.66 89.77) (xy 184.835 89.77)
+					(xy 184.835 89.42) (xy 185.01 89.42) (xy 185.01 90.12)
 				)
 			)
 			(polygon
 				(pts
-					(xy 183.8396 90.09936) (xy 183.5197 90.09936) (xy 183.5197 89.77946) (xy 182.8799 89.77946) (xy 182.8799 89.61951)
-					(xy 183.03985 89.61951) (xy 183.5197 89.61951) (xy 183.5197 89.13966) (xy 183.03985 89.13966) (xy 183.03985 89.61951)
-					(xy 182.8799 89.61951) (xy 182.71995 89.61951) (xy 182.71995 89.13966) (xy 182.8799 89.13966) (xy 182.8799 88.97971)
-					(xy 183.8396 88.97971)
+					(xy 183.96 90.12) (xy 183.61 90.12) (xy 183.61 89.77) (xy 182.91 89.77) (xy 182.91 89.595) (xy 183.085 89.595)
+					(xy 183.61 89.595) (xy 183.61 89.07) (xy 183.085 89.07) (xy 183.085 89.595) (xy 182.91 89.595)
+					(xy 182.735 89.595) (xy 182.735 89.07) (xy 182.91 89.07) (xy 182.91 88.895) (xy 183.96 88.895)
 				)
 			)
 			(polygon
 				(pts
-					(xy 182.40005 90.09936) (xy 182.40005 89.93941) (xy 182.08015 89.93941) (xy 182.08015 89.29961)
-					(xy 182.2401 89.29961) (xy 182.2401 89.13966) (xy 182.08015 89.13966) (xy 182.08015 88.97971) (xy 181.76025 88.97971)
-					(xy 181.76025 89.93941) (xy 181.44035 89.93941) (xy 181.44035 90.09936)
+					(xy 182.385 90.12) (xy 182.385 89.945) (xy 182.035 89.945) (xy 182.035 89.245) (xy 182.21 89.245)
+					(xy 182.21 89.07) (xy 182.035 89.07) (xy 182.035 88.895) (xy 181.685 88.895) (xy 181.685 89.945)
+					(xy 181.335 89.945) (xy 181.335 90.12)
 				)
 			)
 			(polygon
 				(pts
-					(xy 179.84085 89.61951) (xy 179.84085 89.45956) (xy 178.88115 89.45956) (xy 178.88115 89.61951)
+					(xy 179.585 89.595) (xy 179.585 89.42) (xy 178.535 89.42) (xy 178.535 89.595)
 				)
 			)
 		)
@@ -73730,7 +73695,7 @@
 		(effects
 			(font
 				(face "Press Start 2P")
-				(size 0.914 0.914)
+				(size 1 1)
 				(thickness 0.15)
 			)
 			(justify mirror)
@@ -73738,43 +73703,40 @@
 		(render_cache "AMP1 +" 0
 			(polygon
 				(pts
-					(xy 186.0789 94.21966) (xy 186.23885 94.21966) (xy 186.23885 94.37961) (xy 186.3988 94.37961) (xy 186.3988 95.17936)
-					(xy 186.0789 95.17936) (xy 186.0789 94.85946) (xy 185.59905 94.85946) (xy 185.59905 95.17936) (xy 185.27915 95.17936)
-					(xy 185.27915 94.37961) (xy 185.4391 94.37961) (xy 185.59905 94.37961) (xy 185.59905 94.69951)
-					(xy 186.0789 94.69951) (xy 186.0789 94.37961) (xy 185.91895 94.37961) (xy 185.91895 94.21966) (xy 185.759 94.21966)
-					(xy 185.759 94.37961) (xy 185.59905 94.37961) (xy 185.4391 94.37961) (xy 185.4391 94.21966) (xy 185.59905 94.21966)
-					(xy 185.59905 94.05971) (xy 186.0789 94.05971)
+					(xy 186.41 94.15) (xy 186.585 94.15) (xy 186.585 94.325) (xy 186.76 94.325) (xy 186.76 95.2) (xy 186.41 95.2)
+					(xy 186.41 94.85) (xy 185.885 94.85) (xy 185.885 95.2) (xy 185.535 95.2) (xy 185.535 94.325) (xy 185.71 94.325)
+					(xy 185.885 94.325) (xy 185.885 94.675) (xy 186.41 94.675) (xy 186.41 94.325) (xy 186.235 94.325)
+					(xy 186.235 94.15) (xy 186.06 94.15) (xy 186.06 94.325) (xy 185.885 94.325) (xy 185.71 94.325)
+					(xy 185.71 94.15) (xy 185.885 94.15) (xy 185.885 93.975) (xy 186.41 93.975)
 				)
 			)
 			(polygon
 				(pts
-					(xy 185.1192 95.17936) (xy 185.1192 94.05971) (xy 184.7993 94.05971) (xy 184.7993 94.21966) (xy 184.63935 94.21966)
-					(xy 184.63935 94.37961) (xy 184.4794 94.37961) (xy 184.4794 94.21966) (xy 184.31945 94.21966) (xy 184.31945 94.05971)
-					(xy 183.99955 94.05971) (xy 183.99955 95.17936) (xy 184.31945 95.17936) (xy 184.31945 94.53956)
-					(xy 184.4794 94.53956) (xy 184.4794 94.85946) (xy 184.63935 94.85946) (xy 184.63935 94.53956) (xy 184.7993 94.53956)
-					(xy 184.7993 95.17936)
+					(xy 185.36 95.2) (xy 185.36 93.975) (xy 185.01 93.975) (xy 185.01 94.15) (xy 184.835 94.15) (xy 184.835 94.325)
+					(xy 184.66 94.325) (xy 184.66 94.15) (xy 184.485 94.15) (xy 184.485 93.975) (xy 184.135 93.975)
+					(xy 184.135 95.2) (xy 184.485 95.2) (xy 184.485 94.5) (xy 184.66 94.5) (xy 184.66 94.85) (xy 184.835 94.85)
+					(xy 184.835 94.5) (xy 185.01 94.5) (xy 185.01 95.2)
 				)
 			)
 			(polygon
 				(pts
-					(xy 183.8396 95.17936) (xy 183.5197 95.17936) (xy 183.5197 94.85946) (xy 182.8799 94.85946) (xy 182.8799 94.69951)
-					(xy 183.03985 94.69951) (xy 183.5197 94.69951) (xy 183.5197 94.21966) (xy 183.03985 94.21966) (xy 183.03985 94.69951)
-					(xy 182.8799 94.69951) (xy 182.71995 94.69951) (xy 182.71995 94.21966) (xy 182.8799 94.21966) (xy 182.8799 94.05971)
-					(xy 183.8396 94.05971)
+					(xy 183.96 95.2) (xy 183.61 95.2) (xy 183.61 94.85) (xy 182.91 94.85) (xy 182.91 94.675) (xy 183.085 94.675)
+					(xy 183.61 94.675) (xy 183.61 94.15) (xy 183.085 94.15) (xy 183.085 94.675) (xy 182.91 94.675)
+					(xy 182.735 94.675) (xy 182.735 94.15) (xy 182.91 94.15) (xy 182.91 93.975) (xy 183.96 93.975)
 				)
 			)
 			(polygon
 				(pts
-					(xy 182.40005 95.17936) (xy 182.40005 95.01941) (xy 182.08015 95.01941) (xy 182.08015 94.37961)
-					(xy 182.2401 94.37961) (xy 182.2401 94.21966) (xy 182.08015 94.21966) (xy 182.08015 94.05971) (xy 181.76025 94.05971)
-					(xy 181.76025 95.01941) (xy 181.44035 95.01941) (xy 181.44035 95.17936)
+					(xy 182.385 95.2) (xy 182.385 95.025) (xy 182.035 95.025) (xy 182.035 94.325) (xy 182.21 94.325)
+					(xy 182.21 94.15) (xy 182.035 94.15) (xy 182.035 93.975) (xy 181.685 93.975) (xy 181.685 95.025)
+					(xy 181.335 95.025) (xy 181.335 95.2)
 				)
 			)
 			(polygon
 				(pts
-					(xy 179.52095 95.01941) (xy 179.52095 94.69951) (xy 179.84085 94.69951) (xy 179.84085 94.53956)
-					(xy 179.52095 94.53956) (xy 179.52095 94.21966) (xy 179.20105 94.21966) (xy 179.20105 94.53956)
-					(xy 178.88115 94.53956) (xy 178.88115 94.69951) (xy 179.20105 94.69951) (xy 179.20105 95.01941)
+					(xy 179.235 95.025) (xy 179.235 94.675) (xy 179.585 94.675) (xy 179.585 94.5) (xy 179.235 94.5)
+					(xy 179.235 94.15) (xy 178.885 94.15) (xy 178.885 94.5) (xy 178.535 94.5) (xy 178.535 94.675) (xy 178.885 94.675)
+					(xy 178.885 95.025)
 				)
 			)
 		)
@@ -73786,7 +73748,7 @@
 		(effects
 			(font
 				(face "Press Start 2P")
-				(size 0.914 0.914)
+				(size 1 1)
 				(thickness 0.15)
 			)
 			(justify mirror)
@@ -73794,46 +73756,43 @@
 		(render_cache "AMP2 -" 0
 			(polygon
 				(pts
-					(xy 186.0789 100.33966) (xy 186.23885 100.33966) (xy 186.23885 100.49961) (xy 186.3988 100.49961)
-					(xy 186.3988 101.29936) (xy 186.0789 101.29936) (xy 186.0789 100.97946) (xy 185.59905 100.97946)
-					(xy 185.59905 101.29936) (xy 185.27915 101.29936) (xy 185.27915 100.49961) (xy 185.4391 100.49961)
-					(xy 185.59905 100.49961) (xy 185.59905 100.81951) (xy 186.0789 100.81951) (xy 186.0789 100.49961)
-					(xy 185.91895 100.49961) (xy 185.91895 100.33966) (xy 185.759 100.33966) (xy 185.759 100.49961)
-					(xy 185.59905 100.49961) (xy 185.4391 100.49961) (xy 185.4391 100.33966) (xy 185.59905 100.33966)
-					(xy 185.59905 100.17971) (xy 186.0789 100.17971)
+					(xy 186.41 100.27) (xy 186.585 100.27) (xy 186.585 100.445) (xy 186.76 100.445) (xy 186.76 101.32)
+					(xy 186.41 101.32) (xy 186.41 100.97) (xy 185.885 100.97) (xy 185.885 101.32) (xy 185.535 101.32)
+					(xy 185.535 100.445) (xy 185.71 100.445) (xy 185.885 100.445) (xy 185.885 100.795) (xy 186.41 100.795)
+					(xy 186.41 100.445) (xy 186.235 100.445) (xy 186.235 100.27) (xy 186.06 100.27) (xy 186.06 100.445)
+					(xy 185.885 100.445) (xy 185.71 100.445) (xy 185.71 100.27) (xy 185.885 100.27) (xy 185.885 100.095)
+					(xy 186.41 100.095)
 				)
 			)
 			(polygon
 				(pts
-					(xy 185.1192 101.29936) (xy 185.1192 100.17971) (xy 184.7993 100.17971) (xy 184.7993 100.33966)
-					(xy 184.63935 100.33966) (xy 184.63935 100.49961) (xy 184.4794 100.49961) (xy 184.4794 100.33966)
-					(xy 184.31945 100.33966) (xy 184.31945 100.17971) (xy 183.99955 100.17971) (xy 183.99955 101.29936)
-					(xy 184.31945 101.29936) (xy 184.31945 100.65956) (xy 184.4794 100.65956) (xy 184.4794 100.97946)
-					(xy 184.63935 100.97946) (xy 184.63935 100.65956) (xy 184.7993 100.65956) (xy 184.7993 101.29936)
+					(xy 185.36 101.32) (xy 185.36 100.095) (xy 185.01 100.095) (xy 185.01 100.27) (xy 184.835 100.27)
+					(xy 184.835 100.445) (xy 184.66 100.445) (xy 184.66 100.27) (xy 184.485 100.27) (xy 184.485 100.095)
+					(xy 184.135 100.095) (xy 184.135 101.32) (xy 184.485 101.32) (xy 184.485 100.62) (xy 184.66 100.62)
+					(xy 184.66 100.97) (xy 184.835 100.97) (xy 184.835 100.62) (xy 185.01 100.62) (xy 185.01 101.32)
 				)
 			)
 			(polygon
 				(pts
-					(xy 183.8396 101.29936) (xy 183.5197 101.29936) (xy 183.5197 100.97946) (xy 182.8799 100.97946)
-					(xy 182.8799 100.81951) (xy 183.03985 100.81951) (xy 183.5197 100.81951) (xy 183.5197 100.33966)
-					(xy 183.03985 100.33966) (xy 183.03985 100.81951) (xy 182.8799 100.81951) (xy 182.71995 100.81951)
-					(xy 182.71995 100.33966) (xy 182.8799 100.33966) (xy 182.8799 100.17971) (xy 183.8396 100.17971)
+					(xy 183.96 101.32) (xy 183.61 101.32) (xy 183.61 100.97) (xy 182.91 100.97) (xy 182.91 100.795)
+					(xy 183.085 100.795) (xy 183.61 100.795) (xy 183.61 100.27) (xy 183.085 100.27) (xy 183.085 100.795)
+					(xy 182.91 100.795) (xy 182.735 100.795) (xy 182.735 100.27) (xy 182.91 100.27) (xy 182.91 100.095)
+					(xy 183.96 100.095)
 				)
 			)
 			(polygon
 				(pts
-					(xy 182.56 101.29936) (xy 182.56 100.97946) (xy 182.40005 100.97946) (xy 182.40005 100.81951) (xy 182.2401 100.81951)
-					(xy 182.2401 100.65956) (xy 181.9202 100.65956) (xy 181.9202 100.49961) (xy 181.76025 100.49961)
-					(xy 181.76025 100.33966) (xy 182.2401 100.33966) (xy 182.2401 100.49961) (xy 182.56 100.49961)
-					(xy 182.56 100.33966) (xy 182.40005 100.33966) (xy 182.40005 100.17971) (xy 181.6003 100.17971)
-					(xy 181.6003 100.33966) (xy 181.44035 100.33966) (xy 181.44035 100.65956) (xy 181.6003 100.65956)
-					(xy 181.6003 100.81951) (xy 181.76025 100.81951) (xy 181.76025 100.97946) (xy 182.08015 100.97946)
-					(xy 182.08015 101.13941) (xy 181.44035 101.13941) (xy 181.44035 101.29936)
+					(xy 182.56 101.32) (xy 182.56 100.97) (xy 182.385 100.97) (xy 182.385 100.795) (xy 182.21 100.795)
+					(xy 182.21 100.62) (xy 181.86 100.62) (xy 181.86 100.445) (xy 181.685 100.445) (xy 181.685 100.27)
+					(xy 182.21 100.27) (xy 182.21 100.445) (xy 182.56 100.445) (xy 182.56 100.27) (xy 182.385 100.27)
+					(xy 182.385 100.095) (xy 181.51 100.095) (xy 181.51 100.27) (xy 181.335 100.27) (xy 181.335 100.62)
+					(xy 181.51 100.62) (xy 181.51 100.795) (xy 181.685 100.795) (xy 181.685 100.97) (xy 182.035 100.97)
+					(xy 182.035 101.145) (xy 181.335 101.145) (xy 181.335 101.32)
 				)
 			)
 			(polygon
 				(pts
-					(xy 179.84085 100.81951) (xy 179.84085 100.65956) (xy 178.88115 100.65956) (xy 178.88115 100.81951)
+					(xy 179.585 100.795) (xy 179.585 100.62) (xy 178.535 100.62) (xy 178.535 100.795)
 				)
 			)
 		)
@@ -73845,7 +73804,7 @@
 		(effects
 			(font
 				(face "Press Start 2P")
-				(size 0.914 0.914)
+				(size 1 1)
 				(thickness 0.15)
 			)
 			(justify mirror)
@@ -73853,48 +73812,44 @@
 		(render_cache "AMP2 +" 0
 			(polygon
 				(pts
-					(xy 186.0789 105.41966) (xy 186.23885 105.41966) (xy 186.23885 105.57961) (xy 186.3988 105.57961)
-					(xy 186.3988 106.37936) (xy 186.0789 106.37936) (xy 186.0789 106.05946) (xy 185.59905 106.05946)
-					(xy 185.59905 106.37936) (xy 185.27915 106.37936) (xy 185.27915 105.57961) (xy 185.4391 105.57961)
-					(xy 185.59905 105.57961) (xy 185.59905 105.89951) (xy 186.0789 105.89951) (xy 186.0789 105.57961)
-					(xy 185.91895 105.57961) (xy 185.91895 105.41966) (xy 185.759 105.41966) (xy 185.759 105.57961)
-					(xy 185.59905 105.57961) (xy 185.4391 105.57961) (xy 185.4391 105.41966) (xy 185.59905 105.41966)
-					(xy 185.59905 105.25971) (xy 186.0789 105.25971)
+					(xy 186.41 105.35) (xy 186.585 105.35) (xy 186.585 105.525) (xy 186.76 105.525) (xy 186.76 106.4)
+					(xy 186.41 106.4) (xy 186.41 106.05) (xy 185.885 106.05) (xy 185.885 106.4) (xy 185.535 106.4)
+					(xy 185.535 105.525) (xy 185.71 105.525) (xy 185.885 105.525) (xy 185.885 105.875) (xy 186.41 105.875)
+					(xy 186.41 105.525) (xy 186.235 105.525) (xy 186.235 105.35) (xy 186.06 105.35) (xy 186.06 105.525)
+					(xy 185.885 105.525) (xy 185.71 105.525) (xy 185.71 105.35) (xy 185.885 105.35) (xy 185.885 105.175)
+					(xy 186.41 105.175)
 				)
 			)
 			(polygon
 				(pts
-					(xy 185.1192 106.37936) (xy 185.1192 105.25971) (xy 184.7993 105.25971) (xy 184.7993 105.41966)
-					(xy 184.63935 105.41966) (xy 184.63935 105.57961) (xy 184.4794 105.57961) (xy 184.4794 105.41966)
-					(xy 184.31945 105.41966) (xy 184.31945 105.25971) (xy 183.99955 105.25971) (xy 183.99955 106.37936)
-					(xy 184.31945 106.37936) (xy 184.31945 105.73956) (xy 184.4794 105.73956) (xy 184.4794 106.05946)
-					(xy 184.63935 106.05946) (xy 184.63935 105.73956) (xy 184.7993 105.73956) (xy 184.7993 106.37936)
+					(xy 185.36 106.4) (xy 185.36 105.175) (xy 185.01 105.175) (xy 185.01 105.35) (xy 184.835 105.35)
+					(xy 184.835 105.525) (xy 184.66 105.525) (xy 184.66 105.35) (xy 184.485 105.35) (xy 184.485 105.175)
+					(xy 184.135 105.175) (xy 184.135 106.4) (xy 184.485 106.4) (xy 184.485 105.7) (xy 184.66 105.7)
+					(xy 184.66 106.05) (xy 184.835 106.05) (xy 184.835 105.7) (xy 185.01 105.7) (xy 185.01 106.4)
 				)
 			)
 			(polygon
 				(pts
-					(xy 183.8396 106.37936) (xy 183.5197 106.37936) (xy 183.5197 106.05946) (xy 182.8799 106.05946)
-					(xy 182.8799 105.89951) (xy 183.03985 105.89951) (xy 183.5197 105.89951) (xy 183.5197 105.41966)
-					(xy 183.03985 105.41966) (xy 183.03985 105.89951) (xy 182.8799 105.89951) (xy 182.71995 105.89951)
-					(xy 182.71995 105.41966) (xy 182.8799 105.41966) (xy 182.8799 105.25971) (xy 183.8396 105.25971)
+					(xy 183.96 106.4) (xy 183.61 106.4) (xy 183.61 106.05) (xy 182.91 106.05) (xy 182.91 105.875) (xy 183.085 105.875)
+					(xy 183.61 105.875) (xy 183.61 105.35) (xy 183.085 105.35) (xy 183.085 105.875) (xy 182.91 105.875)
+					(xy 182.735 105.875) (xy 182.735 105.35) (xy 182.91 105.35) (xy 182.91 105.175) (xy 183.96 105.175)
 				)
 			)
 			(polygon
 				(pts
-					(xy 182.56 106.37936) (xy 182.56 106.05946) (xy 182.40005 106.05946) (xy 182.40005 105.89951) (xy 182.2401 105.89951)
-					(xy 182.2401 105.73956) (xy 181.9202 105.73956) (xy 181.9202 105.57961) (xy 181.76025 105.57961)
-					(xy 181.76025 105.41966) (xy 182.2401 105.41966) (xy 182.2401 105.57961) (xy 182.56 105.57961)
-					(xy 182.56 105.41966) (xy 182.40005 105.41966) (xy 182.40005 105.25971) (xy 181.6003 105.25971)
-					(xy 181.6003 105.41966) (xy 181.44035 105.41966) (xy 181.44035 105.73956) (xy 181.6003 105.73956)
-					(xy 181.6003 105.89951) (xy 181.76025 105.89951) (xy 181.76025 106.05946) (xy 182.08015 106.05946)
-					(xy 182.08015 106.21941) (xy 181.44035 106.21941) (xy 181.44035 106.37936)
+					(xy 182.56 106.4) (xy 182.56 106.05) (xy 182.385 106.05) (xy 182.385 105.875) (xy 182.21 105.875)
+					(xy 182.21 105.7) (xy 181.86 105.7) (xy 181.86 105.525) (xy 181.685 105.525) (xy 181.685 105.35)
+					(xy 182.21 105.35) (xy 182.21 105.525) (xy 182.56 105.525) (xy 182.56 105.35) (xy 182.385 105.35)
+					(xy 182.385 105.175) (xy 181.51 105.175) (xy 181.51 105.35) (xy 181.335 105.35) (xy 181.335 105.7)
+					(xy 181.51 105.7) (xy 181.51 105.875) (xy 181.685 105.875) (xy 181.685 106.05) (xy 182.035 106.05)
+					(xy 182.035 106.225) (xy 181.335 106.225) (xy 181.335 106.4)
 				)
 			)
 			(polygon
 				(pts
-					(xy 179.52095 106.21941) (xy 179.52095 105.89951) (xy 179.84085 105.89951) (xy 179.84085 105.73956)
-					(xy 179.52095 105.73956) (xy 179.52095 105.41966) (xy 179.20105 105.41966) (xy 179.20105 105.73956)
-					(xy 178.88115 105.73956) (xy 178.88115 105.89951) (xy 179.20105 105.89951) (xy 179.20105 106.21941)
+					(xy 179.235 106.225) (xy 179.235 105.875) (xy 179.585 105.875) (xy 179.585 105.7) (xy 179.235 105.7)
+					(xy 179.235 105.35) (xy 178.885 105.35) (xy 178.885 105.7) (xy 178.535 105.7) (xy 178.535 105.875)
+					(xy 178.885 105.875) (xy 178.885 106.225)
 				)
 			)
 		)
@@ -80275,7 +80230,7 @@
 		(uuid "b323ed14-4949-4746-aadb-2e51828d878a")
 	)
 	(segment
-		(start 108.15 108.025)
+		(start 108.25 108.025)
 		(end 108.6 108.35)
 		(width 0.25)
 		(layer "F.Cu")
@@ -80307,7 +80262,7 @@
 		(uuid "663ab65a-05a6-472f-9ba3-ee478f53cb29")
 	)
 	(via
-		(at 108.15 108.025)
+		(at 108.25 108.025)
 		(size 0.5)
 		(drill 0.25)
 		(layers "F.Cu" "B.Cu")
@@ -80323,15 +80278,15 @@
 		(uuid "60379c50-5e28-497d-8a36-30b5e0ea2255")
 	)
 	(segment
-		(start 108.15 107.875)
-		(end 108.15 108.025)
+		(start 108.25 107.975)
+		(end 108.25 108.025)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "VBUS_AUDIO")
 		(uuid "916a04d6-8df4-44be-b94c-d40e383ea2e1")
 	)
 	(segment
-		(start 108.15 108.025)
+		(start 108.25 108.025)
 		(end 108.75 108.5)
 		(width 0.25)
 		(layer "B.Cu")
@@ -80340,7 +80295,7 @@
 	)
 	(segment
 		(start 106.45 106.175)
-		(end 108.15 107.875)
+		(end 108.25 107.975)
 		(width 0.25)
 		(layer "B.Cu")
 		(net "VBUS_AUDIO")
