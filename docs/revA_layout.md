@@ -61,7 +61,7 @@ The first pass had 10 errors, all inside supplied footprints. The pads were trim
 
 Copper on In1, In2 and B.Cu is cut away under L1 and the VREG_LX node (rp2350.pdf figure 27). AMP_IRQ_N, GPIO28 (BUCK_TEMP) and GPIO29 (BTN_ADC) were rerouted around it.
 
-59 warnings: 44 for the missing `RPI_COMPILED` library, 14 for USB-C outlines crossing the board edge, 1 for a track end in the original Raspberry Pi core.
+62 warnings: 44 for the missing `RPI_COMPILED` library, 14 for USB-C outlines crossing the board edge, 3 for the pixel font on the back, 1 for a track end in the original Raspberry Pi core.
 
 Passing DRC does not prove the board works.
 
@@ -74,4 +74,5 @@ Passing DRC does not prove the board works.
 - U12 has no label since 30 Dec 2026: TH1 took its place. U12 is the small chip below U11, to the right of U13.
 - Every test point has its number on the front since 30 Dec 2026, so the map on the back is gone. Where there is no room beside a pad, a thin line joins it to its number: TP16, 25, 32, 34, 36 and 42 among others.
 - Printed text is 0.8 mm tall with 0.15 mm lines. JLCPCB lists 1.0 mm, so small numbers may print faintly.
+- Ground runs unbroken around the whole edge on In1, and around the back except at the screw holes. On the front it is still cut at R44 and at R51/C56, whose pads sit too close to the top edge.
 - Speaker polarity is printed on the front beside each terminal (TOP -, BOT +) and on the back at each pin.
