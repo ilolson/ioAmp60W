@@ -72,6 +72,6 @@ Passing DRC does not prove the board works.
 - TDM lines are 36 to 51 mm with 5 to 7 vias, slightly longer than in the first pass. Look at BCLK on a scope.
 - Bottom-layer signals cross gaps between the In2 power areas. The ground fill beside them is the main return path.
 - U12 has no label since 30 Dec 2026: TH1 took its place. U12 is the small chip below U11, to the right of U13.
-- 6 test points have no number beside them because there is no room: TP15, 16, 25, 32, 43, 47. A map on the back of the board shows where they are.
+- Every test point has its number on the front since 30 Dec 2026, so the map on the back is gone. Where there is no room beside a pad, a thin line joins it to its number: TP16, 25, 32, 34, 36 and 42 among others.
 - Printed text is 0.8 mm tall with 0.15 mm lines. JLCPCB lists 1.0 mm, so small numbers may print faintly.
 - Speaker polarity is printed on the front beside each terminal (TOP -, BOT +) and on the back at each pin.
