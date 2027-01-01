@@ -14,7 +14,7 @@ Work through it in order. Parts 1 and 2 come before ordering, part 3 when the bo
 
 | | |
 |---|---|
-| Commit checked | 7d9e2b4, and again 06af318 with the same design files (parts 1 and 2, files only). The commit after that changes only notes, the board's title and a net class. Parts, pads, copper and order files are the same |
+| Commit checked | The one of 1 Jan 2027 that moves C20 (parts 1 and 2, files only). 06af318 was checked in full. Since then C20 moved and the order files are new: 1.1, 1.3, 1.10, 2.2, the comparison with the schematic and the placement of all 228 parts were checked again. The other changes are notes, the board's title and a net class |
 | Order number and date | |
 | Board number | |
 | Checked by | Parts 1 and 2, files only: Claude, 31 Dec 2026, and again with other tools on 1 Jan 2027 |
@@ -49,8 +49,8 @@ Work on a copy: opening the project in KiCad can change its files. Compare with 
 
 | # | Check | Expected | Result |
 |---|---|---|---|
-| 2.1 | Uploaded files come from `production_files/` of the commit above | Same files. Nothing newer in KiCad except the [changes of 1 Jan 2027](revA_layout.md#changes-of-1-jan-2027) | |
-| 2.2 | Fresh Gerber export against the zip | Same, apart from dates and the revision in the header (R4 in the zip, A since 1 Jan 2027) | PASS. Exported on 31 Dec 2026 by a script that gives the 30 Dec files line for line. Every pin was also traced through the finished Gerber and drill files: 881 pins, 194 nets, no break, no short. Both done again with other tools on 1 Jan 2027, same result |
+| 2.1 | Uploaded files come from `production_files/` of the commit above | Same files. Nothing newer in KiCad | |
+| 2.2 | Fresh Gerber export against the zip | Same, apart from dates | PASS. Exported on 1 Jan 2027 after C20 moved, by a script that gives the earlier files line for line. Every pin was also traced through the finished Gerber and drill files: 881 pins, 194 nets, no break, no short. Against the earlier zip only C20 and the copper around it differ |
 | 2.3 | Board and assembly options, remarks | As in the [README](../README.md#ordering-from-jlcpcb). Size 93.3 x 44.4 mm, about 93.3 x 70.4 mm with JLCPCB's rails. Above all: rails stay on, "Depanel boards & edge rail before delivery" on No | Size in the files is 93.3 x 44.4 mm. Options still to choose on the page |
 | 2.4 | BOM after upload | 64 lines, 228 parts, nothing swapped or unselected | Files: 64 lines, 228 parts, BOM and CPL agree. Upload still to do |
 | 2.5 | Stock | Enough for all boards. Tightest: TAS2780 (2 per board), C29, J10 and J17 | Free to book on 31 Dec 2026: TAS2780 44, so 22 boards at most. C29 88, J10 and J17 164, L1 401, U18 476, U11 661, U10 963. Every line in stock |
@@ -65,7 +65,7 @@ Work on a copy: opening the project in KiCad can change its files. Compare with 
 
 | # | Check | Expected | Result |
 |---|---|---|---|
-| 3.0 | Edge rails | Still attached. Leave them on until 6.16. If they are gone: look for cracks in C20 and C22 to C24, and replace C20 if TP1 reads low in 3.6 | |
+| 3.0 | Edge rails | Still attached. Leave them on until 6.16. If they are gone: look for cracks in C22 to C24, and replace them if TP1 reads low in 3.6 | |
 | 3.1 | Look at both sides under magnification | No bridges, missing parts, tilted parts or solder balls. Look hardest at U1, U10, U14, U15, U16 | |
 | 3.1a | The 8 shell legs of J10 and J17 | Solder in every hole. The legs end inside the board, so add solder from the top if one is empty | |
 | 3.2 | Pin 1 and polarity marks on the real board, as in 2.7 and 2.8 | All correct | |
@@ -166,7 +166,7 @@ No speakers and no strip. USB meter in the POWER cable. **Before each soldering 
 | 6.13 | BOOT pressed while playing | Nothing happens | |
 | 6.14 | `off`, `on`, `reset`, `bootsel` | Do what the README says. LEDs go dark in `bootsel` | |
 | 6.15 | Debug Probe on J4 and J15 | Both connect | |
-| 6.16 | Now cut off the edge rails: board flat, fine saw, rotary tool or knife, on the rail's side of the groove. **Never bend or snap them.** Then measure TP1 to ground again | Same as in 3.6. If it is lower, C20 or one of C22 to C24 has cracked | |
+| 6.16 | Now cut off the edge rails: board flat, fine saw, rotary tool or knife, on the rail's side of the groove. **Never bend or snap them.** Then measure TP1 to ground again | Same as in 3.6. If it is lower, one of C22 to C24 has cracked | |
 
 ## 7. Power, heat and chargers
 
@@ -230,7 +230,7 @@ Solder the strip only after part 7 passes. Check 5V, DATA and GND against the st
 | 1.4 | FLT pin of U14 also goes low for a moment when current flows back from C40 and C41 (tps25947.pdf p.38) | The firmware would have counted each one as a fault, and 5 in a minute keep the amps off | Firmware: counts only if it stays low for 50 ms. A real fault lasts about 110 ms | Simulated. On the bench in 7.13 |
 | 1.12 | Shell legs of J10 and J17 had no solder paste | GCT's drawing marks them as solder areas. They hold the connector, and are too short to solder well from the back | Paste added, as on KiCad's own footprint | In the paste file. On the board in 3.1a |
 | 1.3 | Ground area on In2 0.2 mm from the right edge, guide lines 0.12 mm wide | Allowed with nothing to spare (0.2 mm), and below JLCPCB's 0.15 mm for printed lines | 0.4 mm and 0.15 mm | DRC with JLCPCB's limits: 0 errors |
-| 2.3 | C20 1.35 mm and C22 to C24 2.38 mm from the top edge, all across it | The README asked JLCPCB to take the rails off by machine. They only do it by hand, along a V-cut, which bends the board. A cracked C20 can short the 20 V input | Order remark: rails stay on. You cut them off | In 3.0 and 6.16 |
+| 2.3 | C20 1.35 mm and C22 to C24 2.38 mm from the top edge, all across it | The README asked JLCPCB to take the rails off by machine. They only do it by hand, along a V-cut, which bends the board. A cracked C20 can short the 20 V input | C20 moved: now 5.4 mm from the edge and along it. C22 to C24 stayed, so the order remark asks for the rails to stay on, and you cut them off | DRC, net tracing and placement of the new files: no error. Rails in 3.0 and 6.16 |
 | 4.15 | +5V 5.3 to 5.65 V for some 10 us at worst **[calc]** | The LEDs allow 5.3 V, and this list did not say what to do | Fix described below 4.20 | On the bench in 4.15 |
 | 7.8 | About 10 W per channel nonstop into 4 ohm, 14 W into 8 ohm, at 25 C **[calc]** | The README said 16 to 18 W | README corrected. The firmware already protects the amps | On the bench in 7.8 |
 | 1.4 | FB1 to FB4, R35, R36, R43 | Notes on two sheets named an older part, 50 A | Notes name the ordered part, 70 A | Netlist unchanged |

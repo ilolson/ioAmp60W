@@ -93,7 +93,7 @@ Option names as on 1 Jan 2027. Leave everything not listed here as it is.
    | Bake Components | **Yes**, for C52917434 | The LEDs take up moisture (MSL 5a) |
    | Photo Confirmation | **Yes** | Pictures of the finished boards before they ship, about 8 dollars |
    | Board Cleaning | **No** | Washing can ruin the microphone |
-   | Depanel boards & edge rail before delivery | **No** | They snap the rails off by hand. That can crack C20 and short the 20 V input |
+   | Depanel boards & edge rail before delivery | **No** | They snap the rails off by hand. That can crack C22 to C24 near the top edge and short the 20 V input |
 
 5. **Paste this into the assembly remark** ("Other requirements"), and point 1 into the PCB remark too.
 
@@ -108,7 +108,7 @@ Option names as on 1 Jan 2027. Leave everything not listed here as it is.
 
 6. **Order as few boards as you can.** Rev A has never been built. JLCPCB assembles at least 2. Take one board through parts 3 to 6 of the [checklist](docs/revA_verification_checklist.md) before you order more.
 7. **Check the placement file** when JLCPCB mails you (Order History, Confirm Parts Placement or DFM Analysis) against [revA_rotations.md](docs/revA_rotations.md). They build from this file, not from the preview on the order page. Look at MK1 first.
-8. **Test the boards with the edge rails still on, then cut the rails off yourself.** Lay the board flat and use a fine saw, a rotary tool or a knife in several passes, on the rail's side of the groove. Never bend or snap it: C20 sits 1.35 mm from the top edge. Wear a mask and glasses against the glass dust. Measure the resistance from TP1 to GND before and after. If it drops, C20 or one of C22 to C24 has cracked.
+8. **Test the boards with the edge rails still on, then cut the rails off yourself.** Lay the board flat and use a fine saw, a rotary tool or a knife in several passes, on the rail's side of the groove. Never bend or snap it: C22 to C24 sit 2.4 mm from the top edge and can crack. Wear a mask and glasses against the glass dust. Measure the resistance from TP1 to GND before and after. If it drops, one of them has cracked.
 
 If you change the board, export again with the [KiCad JLCPCB tools](https://github.com/Bouni/kicad-jlcpcb-tools) plugin. Leave "Use global corrections" off, because it deletes this project's rotation rules.
 

@@ -50,7 +50,7 @@ The USB impedance comes from a 2D field calculation, not a JLCPCB result or a me
 
 ## Checks
 
-KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **0 errors**. A second run with JLCPCB's published limits, read on 30 Dec 2026, also gives 0 errors. Both were repeated on 31 Dec 2026 after the changes below.
+KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **0 errors**. A second run with JLCPCB's published limits, read on 30 Dec 2026, also gives 0 errors. Both were repeated on 31 Dec 2026 and 1 Jan 2027 after the changes below.
 
 The first pass had 10 errors, all inside supplied footprints. The pads were trimmed on the board and in `CustomLibs/ioAmp60W.pretty`:
 
@@ -77,8 +77,7 @@ Nothing else in the copper moved: all 2003 tracks and 814 vias are where they we
 
 ## Changes of 1 Jan 2027
 
-No copper, part or order file changed.
-
+- **C20 moved away from the top edge.** It lay across the edge, 1.35 mm from it, where snapping off JLCPCB's rails could crack it and short 20 V. It now lies along the edge, 5.4 mm from it, below C22 to C24 and closer to U10. Its ground pad has 3 vias of its own. No other part, track or via moved. The 20 V path from J10 to U10 loses 1.3 mW more at 5 A **[calc]**. The order files were exported again.
 - **Title block** of the board says ioAmp60W rev A. It still had Raspberry Pi's text.
 - **Net class USB_DIFF_90** now applies to USB_D+ and USB_D-, with the widths on the board (0.24 mm lines, 0.16 mm gap). Its name pattern was wrong, so KiCad would have drawn new USB lines with the default widths.
 - **Notes** on the main, amps and power sheets corrected: R77 to R80, the 0 ohm links (70 A) and the inrush current.
@@ -86,7 +85,7 @@ No copper, part or order file changed.
 ## Check before ordering
 
 - Check every rotation in JLCPCB's placement file, especially ICs, diodes, LEDs and electrolytic capacitors. Steps in the [README](../README.md#ordering-from-jlcpcb).
-- **Nobody may snap off the edge rails.** JLCPCB joins them with a V-cut, and snapping bends the board up to about 5 mm from the edge. C20 (1.35 mm) and C22 to C24 (2.38 mm) lie across the top edge and can crack, and a crack can short 20 V. C85 to C88 (1.23 mm) lie along the bottom edge. The bodies of J4, J15 (0.1 mm) and D38 to D49 (0.6 mm) are closer still. Order with the rails on and cut them off yourself, see the [README](../README.md#ordering-from-jlcpcb). Copper of +5V_LED and +3V3 on In2 starts 0.40 mm inside the edge.
+- **Nobody may snap off the edge rails.** JLCPCB joins them with a V-cut, and snapping bends the board up to about 5 mm from the edge. C22 to C24 (2.38 mm) lie across the top edge and can crack, and a crack can short 20 V. C85 to C88 (1.23 mm) lie along the bottom edge. The bodies of J4, J15 (0.1 mm) and D38 to D49 (0.6 mm) are closer still. Order with the rails on and cut them off yourself, see the [README](../README.md#ordering-from-jlcpcb). Copper of +5V_LED and +3V3 on In2 starts 0.40 mm inside the edge.
 - **Power paths:** at full current (4 to 5 A) every section from J10 to the speaker terminals loses less than 20 mV and 0.1 W **[calc]**. Not measured. Check both amps at full power.
 - TDM lines are 36 to 51 mm with 5 to 7 vias, slightly longer than in the first pass. Look at BCLK on a scope.
 - Bottom-layer signals cross gaps between the In2 power areas. The ground fill beside them is the main return path.
@@ -100,7 +99,7 @@ No copper, part or order file changed.
 
 None of this is worth a change to the checked rev A files:
 
-- Keep parts 5 mm away from the long edges, or at least turn C20 and C22 to C24 along the edge. Then the rails are far less of a risk.
+- Keep parts 5 mm away from the long edges, or at least turn C22 to C24 along the edge, as C20 is now. Then the rails are far less of a risk.
 - Vias under U14, as TI asks (tps25947.pdf p.63).
 - A bigger capacitor on +5V, if 4.15 of the [checklist](revA_verification_checklist.md) shows more than 5.3 V.
 - SW3 and SW4 further from C41, which is 16 mm tall: now a finger only reaches them from below.
