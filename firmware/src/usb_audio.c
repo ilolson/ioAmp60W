@@ -15,6 +15,7 @@ static bool    filled, mic_on, cable, connected;
 
 void usb_init(void) {
     gpio_init(PIN_VBUS_DET);
+    gpio_disable_pulls(PIN_VBUS_DET);  // the chip's own pull-down would lower what R75 and R76 give
     tusb_init();
     tud_disconnect();            // until VBUS_DET shows a cable
 }

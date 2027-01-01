@@ -42,7 +42,7 @@ No pin is spare. GPIO 22 to 24 only reach the backup mic header, so they are fre
 | BOOTSEL | Unchanged: QSPI_SS, R6 1k, SW1, GND |
 | J2, J3 (36-pin headers) | Removed: they would hang stubs on every audio clock. J15 (serial) replaces them. J16 (spare GPIO) was replaced by the volume buttons on 30 Dec 2026 |
 | J1, C1 | Removed with the micro-USB port. J17 and C74 replace them |
-| Core regulator, L1, crystal, decoupling | Same connections and values as before: 128 pins compared. Only the two SWD lines at J4 changed, through R77 and R78 |
+| Core regulator, L1, crystal, decoupling | Same connections and values as before: 128 pins compared. Only the two SWD lines at J4 changed, through R77 and R78. Since 31 Dec 2026 C10 at U1 pin 23 is 4.7 uF instead of 100 nF, as RP p.401 and p.413 ask and as on the Pico 2 |
 
 ### Debug connectors
 
@@ -83,7 +83,7 @@ TH1 is a Murata NCP15XH103F03RC: 10k 1 % at 25 C, B 3434 K from 25 to 85 C, 0402
 
 ### Chip version
 
-Order RP2354A stepping **A3 or later**. On A2, a floating input can leak about 120 uA and sit near 2.2 V (RP p.1359); the VBUS_DET divider is far too weak to overcome that. Fixed in A3 (RP p.1350).
+Order RP2354A stepping **A3 or later**. On A2, a floating input can leak about 120 uA and sit near 2.2 V (RP p.1359); with the AUDIO cable out only R76 pulls VBUS_DET down, too weakly to overcome that. Fixed in A3 (RP p.1350).
 
 ## 2. Amps (U15, U16)
 
@@ -133,10 +133,12 @@ J14 (backup I2S mic): 1 +3V3, 2 GND, 3 SCK, 4 WS, 5 SD, 6 GND (L/R select). Modu
 | J17 D+ | U17 pin 3, out on 4, then R7 (27R) at U1 | ESD p.1, RP p.17 |
 | J17 D- | U17 pin 1, out on 6, then R8 (27R) at U1. U17's two channels are identical, so they were swapped to route D+ and D- without crossing | ESD p.1, RP p.17 |
 | VBUS_AUDIO | C74 1 uF, divider, TP45 only. Not joined to any board rail | Your spec |
-| R75 100k, R76 150k | 5.5 V gives 3.30 V, below the 3.63 V limit with the board off. 4.4 V gives 2.6 V, above the 2.0 V high level | RP p.1336, p.1337 |
+| R75 10k, R76 15k | 5.5 V gives 3.30 V, below the 3.63 V limit with the board off. 4.4 V gives 2.6 V, and still 2.26 V against the chip's own pull-down. A high needs 2.0 V **[calc]** | RP p.1336 to p.1338 |
 | U17 pin 5 | 100 nF to GND. 0R link R74 to VBUS_AUDIO **not fitted** | See below |
 
-**R74 differs from ST's drawing [judgement].** ST connects pin 5 to VBUS (ESD p.11). With that link, after the cable is pulled the pull-up on D+ feeds through U17 into VBUS_AUDIO, about 2.7 V **[calc]**, and VBUS_DET lands between a valid low and a valid high. Without it, U17 still clamps D+ and D-. Fit R74 to go back to ST's circuit.
+**Keep R75 and R76 this low.** After a reset the chip's own pull-down on GPIO19 is on (RP p.716), 36k at the strongest (RP p.1338). With 100k and 150k, used until 31 Dec 2026, the pin got only 1.1 to 2.0 V, so the board might never have noticed the computer. The divider takes 0.2 mA from the computer's port.
+
+**R74 differs from ST's drawing [judgement].** ST connects pin 5 to VBUS (ESD p.11). With that link, after the cable is pulled the pull-up on D+ feeds through U17 into VBUS_AUDIO, about 2.5 V **[calc]**, and VBUS_DET lands between a valid low and a valid high. Without it, U17 still clamps D+ and D-. Fit R74 to go back to ST's circuit.
 
 ## 5. LEDs
 
@@ -161,7 +163,7 @@ J14 (backup I2S mic): 1 +3V3, 2 GND, 3 SCK, 4 WS, 5 SD, 6 GND (L/R select). Modu
 
 ## 6. Parts chosen
 
-Every fitted part has its LCSC/JLCPCB number in the `LCSC` field and its maker number in `MPN`, on the symbol and on the board footprint. Numbers were checked against JLCPCB listings on 2026-12-30. Stock changes, so check it again when ordering.
+Every fitted part has its LCSC/JLCPCB number in the `LCSC` field and its maker number in `MPN`, on the symbol and on the board footprint. Numbers were checked against JLCPCB listings on 2026-12-30, and all 63 again on 2026-12-31. Stock changes, so check it again when ordering.
 
 | Parts | Part | Footprint | Basis |
 |---|---|---|---|
@@ -171,6 +173,9 @@ Every fitted part has its LCSC/JLCPCB number in the `LCSC` field and its maker n
 | D12, D13 | Diodes Incorporated B340A-13-F, 3 A 40 V, 80 A surge | SMA | DS30891 p.1, p.2, pads p.5 (https://www.diodes.com/assets/Datasheets/ds30891.pdf). Replaces the SMC SS34 to save space. An SS34 in SMA also fits |
 | FB1 to FB4, R35, R36, R43 | Milliohm HoLLR1206-1W-0R-1%, 0R metal, 70 A | 1206 | Maker's datasheet p.2, p.3. Replaces KOA TLRZ2BTTD, which had no stock. Do not swap in an ordinary 1206 0R. At FB1 to FB4 a 1206 ferrite fits later, but the 120 ohm ones found are rated 6 A and TI lists 7 A (AMP p.82) |
 | J12, J13 | Phoenix Contact 1715721, 5.08 mm screw terminal | 2 pins, 1.3 mm holes | JLCPCB listing C480516 (17.5 A) |
+| U12 | TI TLV75533PDRVR, 3.3 V, 500 mA | WSON-6, 2 x 2 mm | TI SBVS320D p.3 to p.5 (https://www.ti.com/lit/ds/symlink/tlv755p.pdf). Replaces TLV75733PDRVR (1 A), which could only be pre-ordered on 31 Dec 2026. Same pins. The board needs about 150 mA **[calc]** |
+| D10 | ElecSuper ESTVS2200DRVR, for 22 V, clamps at 28.6 V at most at 70 A | DFN-6, 2 x 2 mm | Maker's datasheet Rev 1.1 p.2, p.3, p.6. Replaces TI TVS2200DRVR, same reason. Same pins |
+| SW1 to SW4 | SHOU HAN TS3425BA, 2.5 mm tall, 50 mA 12 V | 4.2 x 3.2 mm, 4 pads | Maker's drawing. Replaces Würth 434133025816, same reason. Legs 1 and 2 are joined inside, and 3 and 4, as before |
 
 Test points are 1.0 mm pads. To keep the number of part types down, every 10k and 100k on the added sheets is 1%, and every 0603 1 uF is a 50 V part.
 
@@ -196,6 +201,8 @@ This replaces the 76.8 MHz idea in the power review, which does not divide evenl
 5. Enter software shutdown before pulling SDZ low (AMP p.87).
 6. Turn off the USB pull-up when VBUS_DET is low.
 7. Limit LED brightness, on the board and on the strip: neither has a current limit of its own. Strip 1.5 A at most, and all of +5V 3 A. On a 5 V port without a PD contract, stay inside the Type-C current level (TPS25730A register 0x40, bits 3-2).
+8. Turn off the chip's own pull-down on GPIO19 (VBUS_DET). With today's R75 and R76 it also works without this.
+9. Treat AMP_PWR_FLT_N as a fault only after about 50 ms low. Shorter lows come from current flowing back from C40 and C41 (tps25947.pdf p.38). AMP_PWR_OK stays high then (p.39).
 
 ## 9. Checks
 

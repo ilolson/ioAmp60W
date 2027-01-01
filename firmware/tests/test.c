@@ -144,6 +144,21 @@ static void test_power(void) {
     pwr_init(&f, now);
     in = (pwr_in_t){ .v20_mv = 20000, .pwr_ok = true, .amp_init = -1 };
     run(210);   CHECK(f.state == PWR_COOLDOWN && f.fault == FAULT_AMP_INIT);
+    // The eFuse's fault pin also goes low for a moment when current flows back. Only a long low counts.
+    pwr_init(&f, now);
+    in = (pwr_in_t){ .v20_mv = 20000, .pwr_ok = true, .amp_init = 1 };
+    run(300);   CHECK(f.state == PWR_RUN);
+    for (int i = 0; i < 100; i++) { in.efuse_fault = true; run(25); in.efuse_fault = false; run(1); }
+    CHECK(f.state == PWR_RUN && f.faults == 0);
+    in.efuse_fault = true;
+    run(50);    CHECK(f.state == PWR_RUN);
+    run(1);     CHECK(f.state == PWR_COOLDOWN && f.fault == FAULT_EFUSE && f.faults == 1 && !pwr_efuse_on(&f));
+    run(30000); CHECK(f.state == PWR_LOCKED && f.fault == FAULT_EFUSE);
+    pwr_init(&f, now);
+    in.efuse_fault = false;
+    run(300);   CHECK(f.state == PWR_RUN);
+    in.pwr_ok = false;                          // the other pin counts at once
+    run(1);     CHECK(f.state == PWR_COOLDOWN && f.fault == FAULT_EFUSE);
 }
 
 static void test_weak_port(void) {

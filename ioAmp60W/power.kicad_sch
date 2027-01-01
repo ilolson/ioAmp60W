@@ -5561,7 +5561,7 @@
 		)
 		(uuid "140d2678-fe7d-5a49-ba21-9e345f191497")
 	)
-	(text "Output capacitor: C5 (10 uF) on the main sheet,\nkept from the Raspberry Pi design. Place at U12 pin 1.\n\nInput absolute maximum is 6 V (tlv757p p.4).\nNever connect +20V here.\n\nU12 replaces the old regulator U2."
+	(text "Output capacitor: C5 (10 uF) on the main sheet,\nkept from the Raspberry Pi design. Place at U12 pin 1.\n\nInput absolute maximum is 6 V (tlv755p p.4).\nNever connect +20V here.\n\nU12 replaces the old regulator U2."
 		(exclude_from_sim no)
 		(at 391.16 213.36 0)
 		(effects
@@ -25197,7 +25197,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TVS2200DRVR"
+		(property "Value" "ESTVS2200DRVR"
 			(at 114.3 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25219,7 +25219,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "${KIPRJMOD}/../Datasheets/tvs2200.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/67d17f513677eb5b8ac1f0871ecbdb05.pdf?productCode=C42400188"
 			(at 121.92 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -25241,7 +25241,7 @@
 				)
 			)
 		)
-		(property "MPN" "TVS2200DRVR"
+		(property "MPN" "ESTVS2200DRVR"
 			(at 121.92 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -25252,7 +25252,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C523793"
+		(property "LCSC" "C42400188"
 			(at 121.92 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -25731,7 +25731,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TLV75733PDRVR"
+		(property "Value" "TLV75533PDRVR"
 			(at 426.72 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25753,7 +25753,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "${KIPRJMOD}/../Datasheets/tlv757p.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv755p.pdf"
 			(at 436.88 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -25764,7 +25764,7 @@
 				)
 			)
 		)
-		(property "Description" "3.3V 1A LDO. Absolute maximum input 6V"
+		(property "Description" "3.3V 500mA LDO. Absolute maximum input 6V"
 			(at 436.88 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -25775,7 +25775,7 @@
 				)
 			)
 		)
-		(property "MPN" "TLV75733PDRVR"
+		(property "MPN" "TLV75533PDRVR"
 			(at 436.88 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -25786,7 +25786,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2868428"
+		(property "LCSC" "C2861750"
 			(at 436.88 177.8 0)
 			(hide yes)
 			(show_name no)

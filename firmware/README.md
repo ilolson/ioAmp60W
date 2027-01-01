@@ -32,7 +32,7 @@ How it protects the board:
 | Charger too weak | Reads what the charger agreed to (up to 20 V 5 A) and keeps total power inside it, bass peaks included. If it can't tell, it assumes 20 W |
 | Amps draw more than planned | Measures the amp current through the eFuse and turns the power down within a few ms. If the reading is far too low for the speaker power, it limits the speakers to 10 W in all until you type `reset` |
 | Too much heat | Limit of 16 W per speaker averaged over a few seconds, less as the amps pass 95 °C |
-| Amp or eFuse fault | Everything off, retry after 2 s. After 5 faults in a minute it stays off until you type `reset` |
+| Amp or eFuse fault | Everything off, retry after 2 s. After 5 faults in a minute it stays off until you type `reset`. The eFuse's fault pin counts only after 50 ms: it also goes low for a moment when current flows back from C40 and C41 |
 | LEDs | All together capped at 400 mA. On a weak 5 V port less: on basic USB 140 mA with the strip set to 60 LEDs, 200 mA with `strip 0` |
 | LED strip, which has no fuse | Capped at 1.5 A, worked out from the colours, not measured. Its power comes off the amps' share of the charger. Dark on basic USB |
 | 5 V converter gets hot | Dims the strip from 75 °C, dark at 95 °C, measured beside the converter |

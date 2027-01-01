@@ -28,6 +28,8 @@ typedef struct {
     uint32_t    since_ms;
     uint32_t    window_ms;
     unsigned    faults;     // in the current window
+    bool        flt_low;    // the eFuse's fault pin
+    uint32_t    flt_ms;     // and when it last changed
 } pwr_fsm_t;
 
 void pwr_init(pwr_fsm_t *f, uint32_t now_ms);

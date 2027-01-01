@@ -1382,7 +1382,7 @@
 		)
 		(uuid "6b784a32-2566-5a2b-89a0-e1530c099ecf")
 	)
-	(text "VBUS_AUDIO comes from the PC. It is only sensed. Never join it to +5V or +5V_LED.\nR72 and R73: one per CC pin, never shared.\nR75/R76: 5.5 V gives 3.30 V, under the 3.63 V limit of GPIO19 with the board off (rp2350 p.1336). 4.4 V gives 2.6 V, above the 2.0 V high level (p.1337).\n\nR74 stays unfitted. With it fitted, the USB pull-up on D+ would feed back through U17 into VBUS_AUDIO after unplugging, and VBUS_DET could stay high.\nU17 still clamps D+ and D- to ground and to C73 (DS_usblc6-2 p.1). ST draws pin 5 on VBUS (p.11), so R74 lets you go back to that.\n\nRoute D+ and D- through U17: J17 to pins 1 and 3, out on pins 6 and 4, then R7 and R8 beside U1. U17 goes close to J17."
+	(text "VBUS_AUDIO comes from the PC. It is only sensed. Never join it to +5V or +5V_LED.\nR72 and R73: one per CC pin, never shared.\nR75/R76: 5.5 V gives 3.30 V, under the 3.63 V limit of GPIO19 with the board off (rp2350 p.1336). 4.4 V gives 2.6 V, above the 2.0 V high level (p.1337).\nKeep them this low: the chip starts with its own pull-down on (36k at least, p.1338). With 10k/15k the pin still gets 2.26 V at 4.4 V. With 100k/150k it got only 1.1 V to 2.0 V.\n\nR74 stays unfitted. With it fitted, the USB pull-up on D+ would feed back through U17 into VBUS_AUDIO after unplugging, and VBUS_DET could stay high.\nU17 still clamps D+ and D- to ground and to C73 (DS_usblc6-2 p.1). ST draws pin 5 on VBUS (p.11), so R74 lets you go back to that.\n\nRoute D+ and D- through U17: J17 to pins 1 and 3, out on pins 6 and 4, then R7 and R8 beside U1. U17 goes close to J17."
 		(exclude_from_sim no)
 		(at 182.88 116.84 0)
 		(effects
@@ -2836,7 +2836,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150k 1%"
+		(property "Value" "15k 1%"
 			(at 114.3 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2880,7 +2880,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1503T5E"
+		(property "MPN" "0603WAF1502T5E"
 			(at 111.76 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -2891,7 +2891,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22807"
+		(property "LCSC" "C22809"
 			(at 111.76 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -3324,7 +3324,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "10k 1%"
 			(at 114.3 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3368,7 +3368,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 111.76 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -3379,7 +3379,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25804"
 			(at 111.76 90.17 0)
 			(hide yes)
 			(show_name no)

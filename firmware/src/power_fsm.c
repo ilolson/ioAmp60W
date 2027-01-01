@@ -4,6 +4,7 @@
 #define SETTLE_MS        200    // 20 V must be steady this long
 #define EFUSE_TIMEOUT_MS 1000   // charging 940 uF takes 50 to 300 ms
 #define INIT_TIMEOUT_MS  500
+#define EFUSE_FAULT_MS   50     // shorter is only current flowing back from C40 and C41 (tps25947.pdf p.38)
 #define COOLDOWN_MS      2000   // the amps need 1.5 s after overcurrent or overheating
 #define FAULT_WINDOW_MS  60000
 #define MAX_FAULTS       5
@@ -24,6 +25,8 @@ static void fail(pwr_fsm_t *f, pwr_fault_t why, uint32_t now) {
 bool pwr_step(pwr_fsm_t *f, const pwr_in_t *in, uint32_t now) {
     pwr_state_t before = f->state;
     uint32_t t = now - f->since_ms;
+    if (in->efuse_fault != f->flt_low) { f->flt_low = in->efuse_fault; f->flt_ms = now; }
+    bool efuse_fault = f->flt_low && now - f->flt_ms >= EFUSE_FAULT_MS;
 
     // Losing the charger is normal, not a fault: go back and wait.
     if (pwr_efuse_on(f) && (in->v20_mv < V20_OFF_MV || in->v20_mv > V20_MAX_MV)) {
@@ -37,16 +40,16 @@ bool pwr_step(pwr_fsm_t *f, const pwr_in_t *in, uint32_t now) {
         else if (t >= SETTLE_MS) enter(f, PWR_EFUSE, now);
         break;
     case PWR_EFUSE:
-        if (in->pwr_ok && !in->efuse_fault) enter(f, PWR_AMP_INIT, now);
-        else if (t >= EFUSE_TIMEOUT_MS) fail(f, in->efuse_fault ? FAULT_EFUSE : FAULT_EFUSE_TIMEOUT, now);
+        if (in->pwr_ok && !efuse_fault) enter(f, PWR_AMP_INIT, now);
+        else if (t >= EFUSE_TIMEOUT_MS) fail(f, efuse_fault ? FAULT_EFUSE : FAULT_EFUSE_TIMEOUT, now);
         break;
     case PWR_AMP_INIT:
-        if (!in->pwr_ok || in->efuse_fault) fail(f, FAULT_EFUSE, now);
+        if (!in->pwr_ok || efuse_fault) fail(f, FAULT_EFUSE, now);
         else if (in->amp_init > 0) enter(f, PWR_RUN, now);
         else if (in->amp_init < 0 || t >= INIT_TIMEOUT_MS) fail(f, FAULT_AMP_INIT, now);
         break;
     case PWR_RUN:
-        if (!in->pwr_ok || in->efuse_fault) fail(f, FAULT_EFUSE, now);
+        if (!in->pwr_ok || efuse_fault) fail(f, FAULT_EFUSE, now);
         else if (in->amp_fault) fail(f, FAULT_AMP, now);
         break;
     case PWR_COOLDOWN:

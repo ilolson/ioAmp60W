@@ -1,6 +1,6 @@
 # Rev A: PCB layout
 
-93.3 x 44.4 mm, 4 layers, all parts on the top. 304 footprints, 228 fitted. Nothing here has been simulated or built.
+93.3 x 44.4 mm, 4 layers, all parts on the top. 306 footprints, 228 fitted. Nothing here has been simulated or built.
 
 ## Layers
 
@@ -45,12 +45,12 @@ The USB impedance comes from a 2D field calculation, not a JLCPCB result or a me
 |---|---|---|
 | TAS2780 | 88 | PVDD, VBAT and bootstrap capacitors at the pins, output sense taken after the 0R links, ground pad vias |
 | TPSM53603 | 23 | Capacitors at the VIN and VOUT corners, AGND joined at one point (NT1) |
-| TPS25947 | 62-64 | ILM, ITIMER and dVdt parts next to U14, wide IN and OUT copper |
+| TPS25947 | 62-64 | ILM, ITIMER and dVdt parts next to U14, wide IN and OUT copper. **Not followed:** TI also wants vias under the chip (p.63). There are none, so look at U14 when measuring heat |
 | TPS25730A | 45-49 | DRAIN pads on their own copper, top and bottom, joined by 6 vias and connected to nothing else |
 
 ## Checks
 
-KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **0 errors**. A second run with JLCPCB's published limits, read on 30 Dec 2026, also gives 0 errors.
+KiCad 10.0.6 DRC with the project's rules: 0 unconnected items, 0 differences from the schematic, **0 errors**. A second run with JLCPCB's published limits, read on 30 Dec 2026, also gives 0 errors. Both were repeated on 31 Dec 2026 after the changes below.
 
 The first pass had 10 errors, all inside supplied footprints. The pads were trimmed on the board and in `CustomLibs/ioAmp60W.pretty`:
 
@@ -66,14 +66,24 @@ Copper on In1, In2 and B.Cu is cut away under L1 and the VREG_LX node (rp2350.pd
 
 Passing DRC does not prove the board works.
 
+## Changes of 31 Dec 2026
+
+- **Ground around the core regulator.** From the first layout on, the ground pads of C6 and C7 were left out of the ground copper beside them, and that copper also reached under L1. Both now match Raspberry Pi's board (rp2350.pdf p.409 to p.414). Resistance from U1's VREG_PGND pin to C6 and C7 **[calc]**: 1.76 and 2.41 mohm, theirs 1.76 and 2.43, before 2.54 and 4.59.
+- **USB-C shell legs.** J10 and J17 now get solder paste on all four shell legs, as on KiCad's own footprint for this part. The legs are 0.95 mm long in a 1.6 mm board, so they can't be soldered well from the back.
+- **Ground area on In2.** Its right side is now 0.4 mm from the board edge like all other planes. It was 0.2 mm.
+- **Guide lines** to test point numbers are 0.15 mm wide, JLCPCB's minimum. They were 0.12 mm.
+
+Nothing else in the copper moved: all 2003 tracks and 814 vias are where they were.
+
 ## Check before ordering
 
-- Check every rotation in JLCPCB's placement preview, especially ICs, diodes, LEDs and electrolytic capacitors.
+- Check every rotation in JLCPCB's placement file, especially ICs, diodes, LEDs and electrolytic capacitors. Steps in the [README](../README.md#ordering-from-jlcpcb).
+- Keep hands off the edge rails: C20, C22 to C24 and C85 to C88 are ceramic capacitors 1.0 to 2.4 mm from the long edges, and bending can crack them. A cracked C20 or C22 to C24 can short 20 V.
 - **+20V_AMP and VBAT** are wider than in the first pass, but heating has not been calculated or measured. Check both amps at full power.
 - TDM lines are 36 to 51 mm with 5 to 7 vias, slightly longer than in the first pass. Look at BCLK on a scope.
 - Bottom-layer signals cross gaps between the In2 power areas. The ground fill beside them is the main return path.
 - U12 has no label since 30 Dec 2026: TH1 took its place. U12 is the small chip below U11, to the right of U13.
 - Every test point has its number on the front since 30 Dec 2026, so the map on the back is gone. Where there is no room beside a pad, a thin line joins it to its number: TP16, 25, 32, 34, 36 and 42 among others.
-- Printed text has 0.15 mm lines and is 1.0 mm tall, JLCPCB's minimum, where there is room. 32 labels are still 0.8 to 0.9 mm and may print faintly.
+- Printed text has 0.15 mm lines and is 1.0 mm tall, JLCPCB's minimum, where there is room. 34 labels are still 0.8 to 0.9 mm and may print faintly.
 - Ground runs unbroken around the whole edge on In1, and around the back except at the screw holes. On the front it is still cut at R44 and at R51/C56, whose pads sit too close to the top edge.
 - Speaker polarity is printed on the front beside each terminal (TOP -, BOT +) and on the back at each pin.

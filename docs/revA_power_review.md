@@ -14,11 +14,12 @@ Approved decisions:
 | 6 | 2026-12-30: ask for up to 5 A (100 W), eFuse limit 4.9 A, amp current read by the RP2354A | 2h |
 | 7 | 2026-12-30: buck EN = 100k / 43k, so the board also runs from a 5 V port, without the amps | 2i |
 | 8 | 2026-12-30: LED strip pads J18 on +5V_BUCK without a fuse, limited by firmware. Thermistor beside U11 | 2j |
+| 9 | 2026-12-31: U12 is now TLV75533P (500 mA) and D10 is ElecSuper ESTVS2200DRVR. The first choices, TLV75733P and TI TVS2200, could only be pre-ordered at JLCPCB. Same pins and pads | 2f, 2g, 3 |
 
 
 Page numbers are PDF page numbers of the files in `Datasheets/`, which is no longer kept in this repository. Short names:
-PD = tps25730a.pdf, BUCK = tpsm53603.pdf, FUSE = tps25947.pdf, LDO33 = tlv757p.pdf, AMP = tas2780.pdf,
-TVS = tvs2200.pdf, LDO18 = lp5912.pdf, USBC = usb4105.pdf (GCT drawing), SMBJ = DS_smbj22a.pdf, MIC = infineon-im72d128-datasheet-en.pdf, RP = RP-008374-DS-1-rp2350-product-brief.pdf.
+PD = tps25730a.pdf, BUCK = tpsm53603.pdf, FUSE = tps25947.pdf, LDO33 = tlv755p.pdf (SBVS320D), AMP = tas2780.pdf,
+TVS = ElecSuper ESTVS2200DRVR Rev 1.1, LDO18 = lp5912.pdf, USBC = usb4105.pdf (GCT drawing), SMBJ = DS_smbj22a.pdf, MIC = infineon-im72d128-datasheet-en.pdf, RP = RP-008374-DS-1-rp2350-product-brief.pdf.
 
 Marks used below:
 - **[calc]** worked out from datasheet numbers
@@ -129,8 +130,8 @@ The library has one plated 1.16 mm hole and no solder paste on the ground ring. 
 | dVdt 10 nF | OK. 0.2 V/ms, 100 ms ramp, 0.2 A inrush; worst case 0.34 A or 273 ms **[calc]**. Use a 50 V part. Above 10 nF it needs a 100 ohm series resistor (FUSE p.8, p.11, p.30) |
 | OVLO 22 to 23 V | OK with a catch: after tripping, it only releases once VIN drops about 9% (FUSE p.9). Set too low, a brick at 20.5 V could stay locked out. Proposed 470k/26.1k, 0.1%: trips at 22.4 to 23.3 V, releases at 20.4 to 21.3 V **[calc]** |
 | EN from GPIO with 10k pulldown | OK. Threshold 1.2 V, pin limit 6.5 V, so never tie it to +20V (FUSE p.7, p.9) |
-| TLV75733 and LP5912 never on +20V | Correct. TLV757 absolute maximum is 6 V (LDO33 p.4) |
-| SMBJ22A as DNP | Harmless, but not a substitute. It clamps at 35.5 V (SMBJ p.3); the PD chip and eFuse are rated 28 V (PD p.8, FUSE p.7). TVS2200 clamps at 28.4 V max at 40 A (TVS p.1) |
+| TLV75533 and LP5912 never on +20V | Correct. TLV755P absolute maximum is 6 V (LDO33 p.4) |
+| SMBJ22A as DNP | Harmless, but not a substitute. It clamps at 35.5 V (SMBJ p.3); the PD chip and eFuse are rated 28 V (PD p.8, FUSE p.7). D10 clamps at 28.0 V max at 40 A (TVS p.3) |
 
 ### 2d. Signals (affects later sheets)
 
@@ -159,10 +160,10 @@ Also at risk with 3.3 V off: the audio-USB VBUS divider can push current into an
 
 | Part | Load | Result |
 |---|---|---|
-| PD switch | 5 A at most (7 A rated, PD p.9) | 0.73 W at 29 mohm, about 22 C rise at 30.5 C/W (PD p.11). Fine |
+| PD switch | 5 A at most (7 A rated, PD p.9) | 0.73 W at 29 mohm, about 42 C rise at 57.4 C/W (PD p.10). Fine up to about 80 C around it, but one of the hottest parts at full power. The 30.5 C/W used here before is for the other version, TPS25730AS |
 | Buck | about 2.1 A (3 A rated, BUCK p.4) | About 1.2 W, about 25 C rise on 4 layers (BUCK p.24) |
 | eFuse | 4.4 A in bursts, about 1.9 A nonstop (5.5 A rated, FUSE p.8) | 0.55 W in bursts, 0.1 W nonstop at 28 mohm. Far more while limiting current |
-| TLV75733 | about 150 mA estimated | 0.26 W, about 26 C rise at 100 C/W (LDO33 p.5). Keep below about 440 mA at 50 C ambient |
+| TLV75533 | about 150 mA estimated (500 mA rated, LDO33 p.4) | 0.26 W, about 26 C rise at 100 C/W (LDO33 p.5). Keep below about 440 mA at 50 C ambient |
 
 **Layers:** the thermal figures above assume 4-layer boards, and this board has 2. I recommend 4 layers, keeping the Raspberry Pi core area identical on the outer layers.
 
@@ -173,8 +174,8 @@ Also at risk with 3.3 V off: the audio-USB VBUS divider can push current into an
 | TPS25730ADREFR | Match PD p.4, p.5 | Matches PD p.62 | Pads 20-22, 23-25, 32-33 and 34-35 are merged in both, correctly. Add the solder-mask-defined openings TI shows |
 | TPSM53603RDAR | Match BUCK p.3 | Matches BUCK p.33 | PGND is pads 15, 16 and 17: connect all |
 | TPS259470ARPWR | Match FUSE p.5 | Matches FUSE p.73 | Pads 11-14 are the legs of pins 1, 4, 7 and 10: connect each to its partner. On this variant pin 3 = AUXOFF, pin 4 = FLT |
-| TLV75733PDRVR | Match LDO33 p.3 | Matches LDO33 p.36 | None |
-| TVS2200DRVR | Match TVS p.3 | Matches TVS p.19 | TVS p.3 is drawn as a *bottom view*. The library is correctly not mirrored |
+| TLV75533PDRVR | Match LDO33 p.3 | Matches LDO33 p.43, pads slightly larger | None |
+| ESTVS2200DRVR | Match TVS p.2 and p.6 | Matches TVS p.8, pads longer towards the outside | TVS p.2 is drawn as a *bottom view*, p.6 from the top. The library is correctly not mirrored |
 | TAS2780RYAR | Match AMP p.3 | Matches AMP p.96 | AMP p.3 is also a *bottom view*; library is correct. Pads 31-34 are the legs of pins 1, 9, 16 and 24. Pad 29 is 0.075 mm long, harmless |
 | IM72D128V01 | Match MIC p.11 | **Wrong hole and paste** | Fix, see F |
 | USBLC6-2SC6 | Match datasheet p.1 | Same pad size and pitch as p.13; rows 0.2 mm further apart | None |
@@ -251,8 +252,8 @@ Reference designators are provisional. "GND" is the main ground plane.
 
 | Part | Pin | Net | Source |
 |---|---|---|---|
-| D10 TVS2200DRVR | 1, 2, 3, 7 (pad) | GND | TVS p.3 |
-| | 4, 5, 6 | VBUS_PWR | TVS p.3 |
+| D10 ESTVS2200DRVR | 1, 2, 3, 7 (pad) | GND | TVS p.2, p.6 |
+| | 4, 5, 6 | VBUS_PWR | TVS p.2, p.6 |
 | D11 SMBJ22A, **DNP** | 1 (K) | VBUS_PWR | library symbol |
 | | 2 (A) | GND | library symbol |
 | D12 B340A (40 V, 3 A, DS30891 p.1) | K | VBUS_PWR | PD p.40 |
@@ -326,7 +327,7 @@ The bulk part also covers the 47 uF non-ceramic input TI suggests for the buck (
 | R_LINKLED (0 ohm or fuse) | +5V | +5V_LED | Separate LED feed. Total +5V capacitance 1000 uF max |
 | Two 0 ohm links, **DNP** | +5V | VBAT1S_L, VBAT1S_R | Only if you reject proposal A. On the amp sheet |
 
-### U12: TLV75733PDRVR
+### U12: TLV75533PDRVR
 
 | Pin | Name | Net / parts | Source (LDO33) |
 |---|---|---|---|

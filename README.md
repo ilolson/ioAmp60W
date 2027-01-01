@@ -19,7 +19,7 @@ The board asks its USB-C charger for up to 100 W (20 V, 5 A) and also works with
 | TPS25730A (U10) | Asks the USB-C charger for 20 V, up to 5 A |
 | TPS25947 (U14) | Switches the amp power on and off, limits it to about 4.9 A, and lets the RP2354A measure it |
 | TPSM53603 (U11) | Makes 5 V from 20 V |
-| TLV75733P (U12), LP5912 (U13) | Make 3.3 V and 1.8 V |
+| TLV75533P (U12), LP5912 (U13) | Make 3.3 V and 1.8 V |
 | IM72D128 (MK1) | Digital microphone |
 | 36 x WS2812B-2020 | RGB LEDs, 3 rows of 12, driven through U18 |
 | TH1 | Thermistor beside U11, so the firmware can dim an LED strip when the 5 V converter gets hot |
@@ -72,11 +72,36 @@ Design notes:
 
 ## Ordering from JLCPCB
 
-1. Upload the three files from `production_files/`.
-2. Choose 4 layers, 1.6 mm, stackup **JLC04161H-7628**. The USB lines depend on it.
-3. Check the placement preview against [revA_rotations.md](docs/revA_rotations.md).
-4. Check stock first, above all TAS2780 (2 per board) and C29: JLCPCB had only 45 and 97 on 30 Dec 2026. Also check the crystal (X1).
-5. Ask JLCPCB which RP2354A stepping they ship. It must be A3 or later.
+Option names as on 31 Dec 2026. Leave everything not listed here as it is.
+
+1. **Check stock.** The TAS2780 amps decide how many boards you can get: 44 could be booked on 31 Dec 2026, and each board needs 2. Next come C29 (88), J10 and J17 (162, 2 per board) and L1 (422).
+2. **Ask JLCPCB which RP2354A stepping they ship.** It must be A3 or later. A4 is expected.
+3. **Upload** the three files from [production_files/](ioAmp60W/jlcpcb/production_files/): the Gerber zip first, then the BOM and the CPL.
+4. **Choose these options:**
+
+   | Option | Choose | Why |
+   |---|---|---|
+   | Layers, thickness, outer copper | 4, 1.6 mm, 1 oz | |
+   | Stackup | **JLC04161H-7628** | The USB lines depend on it |
+   | Surface finish | **ENIG** | Flat, which the small chip pads need. The page starts on OSP |
+   | Smallest hole | **0.25 mm** | The board's smallest holes are 0.25 mm |
+   | Confirm Production file | **Yes** | Shows you JLCPCB's own files before they make the board |
+   | PCBA type | **Standard**, top side | The solder paste is checked by machine, and the oven is cooler (about 240 °C, Economic 255 °C) |
+   | Confirm Parts Placement | **Yes**, with **Do not confirm automatically** | The order waits for you. Otherwise it goes ahead after 72 hours |
+   | Board cleaning, if offered | **No** | Washing can ruin the microphone |
+
+5. **Paste this into the remarks.** Without the first point the boards come with the rails still attached. Removing them costs a little extra.
+
+   ```text
+   1) Edge rails on the two long sides (93.3 mm) only. After assembly please remove them by machine, not by hand. Copper closer than 0.4 mm to these sides is GND and may be trimmed.
+   2) J10, J17 (USB-C): please solder all 4 shell legs of each connector. The stencil has openings for them.
+   3) MK1 is a microphone with a hole through the board: no washing, no ultrasonic cleaning, no compressed air or vacuum on the hole.
+   4) D14-D49 are MSL 5a: fresh bag, or bake first.
+   5) If a CPL angle and a printed mark disagree, please ask me first.
+   ```
+
+6. **Order as few boards as you can.** Rev A has never been built. Take one board through parts 3 to 6 of the [checklist](docs/revA_verification_checklist.md) before you order more.
+7. **Check the placement file** when JLCPCB mails you (Order History, Confirm Parts Placement) against [revA_rotations.md](docs/revA_rotations.md). They build from this file, not from the preview on the order page.
 
 If you change the board, export again with the [KiCad JLCPCB tools](https://github.com/Bouni/kicad-jlcpcb-tools) plugin. Leave "Use global corrections" off, because it deletes this project's rotation rules.
 

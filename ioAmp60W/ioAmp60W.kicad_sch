@@ -15280,7 +15280,7 @@
 				)
 			)
 		)
-		(property "Value" "434133025816"
+		(property "Value" "TS3425BA"
 			(at 322.58 167.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15301,7 +15301,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Electromechanical\\Switches\\Tactile\\WURTHELEK_434133025816\\datasheets"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/be121a33eb033319fccfeae5466f469e.pdf?productCode=C2681476"
 			(at 322.58 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -15323,7 +15323,7 @@
 				)
 			)
 		)
-		(property "MPN" "434133025816"
+		(property "MPN" "TS3425BA"
 			(at 322.58 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -15334,7 +15334,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5504987"
+		(property "LCSC" "C2681476"
 			(at 322.58 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -15356,7 +15356,7 @@
 				)
 			)
 		)
-		(property "manufacturer" "Wurth Elektronik"
+		(property "manufacturer" "SHOU HAN"
 			(at 322.58 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -15367,7 +15367,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "434133025816"
+		(property "manufacturer_pn" "TS3425BA"
 			(at 322.58 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -15378,7 +15378,7 @@
 				)
 			)
 		)
-		(property "packaging" "330mm dia. tape & reel"
+		(property "packaging" "tape & reel"
 			(at 322.58 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -15389,7 +15389,7 @@
 				)
 			)
 		)
-		(property "packaging_qty" "2900"
+		(property "packaging_qty" "3000"
 			(at 322.58 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -15768,7 +15768,7 @@
 				)
 			)
 		)
-		(property "Value" "434133025816"
+		(property "Value" "TS3425BA"
 			(at 322.58 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15789,7 +15789,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Electromechanical\\Switches\\Tactile\\WURTHELEK_434133025816\\datasheets"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/be121a33eb033319fccfeae5466f469e.pdf?productCode=C2681476"
 			(at 322.58 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -15811,7 +15811,7 @@
 				)
 			)
 		)
-		(property "MPN" "434133025816"
+		(property "MPN" "TS3425BA"
 			(at 322.58 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15822,7 +15822,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5504987"
+		(property "LCSC" "C2681476"
 			(at 322.58 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15844,7 +15844,7 @@
 				)
 			)
 		)
-		(property "manufacturer" "Wurth Elektronik"
+		(property "manufacturer" "SHOU HAN"
 			(at 322.58 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15855,7 +15855,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "434133025816"
+		(property "manufacturer_pn" "TS3425BA"
 			(at 322.58 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15866,7 +15866,7 @@
 				)
 			)
 		)
-		(property "packaging" "330mm dia. tape & reel"
+		(property "packaging" "tape & reel"
 			(at 322.58 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15877,7 +15877,7 @@
 				)
 			)
 		)
-		(property "packaging_qty" "2900"
+		(property "packaging_qty" "3000"
 			(at 322.58 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -22561,7 +22561,7 @@
 				)
 			)
 		)
-		(property "Value" "434133025816"
+		(property "Value" "TS3425BA"
 			(at 264.16 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22582,7 +22582,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Electromechanical\\Switches\\Tactile\\WURTHELEK_434133025816\\datasheets"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/be121a33eb033319fccfeae5466f469e.pdf?productCode=C2681476"
 			(at 264.16 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -22604,7 +22604,7 @@
 				)
 			)
 		)
-		(property "MPN" "434133025816"
+		(property "MPN" "TS3425BA"
 			(at 264.16 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -22615,7 +22615,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5504987"
+		(property "LCSC" "C2681476"
 			(at 264.16 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -22637,7 +22637,7 @@
 				)
 			)
 		)
-		(property "manufacturer" "Wurth Elektronik"
+		(property "manufacturer" "SHOU HAN"
 			(at 264.16 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -22648,7 +22648,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "434133025816"
+		(property "manufacturer_pn" "TS3425BA"
 			(at 264.16 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -22659,7 +22659,7 @@
 				)
 			)
 		)
-		(property "packaging" "330mm dia. tape & reel"
+		(property "packaging" "tape & reel"
 			(at 264.16 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -22670,7 +22670,7 @@
 				)
 			)
 		)
-		(property "packaging_qty" "2900"
+		(property "packaging_qty" "3000"
 			(at 264.16 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -23229,7 +23229,7 @@
 		)
 	)
 	(symbol
-		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-01BJ9Y-KRGF41")
+		(lib_id "RPI_DB:Capacitors | MLCC | M1005/RP-019A1P-0C2GHY")
 		(at 217.17 36.83 0)
 		(unit 1)
 		(body_style 1)
@@ -23250,7 +23250,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "4.7u"
 			(at 219.202 33.782 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23272,7 +23272,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R71E104KE14D\\datasheets"
+		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Capacitors\\MLCC\\M1005\\MURATA_GRM155R60J475ME47D\\datasheets"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -23283,7 +23283,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor, MLCC, 100nF, 10%, M1005, 25V, X7R"
+		(property "Description" "Capacitor, MLCC, 4.7uF, 20%, M1005, 6.3V, X5R"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -23294,7 +23294,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71E104KE14D"
+		(property "MPN" "GRM155R60J475ME47D"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -23305,7 +23305,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77014"
+		(property "LCSC" "C82453"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -23327,7 +23327,7 @@
 				(justify left)
 			)
 		)
-		(property "voltage" "25V"
+		(property "voltage" "6.3V"
 			(at 219.202 37.846 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23338,7 +23338,7 @@
 				(justify left)
 			)
 		)
-		(property "dielectric" "X7R"
+		(property "dielectric" "X5R"
 			(at 219.202 39.878 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23349,7 +23349,7 @@
 				(justify left)
 			)
 		)
-		(property "tolerance" "10%"
+		(property "tolerance" "20%"
 			(at 219.202 35.814 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23360,7 +23360,7 @@
 				(justify left)
 			)
 		)
-		(property "part_uid" "RP-01BJ9Y-KRGF41"
+		(property "part_uid" "RP-019A1P-0C2GHY"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -23382,7 +23382,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "GRM155R71E104KE14D"
+		(property "manufacturer_pn" "GRM155R60J475ME47D"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -23415,7 +23415,7 @@
 				)
 			)
 		)
-		(property "temp_coefficient" "X7R"
+		(property "temp_coefficient" "X5R"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -23426,7 +23426,7 @@
 				)
 			)
 		)
-		(property "operating_temp_max" "+125C"
+		(property "operating_temp_max" "+85C"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -23470,7 +23470,7 @@
 				)
 			)
 		)
-		(property "capacitance" "100n"
+		(property "capacitance" "4.7u"
 			(at 217.17 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -27676,7 +27676,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "434133025816"
+		(property "Value" "TS3425BA"
 			(at 31.115 165.0999 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27698,7 +27698,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "file:///C:\\rpi-pdb\\parts\\Electromechanical\\Switches\\Tactile\\WURTHELEK_434133025816\\datasheets"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/be121a33eb033319fccfeae5466f469e.pdf?productCode=C2681476"
 			(at 22.86 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -27720,7 +27720,7 @@
 				)
 			)
 		)
-		(property "MPN" "434133025816"
+		(property "MPN" "TS3425BA"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -27731,7 +27731,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5504987"
+		(property "LCSC" "C2681476"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -27753,7 +27753,7 @@
 				)
 			)
 		)
-		(property "manufacturer" "Wurth Elektronik"
+		(property "manufacturer" "SHOU HAN"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -27764,7 +27764,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "434133025816"
+		(property "manufacturer_pn" "TS3425BA"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -27775,7 +27775,7 @@
 				)
 			)
 		)
-		(property "packaging" "330mm dia. tape & reel"
+		(property "packaging" "tape & reel"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -27786,7 +27786,7 @@
 				)
 			)
 		)
-		(property "packaging_qty" "2900"
+		(property "packaging_qty" "3000"
 			(at 27.94 163.83 0)
 			(hide yes)
 			(show_name no)
