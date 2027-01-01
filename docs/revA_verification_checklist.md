@@ -14,7 +14,7 @@ Work through it in order. Parts 1 and 2 come before ordering, part 3 when the bo
 
 | | |
 |---|---|
-| Commit checked | The one of 1 Jan 2027 that moves C20 (parts 1 and 2, files only). 06af318 was checked in full. Since then C20 moved and the order files are new: 1.1, 1.3, 1.10, 2.2, the comparison with the schematic and the placement of all 228 parts were checked again. The other changes are notes, the board's title and a net class |
+| Commit checked | ef47007 (parts 1 and 2, files only). 06af318 was checked in full. Since then C20 moved and the order files are new: 1.1, 1.3, 1.10, 2.2, the comparison with the schematic and the placement of all 228 parts were checked again. The other changes are notes, the board's title and a net class |
 | Order number and date | |
 | Board number | |
 | Checked by | Parts 1 and 2, files only: Claude, 31 Dec 2026, and again with other tools on 1 Jan 2027 |
