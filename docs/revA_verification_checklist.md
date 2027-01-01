@@ -14,7 +14,7 @@ Work through it in order. Parts 1 and 2 come before ordering, part 3 when the bo
 
 | | |
 |---|---|
-| Commit checked | The one of 31 Dec 2026 that adds this line (parts 1 and 2, files only) |
+| Commit checked | 7d9e2b4 (parts 1 and 2, files only) |
 | Order number and date | |
 | Board number | |
 | Checked by | Parts 1 and 2, files only: Claude, 31 Dec 2026 |
