@@ -54,7 +54,7 @@ Both match the Raspberry Pi Debug Probe: horizontal JST-SH, SM03B-SRSS-TB, strai
 | 2 | GND | GND |
 | 3 | SWD, R78, TP50 | UART_TX, out of this board, R80, TP52 |
 
-- R77 to R80 are 100R, placed close to U1 (spec p.2). The test points are on the connector side, with TP53 as ground.
+- R77 to R80 are 100R, 2 to 4 mm from J4 and J15 and 20 to 28 mm from U1. The spec wants them at the chip (p.2), but these signals are slow. The test points are on the connector side, with TP53 as ground.
 - Print "SWD" and "UART" beside the connectors: the two plugs are identical (spec p.4).
 - The probe does not power the board.
 - J15 uses `CustomLibs/ioAmp60W.pretty/SM03B-SRSS-TB`, the same pads as J4 already has on the board.
@@ -168,7 +168,7 @@ Every fitted part has its LCSC/JLCPCB number in the `LCSC` field and its maker n
 | Parts | Part | Footprint | Basis |
 |---|---|---|---|
 | C29 | KEMET A768EB566M1VLAS042, 56 uF 35 V polymer, 42 mohm, 1175 mA ripple | SMD can 6.3 x 5.7 mm, on the 6.3 x 7.7 footprint (same pads as KEMET recommends) | JLCPCB listing C1517632. Replaces Panasonic EEHZK1V560P (C542445), which has no JLCPCB footprint or preview. Keeps +20V inside 47 to 100 uF |
-| C40, C41 | Panasonic EEU-FR1V471, 470 uF 35 V, 1.79 A ripple | Through-hole, 10 mm, 5 mm lead spacing | Distributor data, not a Panasonic datasheet. 16 mm tall |
+| C40, C41 | Panasonic EEU-FR1V471, 470 uF 35 V, 1.79 A ripple | Through-hole, 10 mm, 5 mm lead spacing | Panasonic FR datasheet p.1, p.5. 16 mm tall, 17.5 mm at most |
 | C76 | Nichicon UUD1C101MCL1GS, 100 uF 16 V | SMD can 6.3 x 5.8 mm | Nichicon CAT.8100M p.2 |
 | D12, D13 | Diodes Incorporated B340A-13-F, 3 A 40 V, 80 A surge | SMA | DS30891 p.1, p.2, pads p.5 (https://www.diodes.com/assets/Datasheets/ds30891.pdf). Replaces the SMC SS34 to save space. An SS34 in SMA also fits |
 | FB1 to FB4, R35, R36, R43 | Milliohm HoLLR1206-1W-0R-1%, 0R metal, 70 A | 1206 | Maker's datasheet p.2, p.3. Replaces KOA TLRZ2BTTD, which had no stock. Do not swap in an ordinary 1206 0R. At FB1 to FB4 a 1206 ferrite fits later, but the 120 ohm ones found are rated 6 A and TI lists 7 A (AMP p.82) |
@@ -219,5 +219,5 @@ This replaces the 76.8 MHz idea in the power review, which does not divide evenl
 ## 10. Open items
 
 - **PCB:** first layout done, see [revA_layout.md](revA_layout.md).
-- **Before ordering:** confirm stock, C40/C41 against Panasonic's datasheet, and J12/J13 against Phoenix's.
+- **Before ordering:** confirm stock. C40/C41 and J12/J13 agree with the makers' datasheets.
 - **Bench checks:** +20V sense at power-up, +1V8 stability, PWR_MODE2 start-up, output ringing, heat at full power and with all LEDs on, USB unplug detection.

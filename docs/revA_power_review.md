@@ -127,7 +127,7 @@ The library has one plated 1.16 mm hole and no solder paste on the ground ring. 
 | 47 to 100 uF on +20V | OK, but these are **effective** values after derating (PD p.10) |
 | Buck 10k/2.49k, 2 x 10 uF in, 2 x 47 uF out | OK (BUCK p.12, p.20). 28 uF effective minimum, 1000 uF maximum **including the LED bulk cap** (BUCK p.4) |
 | Buck DNC 4, 5; V5V not an output | OK (BUCK p.3) |
-| dVdt 10 nF | OK. 0.2 V/ms, 100 ms ramp, 0.2 A inrush; worst case 0.34 A or 273 ms **[calc]**. Use a 50 V part. Above 10 nF it needs a 100 ohm series resistor (FUSE p.8, p.11, p.30) |
+| dVdt 10 nF | OK. 0.2 V/ms, 100 ms ramp, 0.2 A inrush; worst case 0.47 A (capacitors 20 % over their value) or 275 ms **[calc]**. Use a 50 V part. Above 10 nF it needs a 100 ohm series resistor (FUSE p.8, p.11, p.30) |
 | OVLO 22 to 23 V | OK with a catch: after tripping, it only releases once VIN drops about 9% (FUSE p.9). Set too low, a brick at 20.5 V could stay locked out. Proposed 470k/26.1k, 0.1%: trips at 22.4 to 23.3 V, releases at 20.4 to 21.3 V **[calc]** |
 | EN from GPIO with 10k pulldown | OK. Threshold 1.2 V, pin limit 6.5 V, so never tie it to +20V (FUSE p.7, p.9) |
 | TLV75533 and LP5912 never on +20V | Correct. TLV755P absolute maximum is 6 V (LDO33 p.4) |
@@ -194,7 +194,7 @@ Also at risk with 3.3 V off: the audio-USB VBUS divider can push current into an
 | R45 | Removed. In parallel it would lift the limit over 5 A. Its place is now R87 | |
 | Current reading | V = I x 680 ohm x 182 uA/A = 0.124 V per amp, about +/-10 %. R87 10k and C89 100 nF filter it (1 ms). GPIO27 (ADC1) | FUSE p.34, p.35 |
 | What it measures | The two amps only. The LEDs, RP2354A and mic run from the 5 V buck, which taps +20V before the eFuse | |
-| Inrush | Unchanged: C37 10 nF gives 0.2 A, worst case 0.34 A or 273 ms. It does not depend on R42, so it suits a 3 A charger | FUSE p.30 |
+| Inrush | Unchanged: C37 10 nF gives 0.2 A, worst case 0.47 A or 275 ms. It does not depend on R42, so it suits a 3 A charger | FUSE p.30 |
 | 20 V copper | Fine at 5 A total **[calc]**: about 50 mV and 0.2 W lost from J10 to the amps. 5 vias added at J10 and U10, now 0.84 A in the busiest one | |
 
 With a 3 A charger the eFuse does not protect the charger: the firmware does, by reading the contract and limiting power. After a short circuit or overvoltage the eFuse restarts at its current limit instead of the slow ramp (FUSE p.34), so a 3 A charger may switch off and the board restart. Normal plug-in is not affected.
@@ -212,7 +212,7 @@ R31 is now 43k. The buck turns on at about 4.1 V and off at about 3.8 V **[calc]
 - **Amps:** stay off. They need more than 7.3 V in PWR_MODE2, and the firmware waits for 18 V.
 - **Weak ports:** firmware reads the port's Type-C current level and lowers the LED limit. Unknown counts as 0.5 A.
 - **Side benefit:** +3V3 is up before 20 V arrives, so GPIO26 no longer sees the 20 V step while unpowered.
-- **To measure:** +5V on a scope while the charger steps from 5 V to 20 V. It must stay below 5.3 V, the LEDs' limit.
+- **To measure:** +5V on a scope while the charger steps from 5 V to 20 V. It must stay below 5.3 V, the LEDs' limit. Expected: 5.1 to 5.2 V with usual chargers, 5.3 to 5.65 V for some 10 us at worst **[calc]**. What to do then: 4.15 in the [checklist](revA_verification_checklist.md).
 
 ### 2j. LED strip pads, 2026-12-30
 
@@ -396,19 +396,19 @@ File: `ioAmp60W/power.kicad_sch`, sheet "Power". Parts come from `CustomLibs/ioA
 | Main sheet | U2 (NCP1117) removed, replaced by U12. `VBUS` renamed `VBUS_AUDIO`; it now reaches only J1 and C1. C5 stays as the +3V3 output capacitor |
 | PCB | First layout done, see [revA_layout.md](revA_layout.md) |
 
-ERC, KiCad 10.0.6: 128 messages, 2 errors. **The power sheet has none.**
+ERC, KiCad 10.0.6, 1 Jan 2027: 115 messages, 2 errors. **The power sheet has none.**
 
 | Error | Cause |
 |---|---|
 | U1 pin 46 and +1V1 (#PWR16) not driven | Already in the Raspberry Pi design |
 
-The 126 warnings are all on the main sheet: 124 unregistered Raspberry Pi libraries, 2 off-grid wire ends.
+The 113 warnings are all on the main sheet: 111 unregistered Raspberry Pi libraries, 2 off-grid wire ends.
 Netlist compared with the tables in section 3: 218 pins checked, 0 mismatches.
 
 Choices to confirm:
-- The 0 ohm links R35, R36 and R43 are 1206 metal jumpers rated 50 A. Small passives are 0603.
+- The 0 ohm links R35, R36 and R43 are 1206 metal jumpers rated 70 A (C2988666). Small passives are 0603.
 - VOUT pin 8 of U11 is typed passive, because two joined power outputs would raise a false ERC warning.
-- The optional MCU current reading at U14 pin 9 is not included.
+- The MCU reads the amp current at U14 pin 9 through R87 and C89 on GPIO27, added on 30 Dec 2026 (section 2h).
 
 ---
 

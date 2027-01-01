@@ -2,7 +2,7 @@
 
 Checked 30 Dec 2026 on a copy of the board, by running the placement code of KiCad JLCPCB tools 2026.12.10 (Bouni) and comparing every pad with JLCPCB's own footprint for the exact LCSC number. Nothing on the PCB was rotated. D10, U12 and SW1 to SW4 got new LCSC numbers on 31 Dec 2026 and were compared again.
 
-With the plugin's default rules, **44 parts are placed wrong**. The rotation rules below fix all of them. Three more rules correct positions. **They were entered for this project on 30 Dec 2026**, the one for the new D10 on 31 Dec, and the order files were exported with them.
+With the plugin's default rules, **42 fitted parts are placed wrong**. The rotation rules below fix all of them. Three more rules correct positions. **They were entered for this project on 30 Dec 2026**, the one for the new D10 on 31 Dec, and the order files were exported with them.
 
 ## Rules entered
 
@@ -22,7 +22,7 @@ To enter one again by hand: in the plugin, right-click the part, choose **Add Co
 
 ### Position rules
 
-JLCPCB places a part by its own footprint's origin. The plugin exports the centre of the pads. For these parts the two are not the same point, which showed up in JLCPCB's preview on 30 Dec 2026.
+JLCPCB places a part by its own footprint's origin. The plugin exports the centre of the pads. For these parts the two are not the same point, which showed up in JLCPCB's preview on 30 Dec 2026. That picture is not in this repository, and JLCPCB's help pages don't say it exactly. If they used the centre of the pads instead, only MK1 would be off enough to matter (0.39 mm), so look at MK1 first in the placement file.
 
 | LCSC number | Parts | Rotation | Offset X | Offset Y | Without the rule |
 |---|---|---|---|---|---|
@@ -52,12 +52,12 @@ Final rotation = KiCad rotation + the one rule that applies. Sides are as seen f
 | **D10** | TVS2200DRVR | C42400188 | 180 | NONE | 180 | **270** | 90 | bottom right | bottom right | Match, 7 of 7 pads |
 | D12, D13 | D_SMA | C85098 | 0 | NONE | 0 | - | 0 | left | left | Match, 2 of 2 pads, cathode band agrees |
 | **D14 to D49 (36)** | LED_WS2812B-2020_PLCC4_2.0x2.0mm | C52917434 | 0 | `^LED_WS2812B-2020_PLCC4_2.0x2.0mm` (+90) | 90 | **0** | 0 | top left | top left | Match, 4 of 4 pads |
-| J4 | jst_sm03b-srss-tb-lf--sn- | C160403 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 5 of 5 pads |
+| J4 | jst_sm03b-srss-tb-lf--sn- | C160403 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 5 of 5 pads. JLCPCB numbers the two GND tabs the other way round |
 | J10 | USB4105-GF-A | C3020560 | -90 (= 270) | NONE | -90 (= 270) | position only | -90 (= 270) | top right | top right | Match, 20 of 20 pads (USB pins share pads, e.g. A1 with B12) |
 | **J12** | TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal | C480516 | 90 | NONE | 90 | **180** | 270 | wires enter from right | wires enter from right | Match on wire-entry side, not pad number (note 2) |
 | **J13** | TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal | C480516 | 90 | NONE | 90 | **180** | 270 | wires enter from right | wires enter from right | Match on wire-entry side, not pad number (note 2) |
 | **J14** | PinHeader_1x06_P2.54mm_Vertical | C37208 | 90 | NONE | 90 | **270** | 0 | left | left | Match, 6 of 6 pads. Not fitted |
-| J15 | SM03B-SRSS-TB | C160403 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 5 of 5 pads |
+| J15 | SM03B-SRSS-TB | C160403 | 180 | NONE | 180 | - | 180 | bottom right | bottom right | Match, 5 of 5 pads. GND tabs as at J4 |
 | J17 | USB4105-GF-A | C3020560 | -90 (= 270) | NONE | -90 (= 270) | position only | -90 (= 270) | top right | top right | Match, 20 of 20 pads (USB pins share pads, e.g. A1 with B12) |
 | **L1** | abracon_aota-b201610s3r3-101-t | C42411119 | 180 | NONE | 180 | **180** | 0 | dot top right (+1V1 side) | dot top right | Match on polarity dot, not pad number (note 1) |
 | MK1 | IM72D128V01XTMA1 | C5119248 | 0 | NONE | 0 | position only | 0 | top right | top right | Match, 5 of 5 pads |

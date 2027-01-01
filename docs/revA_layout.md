@@ -25,7 +25,7 @@ A different stackup changes the USB impedance.
 | +5V to R48 and R55 (both not fitted by default, so this path is only used if they are added) | In2 strip and B.Cu copper, 0.78 mm at the narrowest, 3 vias at each resistor |
 | R48 and R55 to the amps' VBAT pins | Up to 0.5 mm, 0.25 mm in tight spots and at the pin |
 | AMP_ISNS, R87 to GPIO27 | 47.6 mm on B.Cu, 0.15 mm. UART_RX was moved over slightly to make room |
-| +20V_AMP at each amp | 0.75 mm at the narrowest between C44/C57 and C46/C59, with 5 vias near the pin. The PVDD pin itself is 0.2 mm wide |
+| +20V_AMP at each amp | 0.81 mm at the narrowest between C44/C57 and C46/C59, with 5 vias near the pin. The PVDD pin itself is 0.2 mm wide |
 
 The USB impedance comes from a 2D field calculation, not a JLCPCB result or a measurement. JLCPCB's impedance calculator can confirm it.
 
@@ -75,11 +75,19 @@ Passing DRC does not prove the board works.
 
 Nothing else in the copper moved: all 2003 tracks and 814 vias are where they were.
 
+## Changes of 1 Jan 2027
+
+No copper, part or order file changed.
+
+- **Title block** of the board says ioAmp60W rev A. It still had Raspberry Pi's text.
+- **Net class USB_DIFF_90** now applies to USB_D+ and USB_D-, with the widths on the board (0.24 mm lines, 0.16 mm gap). Its name pattern was wrong, so KiCad would have drawn new USB lines with the default widths.
+- **Notes** on the main, amps and power sheets corrected: R77 to R80, the 0 ohm links (70 A) and the inrush current.
+
 ## Check before ordering
 
 - Check every rotation in JLCPCB's placement file, especially ICs, diodes, LEDs and electrolytic capacitors. Steps in the [README](../README.md#ordering-from-jlcpcb).
-- Keep hands off the edge rails: C20, C22 to C24 and C85 to C88 are ceramic capacitors 1.0 to 2.4 mm from the long edges, and bending can crack them. A cracked C20 or C22 to C24 can short 20 V.
-- **+20V_AMP and VBAT** are wider than in the first pass, but heating has not been calculated or measured. Check both amps at full power.
+- **Nobody may snap off the edge rails.** JLCPCB joins them with a V-cut, and snapping bends the board up to about 5 mm from the edge. C20 (1.35 mm) and C22 to C24 (2.38 mm) lie across the top edge and can crack, and a crack can short 20 V. C85 to C88 (1.23 mm) lie along the bottom edge. The bodies of J4, J15 (0.1 mm) and D38 to D49 (0.6 mm) are closer still. Order with the rails on and cut them off yourself, see the [README](../README.md#ordering-from-jlcpcb). Copper of +5V_LED and +3V3 on In2 starts 0.40 mm inside the edge.
+- **Power paths:** at full current (4 to 5 A) every section from J10 to the speaker terminals loses less than 20 mV and 0.1 W **[calc]**. Not measured. Check both amps at full power.
 - TDM lines are 36 to 51 mm with 5 to 7 vias, slightly longer than in the first pass. Look at BCLK on a scope.
 - Bottom-layer signals cross gaps between the In2 power areas. The ground fill beside them is the main return path.
 - U12 has no label since 30 Dec 2026: TH1 took its place. U12 is the small chip below U11, to the right of U13.
@@ -87,3 +95,13 @@ Nothing else in the copper moved: all 2003 tracks and 814 vias are where they we
 - Printed text has 0.15 mm lines and is 1.0 mm tall, JLCPCB's minimum, where there is room. 34 labels are still 0.8 to 0.9 mm and may print faintly.
 - Ground runs unbroken around the whole edge on In1, and around the back except at the screw holes. On the front it is still cut at R44 and at R51/C56, whose pads sit too close to the top edge.
 - Speaker polarity is printed on the front beside each terminal (TOP -, BOT +) and on the back at each pin.
+
+## For the next revision
+
+None of this is worth a change to the checked rev A files:
+
+- Keep parts 5 mm away from the long edges, or at least turn C20 and C22 to C24 along the edge. Then the rails are far less of a risk.
+- Vias under U14, as TI asks (tps25947.pdf p.63).
+- A bigger capacitor on +5V, if 4.15 of the [checklist](revA_verification_checklist.md) shows more than 5.3 V.
+- SW3 and SW4 further from C41, which is 16 mm tall: now a finger only reaches them from below.
+- Remove the 1 mm +3V3 track end at (47.8, 21.0) and the loose copper inside the "A" on the back.

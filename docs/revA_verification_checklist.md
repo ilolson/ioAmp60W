@@ -14,12 +14,12 @@ Work through it in order. Parts 1 and 2 come before ordering, part 3 when the bo
 
 | | |
 |---|---|
-| Commit checked | 7d9e2b4 (parts 1 and 2, files only) |
+| Commit checked | 7d9e2b4, and again 06af318 with the same design files (parts 1 and 2, files only). The commit after that changes only notes, the board's title and a net class. Parts, pads, copper and order files are the same |
 | Order number and date | |
 | Board number | |
-| Checked by | Parts 1 and 2, files only: Claude, 31 Dec 2026 |
+| Checked by | Parts 1 and 2, files only: Claude, 31 Dec 2026, and again with other tools on 1 Jan 2027 |
 
-**You need:** multimeter, oscilloscope, USB-C power meter, Raspberry Pi Debug Probe, a plain 5 V USB-A port with an A-to-C cable, 20 V chargers (45, 60 and 100 W), a 3 A and a 5 A USB-C cable, two cheap 4 ohm speakers, two 4 ohm power resistors (50 W or more, on a heatsink), a thermometer or thermal camera, a soldering iron.
+**You need:** multimeter, oscilloscope, USB-C power meter, Raspberry Pi Debug Probe, a plain 5 V USB-A port with an A-to-C cable, 20 V chargers (45, 60 and 100 W), a 3 A and a 5 A USB-C cable, two cheap 4 ohm speakers, two 4 ohm power resistors (50 W or more, on a heatsink), a thermometer or thermal camera, a soldering iron, a fine saw or rotary tool for the edge rails (with mask and glasses).
 
 ---
 
@@ -49,22 +49,23 @@ Work on a copy: opening the project in KiCad can change its files. Compare with 
 
 | # | Check | Expected | Result |
 |---|---|---|---|
-| 2.1 | Uploaded files come from `production_files/` of the commit above | Same files, nothing newer in KiCad | |
-| 2.2 | Fresh Gerber export against the zip | Same, apart from dates | PASS. Exported on 31 Dec 2026 by a script that gives the 30 Dec files line for line. Every pin was also traced through the finished Gerber and drill files: 881 pins, 194 nets, no break, no short |
-| 2.3 | Board and assembly options, remarks | As in the [README](../README.md#ordering-from-jlcpcb). Size 93.3 x 44.4 mm | Size in the files is 93.3 x 44.4 mm. Options still to choose on the page |
+| 2.1 | Uploaded files come from `production_files/` of the commit above | Same files. Nothing newer in KiCad except the [changes of 1 Jan 2027](revA_layout.md#changes-of-1-jan-2027) | |
+| 2.2 | Fresh Gerber export against the zip | Same, apart from dates and the revision in the header (R4 in the zip, A since 1 Jan 2027) | PASS. Exported on 31 Dec 2026 by a script that gives the 30 Dec files line for line. Every pin was also traced through the finished Gerber and drill files: 881 pins, 194 nets, no break, no short. Both done again with other tools on 1 Jan 2027, same result |
+| 2.3 | Board and assembly options, remarks | As in the [README](../README.md#ordering-from-jlcpcb). Size 93.3 x 44.4 mm, about 93.3 x 70.4 mm with JLCPCB's rails. Above all: rails stay on, "Depanel boards & edge rail before delivery" on No | Size in the files is 93.3 x 44.4 mm. Options still to choose on the page |
 | 2.4 | BOM after upload | 64 lines, 228 parts, nothing swapped or unselected | Files: 64 lines, 228 parts, BOM and CPL agree. Upload still to do |
-| 2.5 | Stock | Enough for all boards. Tightest: TAS2780 (2 per board), C29, J10 and J17 | Free to book on 31 Dec 2026: TAS2780 44, so 22 boards at most. C29 88, J10 and J17 162, L1 422, U18 476, U11 661, U10 963. Every line in stock |
-| 2.6 | RP2354A stepping, ask JLCPCB | A3 or later | Expected A4: the RP2354 was launched together with A4, and [A3 was never sold to customers](https://www.raspberrypi.com/news/rp2350-a4-rp2354-and-a-new-hacking-challenge/). Still ask, and look for the A4 suffix on the chip in 3.1 |
+| 2.5 | Stock | Enough for all boards. Tightest: TAS2780 (2 per board), C29, J10 and J17 | Free to book on 31 Dec 2026: TAS2780 44, so 22 boards at most. C29 88, J10 and J17 164, L1 401, U18 476, U11 661, U10 963. Every line in stock |
+| 2.6 | RP2354A stepping, ask JLCPCB | A3 or later | Expected A4: the RP2354 was launched together with A4, and [A3 was never sold to customers](https://www.raspberrypi.com/news/rp2350-a4-rp2354-and-a-new-hacking-challenge/). LCSC's photo shows an A4 too. Still ask, and look for the A4 suffix on the chip in 3.1 |
 | 2.7 | **STOP.** Placement file (Order History, Confirm Parts Placement), pin 1 of every chip: U1, U10 to U18, D10 | As in the "Pin 1" columns of [revA_rotations.md](revA_rotations.md) | |
 | 2.8 | **STOP.** Placement file, polarity: C29, C40, C41, C76, D12, D13, D14 to D49, L1 | As in the same table | |
 | 2.9 | Placement file, J12 and J13 | Wires enter from the right edge | |
-| 2.10 | Placement file, MK1, J10 and J17 | Centred on their pads, mic hole open | |
+| 2.10 | Placement file, MK1 first, then J10 and J17 | Centred on their pads, mic hole open. If JLCPCB used another reference point than we expect, MK1 would sit 0.39 mm off | |
 | 2.11 | JLCPCB's file review questions | Read each one. Don't approve a rotation change without checking it | |
 
 ## 3. Boards arrived, no power
 
 | # | Check | Expected | Result |
 |---|---|---|---|
+| 3.0 | Edge rails | Still attached. Leave them on until 6.16. If they are gone: look for cracks in C20 and C22 to C24, and replace C20 if TP1 reads low in 3.6 | |
 | 3.1 | Look at both sides under magnification | No bridges, missing parts, tilted parts or solder balls. Look hardest at U1, U10, U14, U15, U16 | |
 | 3.1a | The 8 shell legs of J10 and J17 | Solder in every hole. The legs end inside the board, so add solder from the top if one is empty | |
 | 3.2 | Pin 1 and polarity marks on the real board, as in 2.7 and 2.8 | All correct | |
@@ -116,12 +117,14 @@ No speakers and no strip. USB meter in the POWER cable. **Before each soldering 
 
 | # | Check | Expected | Result |
 |---|---|---|---|
-| 4.15 | **STOP.** Scope on TP4 while plugging in, 10 times | Never above 5.3 V, no dips or restarts | |
+| 4.15 | **STOP.** Scope on TP4 while plugging in, 10 times | Never above 5.3 V (the LEDs' limit), no dips or restarts. Usual chargers should give 5.1 to 5.2 V, at worst 5.65 V for some 10 us **[calc]**. If it goes above 5.3 V, see below | |
 | 4.16 | TP2, TP41 | 19 to 21 V, about 1.25 V | |
 | 4.17 | TP3 and TP4 | 4.85 to 5.2 V **[calc]** | |
 | 4.18 | `status`, charger line | Matches the charger's label | |
 | 4.19 | TP6 | Ramps to 20 V in about 0.1 s, then switches off as the firmware sees amp faults | |
 | 4.20 | After 5 faults | State "locked after faults", LEDs pulse red. This is correct here | |
+
+**If 4.15 shows more than 5.3 V:** unplug and take R36 out, so the LEDs are safe. The chips on this rail allow 6 V or more. Solder a 470 uF low-ESR polymer capacitor, 6.3 V or more, between 5V (+) and GND (-) of J18. It should make the overshoot about 40 % smaller **[calc]**. Repeat 4.15, and fit R36 again once it passes. Without R36 everything but the LEDs and the strip works. The strip must then have no capacitor of its own: U11 allows 1000 uF in all.
 
 ### 4e. R43 fitted
 
@@ -163,6 +166,7 @@ No speakers and no strip. USB meter in the POWER cable. **Before each soldering 
 | 6.13 | BOOT pressed while playing | Nothing happens | |
 | 6.14 | `off`, `on`, `reset`, `bootsel` | Do what the README says. LEDs go dark in `bootsel` | |
 | 6.15 | Debug Probe on J4 and J15 | Both connect | |
+| 6.16 | Now cut off the edge rails: board flat, fine saw, rotary tool or knife, on the rail's side of the groove. **Never bend or snap them.** Then measure TP1 to ground again | Same as in 3.6. If it is lower, C20 or one of C22 to C24 has cracked | |
 
 ## 7. Power, heat and chargers
 
@@ -177,7 +181,7 @@ Use the power resistors instead of speakers for 7.5 to 7.10. **Stop at once if a
 | 7.5 | **STOP.** Highest current in the POWER cable, 100 W charger, everything on | About 4.5 A on average. Never above 5 A for more than a moment: J10 is rated 5 A and the eFuse alone would allow more | |
 | 7.6 | "Amps draw" in `status` against the USB meter, idle current taken off | Within about 15 % | |
 | 7.7 | Efficiency: speaker watts divided by extra input watts, at 2, 8 and 16 W per channel | 85 % is assumed. TI gives no figure for this amp mode. If lower, change `AMP_EFFICIENCY` | |
-| 7.8 | 16 W per channel for 1 hour at your warmest room temperature | No shutdown. Write down both amp temperatures. Volume is reduced above 95 C | |
+| 7.8 | Steady tone from a computer on both channels for 1 hour, as loud as the firmware allows, at your warmest room temperature | No shutdown. Write down the power and both amp temperatures. The firmware lowers the power from 95 C: expect about 10 W per channel into 4 ohm at 25 C, 8 W at 40 C **[calc]** | |
 | 7.9 | U14 and J10 at the end of 7.8 | Write down. Plug not too hot to hold | |
 | 7.10 | R43 and the copper near U14 pin 5 | No hot spot | |
 | 7.11 | 5 V port, and a charger without 20 V | Everything but the amps works | |
@@ -226,6 +230,10 @@ Solder the strip only after part 7 passes. Check 5V, DATA and GND against the st
 | 1.4 | FLT pin of U14 also goes low for a moment when current flows back from C40 and C41 (tps25947.pdf p.38) | The firmware would have counted each one as a fault, and 5 in a minute keep the amps off | Firmware: counts only if it stays low for 50 ms. A real fault lasts about 110 ms | Simulated. On the bench in 7.13 |
 | 1.12 | Shell legs of J10 and J17 had no solder paste | GCT's drawing marks them as solder areas. They hold the connector, and are too short to solder well from the back | Paste added, as on KiCad's own footprint | In the paste file. On the board in 3.1a |
 | 1.3 | Ground area on In2 0.2 mm from the right edge, guide lines 0.12 mm wide | Allowed with nothing to spare (0.2 mm), and below JLCPCB's 0.15 mm for printed lines | 0.4 mm and 0.15 mm | DRC with JLCPCB's limits: 0 errors |
+| 2.3 | C20 1.35 mm and C22 to C24 2.38 mm from the top edge, all across it | The README asked JLCPCB to take the rails off by machine. They only do it by hand, along a V-cut, which bends the board. A cracked C20 can short the 20 V input | Order remark: rails stay on. You cut them off | In 3.0 and 6.16 |
+| 4.15 | +5V 5.3 to 5.65 V for some 10 us at worst **[calc]** | The LEDs allow 5.3 V, and this list did not say what to do | Fix described below 4.20 | On the bench in 4.15 |
+| 7.8 | About 10 W per channel nonstop into 4 ohm, 14 W into 8 ohm, at 25 C **[calc]** | The README said 16 to 18 W | README corrected. The firmware already protects the amps | On the bench in 7.8 |
+| 1.4 | FB1 to FB4, R35, R36, R43 | Notes on two sheets named an older part, 50 A | Notes name the ordered part, 70 A | Netlist unchanged |
 | 2.5 | U12, D10 and SW1 to SW4 could only be pre-ordered | The order would have waited for them | In-stock parts with the same pins and pads: TLV75533P, ESTVS2200, TS3425BA | Pins against the makers' datasheets, pads against JLCPCB's footprints |
 
 ## Sign-off

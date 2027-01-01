@@ -10907,7 +10907,7 @@
 		)
 		(uuid "30cab685-24c7-4bd8-ac3d-cfc54f9f823f")
 	)
-	(text "R77 to R80: close to U1 (Raspberry Pi 3-pin debug connector spec, p.2)."
+	(text "R77 to R80: beside J4 and J15. The debug connector\nspec (p.2) wants them at U1, but these signals are slow."
 		(exclude_from_sim no)
 		(at 226 260.5 0)
 		(effects

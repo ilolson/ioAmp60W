@@ -5596,7 +5596,7 @@
 		)
 		(uuid "189fe705-63cc-5818-8fbb-3afe6ee7a5e8")
 	)
-	(text "Part numbers for C29, C40, C41, D12, D13, R35, R36 and R43 are in their MPN fields.\nD12 and D13: B340A in SMA. An SS34 also fits if it is the SMA version.\n\nR35, R36 and R43 are 1206 metal jumpers rated 50 A, the same part as FB1 to FB4. Do not swap in an ordinary 1206 0R.\n\n+1V8: two amps at 4.7 uF each plus C43 is 10.4 uF nominal, over the U13 limit of 10 uF.\nR49 and R56 (1 ohm, amp sheet) separate the amp capacitors from U13. Check for ringing on the bench.\n\n+20V sense divider to the MCU ADC: R69, R70 and C70 on the main sheet.\n\nReference designators are provisional.\n\nPassing ERC does not prove this circuit works. Bench checks still needed:\ncurrent limit and ITIMER with music, capacitor derating, and the 5 V to 20 V step with the real brick."
+	(text "Part numbers for C29, C40, C41, D12, D13, R35, R36 and R43 are in their MPN fields.\nD12 and D13: B340A in SMA. An SS34 also fits if it is the SMA version.\n\nR35, R36 and R43 are 1206 metal jumpers rated 70 A, the same part as FB1 to FB4. Do not swap in an ordinary 1206 0R.\n\n+1V8: two amps at 4.7 uF each plus C43 is 10.4 uF nominal, over the U13 limit of 10 uF.\nR49 and R56 (1 ohm, amp sheet) separate the amp capacitors from U13. Check for ringing on the bench.\n\n+20V sense divider to the MCU ADC: R69, R70 and C70 on the main sheet.\n\nReference designators are provisional.\n\nPassing ERC does not prove this circuit works. Bench checks still needed:\ncurrent limit and ITIMER with music, capacitor derating, and the 5 V to 20 V step with the real brick."
 		(exclude_from_sim no)
 		(at 391.16 33.02 0)
 		(effects
@@ -5652,7 +5652,7 @@
 		)
 		(uuid "649c8419-a004-5830-a799-56b6e503c24d")
 	)
-	(text "Current limit: R42 = 680R, 4.9 A typical (4.3 to 5.4 A) (tps25947 p.32). Never below 680R: J10 is rated 5 A.\nThis does not protect a smaller charger: firmware reads the PD contract and limits total power.\nAMP_ISNS: about 0.124 V per amp of amp current, LEDs not included (p.34). R87 must stay at U14 pin 9 (under 50 pF, p.35). R39 holds the amps off until the MCU drives AMP_PWR_EN.\nR37/R38: trips at 22.4 to 23.3 V, releases at 20.4 to 21.3 V.   C37: about 100 ms ramp, about 0.2 A inrush (0.34 A worst), fine for a 3 A charger."
+	(text "Current limit: R42 = 680R, 4.9 A typical (4.3 to 5.4 A) (tps25947 p.32). Never below 680R: J10 is rated 5 A.\nThis does not protect a smaller charger: firmware reads the PD contract and limits total power.\nAMP_ISNS: about 0.124 V per amp of amp current, LEDs not included (p.34). R87 must stay at U14 pin 9 (under 50 pF, p.35). R39 holds the amps off until the MCU drives AMP_PWR_EN.\nR37/R38: trips at 22.4 to 23.3 V, releases at 20.4 to 21.3 V.   C37: about 100 ms ramp, about 0.2 A inrush (0.47 A worst), fine for a 3 A charger."
 		(exclude_from_sim no)
 		(at 22.86 370.84 0)
 		(effects

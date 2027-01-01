@@ -8,11 +8,11 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "RP2350A QFN-60 Minimal Design Example")
-		(date "2026-07-03")
-		(rev "R4")
-		(comment 1 "RPI-2350A-MINIMAL")
-		(comment 2 "Mike Stimson")
+		(title "ioAmp60W")
+		(date "2026-12-31")
+		(rev "A")
+		(company "Designed by Isaac Olson 2027")
+		(comment 1 "Microcontroller section from Raspberry Pi's RP2350A minimal design by Mike Stimson, MIT license")
 	)
 	(layers
 		(0 "F.Cu" signal)

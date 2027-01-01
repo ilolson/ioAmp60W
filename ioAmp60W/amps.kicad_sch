@@ -2416,7 +2416,7 @@
 		)
 		(uuid "9bec2b30-fada-5b21-8784-763d380684b9")
 	)
-	(text "FB1 to FB4: 1206 metal jumper, 50 A (KOA TLRZ2B). An ordinary 1206 0R is often rated 2 A: do not swap it in.\nJ12, J13: 5.08 mm screw terminals.\n\n22 uF 35 V ceramics lose much of their value at 20 V, so there are two per amp\n(TI asks for one, 22 uF minimum, p.81). Check the curve of the part you buy.\n\nERC does not prove this circuit works. Bench checks still needed:\nPWR_MODE2 start-up, +1V8 stability, output ringing, temperature at full power."
+	(text "FB1 to FB4: 1206 metal jumper, 70 A (Milliohm HoLLR1206). An ordinary 1206 0R is often rated 2 A: do not swap it in.\nJ12, J13: 5.08 mm screw terminals.\n\n22 uF 35 V ceramics lose much of their value at 20 V, so there are two per amp\n(TI asks for one, 22 uF minimum, p.81). Check the curve of the part you buy.\n\nERC does not prove this circuit works. Bench checks still needed:\nPWR_MODE2 start-up, +1V8 stability, output ringing, temperature at full power."
 		(exclude_from_sim no)
 		(at 391.16 281.94 0)
 		(effects
